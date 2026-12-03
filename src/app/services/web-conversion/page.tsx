@@ -5,9 +5,9 @@ import { servicePages } from "@/data/servicePages";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/structured-data";
 
-const description = "Responsive web design and SEO in London, from service-business sites to ecommerce catalogues, with technical SEO foundations, landing pages and conversion tracking.";
+const description = "Responsive web design in London for service businesses and ecommerce, built with technical SEO, landing pages and conversion tracking.";
 export const metadata = pageMetadata(
-  "Web Design & SEO Agency London | Responsive Websites",
+  "Web Design London | Lead-Focused Websites",
   description,
   "/services/web-conversion",
 );

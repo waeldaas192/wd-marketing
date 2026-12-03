@@ -32,7 +32,7 @@ export function HomeHero() {
           </div>
         </div>
         <Link href="/about" className={styles.founderChip}>
-          <Image src={assets.founder.portrait.src} alt="" width={96} height={96} sizes="48px"/>
+          <Image src={assets.founder.portrait.src} alt={assets.founder.portrait.alt} width={96} height={96} sizes="48px"/>
           <span>Founder-led from London.<br/>You work with Wael directly.</span>
         </Link>
       </div>
