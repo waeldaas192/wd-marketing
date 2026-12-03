@@ -72,7 +72,8 @@
 .contact-layout aside > div { padding: 20px 0; border-top: 1px solid var(--line); }
 .contact-layout aside span { display: block; font-size: var(--type-label); color: var(--subtle); text-transform: uppercase; margin-bottom: 12px; }
 .contact-layout aside p { margin: 0; color: var(--muted); line-height: 1.7; }
-.contact-layout aside a { overflow-wrap: anywhere; }
+.contact-layout aside a { display: block; overflow-wrap: anywhere; }
+.contact-layout aside a + a { margin-top: 6px; }
 .project-form { min-width: 0; }
 .form-block { margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
 .form-block > span,.form-block legend { display: block; padding: 0; margin-bottom: 16px; font-size: var(--type-small); font-weight: 600; }

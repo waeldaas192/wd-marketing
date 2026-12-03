@@ -1,0 +1,1110 @@
+{
+ "pages": {
+  "/about": {
+   "title": "About the Founder | Web & SEO in London | WD Marketing",
+   "tl": 54,
+   "desc": "A founder-led digital growth studio in London, connecting websites, search, paid acquisition and measurement.",
+   "dl": 109,
+   "canonical": "https://wdmarketing.co.uk/about",
+   "robots": "index, follow",
+   "h1": [
+    "Founder-led. Commercially focused."
+   ],
+   "h2": 3,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 172
+  },
+  "/contact": {
+   "title": "Start a Project | WD Marketing",
+   "tl": 30,
+   "desc": "Tell WD Marketing about your business goal, project scope and the problem you need to solve.",
+   "dl": 92,
+   "canonical": "https://wdmarketing.co.uk/contact",
+   "robots": "index, follow",
+   "h1": [
+    "Tell us the problem. Let's find the next step."
+   ],
+   "h2": 3,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 239
+  },
+  "/cookies": {
+   "title": "Cookie Policy & Analytics | WD Marketing",
+   "tl": 40,
+   "desc": "Cookie and browser storage information, optional Google Analytics and how to change your WD Marketing cookie preferences.",
+   "dl": 121,
+   "canonical": "https://wdmarketing.co.uk/cookies",
+   "robots": "index, follow",
+   "h1": [
+    "Cookie policy"
+   ],
+   "h2": 9,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 471
+  },
+  "/": {
+   "title": "WD Marketing | Web, SEO & Ads for London Trades",
+   "tl": 47,
+   "desc": "London web design, SEO and Google & Meta Ads connected to conversion tracking. Specialist experience with stone, worktop and home-service businesses.",
+   "dl": 149,
+   "canonical": "https://wdmarketing.co.uk",
+   "robots": "index, follow",
+   "h1": [
+    "Be the one they call."
+   ],
+   "h2": 8,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person"
+   ],
+   "imgs": 8,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 909
+  },
+  "/industries/stone-worktops": {
+   "title": "Marketing for Stone & Worktop Companies | WD Marketing",
+   "tl": 54,
+   "desc": "Web design, SEO, Google and Meta Ads for stone and worktop companies, with real projects covering material catalogues and quote journeys.",
+   "dl": 137,
+   "canonical": "https://wdmarketing.co.uk/industries/stone-worktops",
+   "robots": "index, follow",
+   "h1": [
+    "Websites, SEO & Ads for Stone & Worktop Companies."
+   ],
+   "h2": 6,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 6,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 428
+  },
+  "/insights": {
+   "title": "SEO & Digital Marketing Insights | WD Marketing",
+   "tl": 47,
+   "desc": "Practical guides on SEO, paid acquisition, conversion, analytics and growth systems from WD Marketing.",
+   "dl": 102,
+   "canonical": "https://wdmarketing.co.uk/insights",
+   "robots": "index, follow",
+   "h1": [
+    "Useful thinking. No filler."
+   ],
+   "h2": 9,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 9,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 265
+  },
+  "/insights/canonical-tags-duplicate-urls": {
+   "title": "Canonical Tags & Duplicate URLs Guide | WD Marketing",
+   "tl": 52,
+   "desc": "A practical guide to canonical tags, duplicate URLs, redirects, parameters, HTTP/HTTPS variants, sitemaps and Google-selected canonicals.",
+   "dl": 137,
+   "canonical": "https://wdmarketing.co.uk/insights/canonical-tags-duplicate-urls",
+   "robots": "index, follow",
+   "h1": [
+    "Canonical Tags & Duplicate URLs: How to Fix Conflicting SEO Signals"
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1392
+  },
+  "/insights/core-web-vitals-website-speed-seo": {
+   "title": "Core Web Vitals & Website Speed for SEO | WD Marketing",
+   "tl": 54,
+   "desc": "A practical guide to LCP, INP, CLS, PageSpeed Insights, field data and lab diagnostics \u2014 and how to improve performance without chasing vanity scores.",
+   "dl": 150,
+   "canonical": "https://wdmarketing.co.uk/insights/core-web-vitals-website-speed-seo",
+   "robots": "index, follow",
+   "h1": [
+    "Core Web Vitals & Website Speed for SEO"
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1617
+  },
+  "/insights/growth-stack-for-local-services": {
+   "title": "Lead Generation for Local Service Businesses | WD Marketing",
+   "tl": 59,
+   "desc": "Connect your service website, local SEO, Google Ads, tracking and CRM follow-up into a practical lead generation system for a local service business.",
+   "dl": 149,
+   "canonical": "https://wdmarketing.co.uk/insights/growth-stack-for-local-services",
+   "robots": "index, follow",
+   "h1": [
+    "Lead generation for local service businesses: the growth stack"
+   ],
+   "h2": 9,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1000
+  },
+  "/insights/landing-page-before-more-ad-spend": {
+   "title": "Google Ads Landing Page Checklist | WD Marketing",
+   "tl": 48,
+   "desc": "Use this Google Ads landing page checklist to review message match, mobile forms, tracking and cost per qualified lead before increasing ad spend.",
+   "dl": 146,
+   "canonical": "https://wdmarketing.co.uk/insights/landing-page-before-more-ad-spend",
+   "robots": "index, follow",
+   "h1": [
+    "Google Ads landing page checklist for qualified leads"
+   ],
+   "h2": 9,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1025
+  },
+  "/insights/seo-that-generates-leads": {
+   "title": "SEO Lead Generation for Service Businesses | WD Marketing",
+   "tl": 57,
+   "desc": "Build an SEO lead generation plan around commercial intent, useful service pages, internal links and qualified enquiries for your service business.",
+   "dl": 147,
+   "canonical": "https://wdmarketing.co.uk/insights/seo-that-generates-leads",
+   "robots": "index, follow",
+   "h1": [
+    "SEO lead generation: turn search into qualified enquiries"
+   ],
+   "h2": 8,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 957
+  },
+  "/insights/technical-seo-audit-checklist-london": {
+   "title": "Technical SEO Audit Checklist London | WD Marketing",
+   "tl": 51,
+   "desc": "A practical checklist for crawling, indexation, canonicals, redirects, Core Web Vitals and structured data, ordered by what to fix first.",
+   "dl": 137,
+   "canonical": "https://wdmarketing.co.uk/insights/technical-seo-audit-checklist-london",
+   "robots": "index, follow",
+   "h1": [
+    "Technical SEO Audit Checklist for London Businesses"
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1500
+  },
+  "/insights/why-google-is-not-indexing-my-website": {
+   "title": "Why Google Is Not Indexing Your Website | WD Marketing",
+   "tl": 54,
+   "desc": "Diagnose why Google is not indexing a website: crawled and discovered states, noindex, robots.txt, canonicals, redirects and practical fixes.",
+   "dl": 141,
+   "canonical": "https://wdmarketing.co.uk/insights/why-google-is-not-indexing-my-website",
+   "robots": "index, follow",
+   "h1": [
+    "Why Is Google Not Indexing My Website? A Technical SEO Guide"
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1673
+  },
+  "/privacy": {
+   "title": "Privacy Policy & Data Use | WD Marketing",
+   "tl": 40,
+   "desc": "How WD Marketing uses enquiry information, operates website analytics and respects your privacy choices.",
+   "dl": 104,
+   "canonical": "https://wdmarketing.co.uk/privacy",
+   "robots": "index, follow",
+   "h1": [
+    "Privacy policy"
+   ],
+   "h2": 13,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 858
+  },
+  "/services": {
+   "title": "Web, SEO & Paid Acquisition Services | WD Marketing",
+   "tl": 51,
+   "desc": "Connect your website, organic search, advertising and measurement with WD Marketing.",
+   "dl": 84,
+   "canonical": "https://wdmarketing.co.uk/services",
+   "robots": "index, follow",
+   "h1": [
+    "The right pieces. Working together."
+   ],
+   "h2": 4,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 242
+  },
+  "/services/conversion-rate-optimisation": {
+   "title": "CRO Agency London | Conversion Optimisation | WD Marketing",
+   "tl": 58,
+   "desc": "Conversion rate optimisation for London businesses, improving landing pages, forms, calls and user journeys with GA4, GTM and evidence-led testing.",
+   "dl": 147,
+   "canonical": "https://wdmarketing.co.uk/services/conversion-rate-optimisation",
+   "robots": "index, follow",
+   "h1": [
+    "Conversion Rate Optimisation Agency London. Turn more visits into qualified enquiries."
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1615
+  },
+  "/services/growth-infrastructure": {
+   "title": "GA4, GTM, CRM & Marketing Automation | WD Marketing",
+   "tl": 51,
+   "desc": "Analytics, Google Tag Manager, CRM workflows and marketing automation built around reliable customer journeys and useful business decisions.",
+   "dl": 140,
+   "canonical": "https://wdmarketing.co.uk/services/growth-infrastructure",
+   "robots": "index, follow",
+   "h1": [
+    "GA4, GTM & CRM. Connected around decisions."
+   ],
+   "h2": 11,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 840
+  },
+  "/services/local-seo-london": {
+   "title": "Local SEO London | Google Maps & Local Search | WD Marketing",
+   "tl": 60,
+   "desc": "Local SEO London for Google Maps, Google Business Profile, service pages and qualified enquiries. Founder-led strategy and implementation by WD Marketing.",
+   "dl": 154,
+   "canonical": "https://wdmarketing.co.uk/services/local-seo-london",
+   "robots": "index, follow",
+   "h1": [
+    "Local SEO London. Be found where your customers are already looking."
+   ],
+   "h2": 13,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 4,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1557
+  },
+  "/services/meta-ads": {
+   "title": "Meta Ads Agency London | Facebook Ads | WD Marketing",
+   "tl": 52,
+   "desc": "Meta Ads management for London businesses across Facebook and Instagram, with creative testing, landing pages, CRM follow-up and conversion tracking.",
+   "dl": 149,
+   "canonical": "https://wdmarketing.co.uk/services/meta-ads",
+   "robots": "index, follow",
+   "h1": [
+    "Meta Ads Agency London. From attention to a managed sales pipeline."
+   ],
+   "h2": 13,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 3,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1444
+  },
+  "/services/paid-acquisition": {
+   "title": "Google Ads Agency London | PPC Management | WD Marketing",
+   "tl": 56,
+   "desc": "Google Ads and paid-media management for London businesses, connecting search intent, landing pages, conversion tracking and lead quality.",
+   "dl": 138,
+   "canonical": "https://wdmarketing.co.uk/services/paid-acquisition",
+   "robots": "index, follow",
+   "h1": [
+    "Google Ads management. Built around lead quality."
+   ],
+   "h2": 11,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 863
+  },
+  "/services/seo": {
+   "title": "SEO Agency London | SEO Services | WD Marketing",
+   "tl": 47,
+   "desc": "SEO services for London businesses, connecting search strategy, website improvements and enquiry tracking. Discuss your project with WD Marketing.",
+   "dl": 146,
+   "canonical": "https://wdmarketing.co.uk/services/seo",
+   "robots": "index, follow",
+   "h1": [
+    "SEO agency London. Built around the work you want to win."
+   ],
+   "h2": 11,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 7,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1349
+  },
+  "/services/technical-seo-london": {
+   "title": "Technical SEO London | Audits & Fixes | WD Marketing",
+   "tl": 52,
+   "desc": "Technical SEO London for crawling, indexation, canonicals, Core Web Vitals, structured data and migrations. Audits, fixes and validation by WD Marketing.",
+   "dl": 153,
+   "canonical": "https://wdmarketing.co.uk/services/technical-seo-london",
+   "robots": "index, follow",
+   "h1": [
+    "Technical SEO London. Make every important page easier to crawl, index and understand."
+   ],
+   "h2": 12,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1543
+  },
+  "/services/web-conversion": {
+   "title": "Web Design London | Lead-Focused Websites | WD Marketing",
+   "tl": 56,
+   "desc": "Responsive web design in London for service businesses and ecommerce, built with technical SEO, landing pages and conversion tracking.",
+   "dl": 134,
+   "canonical": "https://wdmarketing.co.uk/services/web-conversion",
+   "robots": "index, follow",
+   "h1": [
+    "Web design & SEO in London. Responsive. Enquiry-focused."
+   ],
+   "h2": 11,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "Service",
+    "BreadcrumbList"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1160
+  },
+  "/terms": {
+   "title": "Website Terms & Conditions | WD Marketing",
+   "tl": 41,
+   "desc": "Terms for using the WD Marketing website, its content and project enquiry service.",
+   "dl": 82,
+   "canonical": "https://wdmarketing.co.uk/terms",
+   "robots": "index, follow",
+   "h1": [
+    "Website terms"
+   ],
+   "h2": 13,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person"
+   ],
+   "imgs": 2,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 571
+  },
+  "/work": {
+   "title": "Web Design & SEO Case Studies | WD Marketing",
+   "tl": 44,
+   "desc": "WD Marketing case studies across web design, SEO, conversion, ecommerce and growth systems.",
+   "dl": 91,
+   "canonical": "https://wdmarketing.co.uk/work",
+   "robots": "index, follow",
+   "h1": [
+    "Business problems. Built into systems."
+   ],
+   "h2": 3,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 16,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 458
+  },
+  "/work/amici-executive-assistants": {
+   "title": "Amici Executive Assistants Case Study | WD Marketing",
+   "tl": 52,
+   "desc": "A clear front door to flexible executive and business support. See the strategy, deliverables and project context.",
+   "dl": 114,
+   "canonical": "https://wdmarketing.co.uk/work/amici-executive-assistants",
+   "robots": "index, follow",
+   "h1": [
+    "Amici Executive Assistants"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 180
+  },
+  "/work/bunyan-london": {
+   "title": "Construction Website Design | Bunyan London | WD Marketing",
+   "tl": 58,
+   "desc": "Explore Bunyan London\u2019s responsive construction website design, local SEO structure and quote-first user experience by WD Marketing.",
+   "dl": 132,
+   "canonical": "https://wdmarketing.co.uk/work/bunyan-london",
+   "robots": "index, follow",
+   "h1": [
+    "Bunyan London"
+   ],
+   "h2": 8,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 859
+  },
+  "/work/classic-kitchens-bathrooms-crm": {
+   "title": "Custom CRM for a Kitchen Company | Classic KB | WD Marketing",
+   "tl": 60,
+   "desc": "How WD Marketing built a custom CRM with Meta lead ads, WhatsApp, calls, SMS and automation in one dashboard for a London kitchen company. No CRM subscription.",
+   "dl": 159,
+   "canonical": "https://wdmarketing.co.uk/work/classic-kitchens-bathrooms-crm",
+   "robots": "index, follow",
+   "h1": [
+    "Classic Kitchens & Bathrooms"
+   ],
+   "h2": 13,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 14,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 1879
+  },
+  "/work/exp-auto-parts": {
+   "title": "EXP Auto Parts Case Study | WD Marketing",
+   "tl": 40,
+   "desc": "Structuring catalog, search and automation for a scalable automotive operation. See the strategy, deliverables and project context.",
+   "dl": 131,
+   "canonical": "https://wdmarketing.co.uk/work/exp-auto-parts",
+   "robots": "index, follow",
+   "h1": [
+    "EXP Auto Parts"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 189
+  },
+  "/work/floor-care-london": {
+   "title": "Floor Restoration Website | FloorCare London | WD Marketing",
+   "tl": 59,
+   "desc": "Explore WD Marketing\u2019s bespoke FloorCare London website, responsive UX, custom development, local SEO architecture and enquiry-focused design.",
+   "dl": 142,
+   "canonical": "https://wdmarketing.co.uk/work/floor-care-london",
+   "robots": "index, follow",
+   "h1": [
+    "FloorCare London"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 369
+  },
+  "/work/km-capital-roofing": {
+   "title": "K&M Capital Roofing Case Study | WD Marketing",
+   "tl": 45,
+   "desc": "Bringing roofing services and a straightforward estimate request into one place. See the strategy, deliverables and project context.",
+   "dl": 132,
+   "canonical": "https://wdmarketing.co.uk/work/km-capital-roofing",
+   "robots": "index, follow",
+   "h1": [
+    "K&M Capital Roofing"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 184
+  },
+  "/work/london-marble-stone": {
+   "title": "London Marble Stone Case Study | WD Marketing",
+   "tl": 45,
+   "desc": "A service-led website for marble restoration and stone polishing across London. See the strategy, deliverables and project context.",
+   "dl": 131,
+   "canonical": "https://wdmarketing.co.uk/work/london-marble-stone",
+   "robots": "index, follow",
+   "h1": [
+    "London Marble Stone"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 184
+  },
+  "/work/marble-stone-polishing": {
+   "title": "Marble & Stone Polishing London Case Study | WD Marketing",
+   "tl": 57,
+   "desc": "Making specialist stone restoration easy to understand and enquire about. See the strategy, deliverables and project context.",
+   "dl": 125,
+   "canonical": "https://wdmarketing.co.uk/work/marble-stone-polishing",
+   "robots": "index, follow",
+   "h1": [
+    "Marble & Stone Polishing London"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 183
+  },
+  "/work/mb-legacy-roofing": {
+   "title": "MB Legacy Roofing Case Study | WD Marketing",
+   "tl": 43,
+   "desc": "Rebuilding a legacy WordPress presence as a fast, structured London roofing platform. See the strategy, deliverables and project context.",
+   "dl": 137,
+   "canonical": "https://wdmarketing.co.uk/work/mb-legacy-roofing",
+   "robots": "index, follow",
+   "h1": [
+    "MB Legacy Roofing"
+   ],
+   "h2": 9,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 4,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 992
+  },
+  "/work/naranj-glasgow": {
+   "title": "Naranj Restaurant Case Study | WD Marketing",
+   "tl": 43,
+   "desc": "Connecting Glasgow diners with Naranj\u2019s food, atmosphere and reservations. See the strategy, deliverables and project context.",
+   "dl": 126,
+   "canonical": "https://wdmarketing.co.uk/work/naranj-glasgow",
+   "robots": "index, follow",
+   "h1": [
+    "Naranj Restaurant"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 172
+  },
+  "/work/prestige-painters": {
+   "title": "Prestige Painters Case Study | WD Marketing",
+   "tl": 43,
+   "desc": "A distinctive digital presence for a London painting and decorating business. See the strategy, deliverables and project context.",
+   "dl": 129,
+   "canonical": "https://wdmarketing.co.uk/work/prestige-painters",
+   "robots": "index, follow",
+   "h1": [
+    "Prestige Painters"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 181
+  },
+  "/work/sma-marble": {
+   "title": "SMA Marble Case Study | WD Marketing",
+   "tl": 36,
+   "desc": "Creating a premium, quote-led digital experience for a London stone worktop specialist. See the strategy, deliverables and project context.",
+   "dl": 139,
+   "canonical": "https://wdmarketing.co.uk/work/sma-marble",
+   "robots": "index, follow",
+   "h1": [
+    "SMA Marble"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 216
+  },
+  "/work/stone-pro-worktops": {
+   "title": "Stone Pro Worktops Case Study | WD Marketing",
+   "tl": 44,
+   "desc": "Turning a product-heavy stone business into a search-led acquisition platform. See the strategy, deliverables and project context.",
+   "dl": 130,
+   "canonical": "https://wdmarketing.co.uk/work/stone-pro-worktops",
+   "robots": "index, follow",
+   "h1": [
+    "Stone Pro Worktops"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 6,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 210
+  },
+  "/work/tim-paints-tiles": {
+   "title": "TIM Paints & Tiles Case Study | WD Marketing",
+   "tl": 44,
+   "desc": "A focused landing page for bathroom renovation enquiries in London. See the strategy, deliverables and project context.",
+   "dl": 119,
+   "canonical": "https://wdmarketing.co.uk/work/tim-paints-tiles",
+   "robots": "index, follow",
+   "h1": [
+    "TIM Paints & Tiles"
+   ],
+   "h2": 7,
+   "ld": [
+    [
+     "Organization",
+     "ProfessionalService"
+    ],
+    "WebSite",
+    "Person",
+    "BreadcrumbList"
+   ],
+   "imgs": 5,
+   "noalt": [
+    "/images/brand/wd-marketing-ribbon-mark.png",
+    "/images/brand/wd-marketing-ribbon-mark.png"
+   ],
+   "words": 185
+  }
+ },
+ "inlinks": {
+  "/": 38,
+  "/services/seo": 38,
+  "/privacy": 38,
+  "/terms": 38,
+  "/services/technical-seo-london": 38,
+  "/work": 38,
+  "/services/web-conversion": 38,
+  "/insights": 38,
+  "/contact": 38,
+  "/cookies": 38,
+  "/services/meta-ads": 38,
+  "/services/growth-infrastructure": 38,
+  "/services/conversion-rate-optimisation": 38,
+  "/industries/stone-worktops": 38,
+  "/services/local-seo-london": 38,
+  "/services/paid-acquisition": 38,
+  "/about": 38,
+  "/work/stone-pro-worktops": 6,
+  "/work/bunyan-london": 3,
+  "/work/classic-kitchens-bathrooms-crm": 4,
+  "/insights/landing-page-before-more-ad-spend": 6,
+  "/insights/seo-that-generates-leads": 3,
+  "/work/sma-marble": 5,
+  "/insights/growth-stack-for-local-services": 6,
+  "/work/london-marble-stone": 4,
+  "/work/marble-stone-polishing": 3,
+  "/insights/why-google-is-not-indexing-my-website": 6,
+  "/insights/core-web-vitals-website-speed-seo": 4,
+  "/insights/technical-seo-audit-checklist-london": 5,
+  "/insights/canonical-tags-duplicate-urls": 4,
+  "/work/mb-legacy-roofing": 6,
+  "/services": 8,
+  "/work/exp-auto-parts": 4,
+  "/work/tim-paints-tiles": 2,
+  "/work/floor-care-london": 2,
+  "/work/prestige-painters": 2,
+  "/work/km-capital-roofing": 2,
+  "/work/naranj-glasgow": 2,
+  "/work/amici-executive-assistants": 2
+ }
+}

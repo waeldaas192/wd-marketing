@@ -2,6 +2,7 @@ export const site = {
   name: "WD Marketing",
   url: "https://wdmarketing.co.uk",
   email: "hello@wdmarketing.co.uk",
+  phone: { display: "07380 933809", e164: "+447380933809" },
   location: "London, United Kingdom",
   description:
     "Founder-led web design, SEO, Google and Meta Ads, and conversion tracking for London service businesses, with specialist stone and worktop experience.",

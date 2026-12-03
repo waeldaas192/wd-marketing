@@ -18,11 +18,12 @@ export function siteGraph() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": organizationId,
         name: site.name,
         url: site.url,
         email: site.email,
+        telephone: site.phone.e164,
         description: site.description,
         logo: new URL(assets.brand.mark.src, site.url).toString(),
         image: new URL(assets.brand.og.src, site.url).toString(),
@@ -42,7 +43,7 @@ export function siteGraph() {
       {
         "@type": "Person",
         "@id": founderId,
-        name: "Wael Daas",
+        name: "Wael Al-Daas",
         url: `${site.url}/about`,
         image: new URL(assets.founder.portraitWide.src, site.url).toString(),
         jobTitle: "Founder / Digital Growth Strategist",

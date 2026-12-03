@@ -13,11 +13,11 @@ import { stoneWorktopsIndustry as industry } from "@/data/industries";
 import styles from "./page.module.css";
 
 const pathname = "/industries/stone-worktops";
-const description = "Web design, SEO, Google and Meta Ads for stone and worktop companies. Discover real WD Marketing projects involving material catalogues, mobile browsing and quote journeys.";
+const description = "Web design, SEO, Google and Meta Ads for stone and worktop companies, with real projects covering material catalogues and quote journeys.";
 const featuredSlugs = new Set<string>(industry.projectSlugs);
 const featuredProjects = projects.filter(project => featuredSlugs.has(project.slug));
 
-export const metadata = pageMetadata("Stone & Worktop Company Marketing | Web, SEO & Ads", description, pathname);
+export const metadata = pageMetadata("Marketing for Stone & Worktop Companies", description, pathname);
 
 export default function StoneWorktopsPage() {
   return <>
