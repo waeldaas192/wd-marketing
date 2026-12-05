@@ -19,6 +19,7 @@ const coreRoutes = [
   "/work",
   "/industries/stone-worktops",
   "/industries/trades",
+  "/industries/roofing",
   "/about",
   "/insights",
   "/contact",
