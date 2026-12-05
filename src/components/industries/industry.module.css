@@ -20,3 +20,18 @@
 .cta > a { flex-shrink:0; }
 @media(max-width:1050px) { .services {grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media(max-width:760px) { .challengeGrid,.services,.projectGrid {grid-template-columns:1fr;} .cta {align-items:flex-start;flex-direction:column;} }
+.deepDive { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.deepDive article { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:clamp(22px,2.6vw,34px); min-width:0; }
+.deepDive h3 { margin:22px 0 12px; font-size:var(--type-card); font-weight:var(--weight-heading); line-height:1.2; }
+.deepDive p { margin:0; color:var(--muted); line-height:var(--body-leading); }
+.tradeList { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+.tradeList a { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:56px; padding:14px 18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); font-weight:var(--weight-control); }
+.tradeList a:hover,.tradeList a:focus-visible { border-color:var(--accent); }
+.faq { max-width:860px; border-top:1px solid var(--line); }
+.faq details { border-bottom:1px solid var(--line); }
+.faq summary { display:flex; justify-content:space-between; gap:20px; padding:20px 0; cursor:pointer; list-style:none; font-size:1.02rem; font-weight:var(--weight-control); }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; flex:none; color:var(--accent); font-weight:400; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { max-width:68ch; margin:-4px 0 22px; color:var(--muted); line-height:1.72; }
+@media(max-width:760px) { .deepDive {grid-template-columns:1fr;} }

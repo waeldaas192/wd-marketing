@@ -18,6 +18,7 @@ const coreRoutes = [
   "/services/growth-infrastructure",
   "/work",
   "/industries/stone-worktops",
+  "/industries/trades",
   "/about",
   "/insights",
   "/contact",
