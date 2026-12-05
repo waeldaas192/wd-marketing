@@ -51,7 +51,7 @@ export const tradesIndustry: IndustryPageData = {
     { title: "Tracking every call and quote", copy: "GA4, Google Tag Manager and enquiry tracking show which searches, adverts and pages produced real enquiries. Where it helps, leads flow into a custom dashboard instead of another monthly CRM subscription, as built for Classic Kitchens & Bathrooms." },
   ],
   trades: [
-    { label: "Roofing", href: "/work/mb-legacy-roofing" },
+    { label: "Roofing", href: "/industries/roofing" },
     { label: "Building & renovation", href: "/work/bunyan-london" },
     { label: "Painting & decorating", href: "/work/prestige-painters" },
     { label: "Kitchens & bathrooms", href: "/work/classic-kitchens-bathrooms-crm" },
@@ -71,5 +71,44 @@ export const tradesIndustry: IndustryPageData = {
     { question: "Do I need a new website before doing SEO or ads?", answer: "Not always. If your current site is fast, indexable and makes calling easy, it can be improved. If it is slow or hard to update, a rebuild is often cheaper than paying for traffic that does not convert." },
     { question: "Should I rely on Checkatrade or MyBuilder instead?", answer: "Directories can bring work, but you pay for leads or membership and appear next to competing trades on the same page. Your own website, Business Profile and reviews build an asset you keep. Many trades use both while their own search visibility grows." },
     { question: "How much does it cost?", answer: "Scope comes before price. After a short call about your trade, the areas you cover and your current website, you receive a written proposal with the scope and cost before any work starts." },
+  ],
+};
+
+export const roofingIndustry: IndustryPageData = {
+  slug: "roofing",
+  name: "Roofing Companies",
+  title: "SEO for Roofers",
+  accent: "and roofing websites that win local jobs.",
+  summary: "Local SEO, fast roofing websites and Google Ads for roofing contractors in London and across the UK. Built by a specialist who has already rebuilt a London roofing company’s website from the ground up, with every call and estimate request tracked.",
+  projectSlugs: ["mb-legacy-roofing", "km-capital-roofing"],
+  challenges: [
+    { title: "Urgent searches go to whoever Google trusts", copy: "Leaks and storm damage send homeowners straight to “roofer near me”. The map pack and the first organic results take most of those calls, so a missing Business Profile or thin service pages hand the job to a competitor." },
+    { title: "Directories and lead sites take a cut", copy: "Checkatrade, MyBuilder and lead-generation sites charge per lead or per month and show you beside other roofers. Your own search visibility is the work you do not have to share." },
+    { title: "Every job type needs its own page", copy: "Flat roofs, slate and tile repairs, chimney work, guttering and fascias are searched separately. One generic “roofing services” page rarely ranks for any of them." },
+  ],
+  approach: [
+    { title: "Local SEO for roofers", copy: "A complete Google Business Profile with the right categories and service areas, a steady routine for genuine reviews, and consistent business details across the web. These are the signals Google uses to decide which roofers appear in the map pack for searches in your area." },
+    { title: "Service pages that match how people search", copy: "Separate pages for the work you want more of, such as flat roof installation, roof repairs, chimney repairs, guttering and fascias, each with real project photos, the areas you cover and a clear way to request an estimate. Area pages are added only where you genuinely work." },
+    { title: "A fast roofing website built for phones", copy: "Most roofing enquiries start on a phone, often in a hurry. Click-to-call, WhatsApp, a short estimate form and fast loading come first. In a Google PageSpeed Insights snapshot (September 2026), the MB Legacy Roofing rebuild scored 99 for desktop performance, 90 for mobile and 100 for SEO." },
+    { title: "Google Ads and tracking for roofing jobs", copy: "Search campaigns for high-intent jobs such as emergency repairs, pointed at the matching service page, with calls and forms tracked through GA4 and Google Tag Manager. You see which keywords and pages produce real estimate requests, not just clicks." },
+  ],
+  trades: [
+    { label: "MB Legacy Roofing case study", href: "/work/mb-legacy-roofing" },
+    { label: "K&M Capital Roofing case study", href: "/work/km-capital-roofing" },
+    { label: "All trades & contractors", href: "/industries/trades" },
+    { label: "Local SEO London", href: "/services/local-seo-london" },
+  ],
+  services: [
+    { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and area signals for the map pack." },
+    { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Fast, call-first roofing websites with one page per job type." },
+    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for emergency and high-value roofing jobs." },
+    { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and call tracking so you know what brings the work." },
+  ],
+  faqs: [
+    { question: "How do roofers get more leads from Google?", answer: "Three things move the needle most: a complete Google Business Profile with genuine reviews, a separate page for each roofing service you want more of, and a fast website that makes calling easy on a phone. Paid search can add urgent jobs while organic visibility grows." },
+    { question: "Is local SEO or Google Ads better for a roofing company?", answer: "They do different jobs. Google Ads can bring calls within days but stop when the budget stops. Local SEO takes longer but keeps working without paying for each click. Most roofing companies benefit from ads for urgent jobs and SEO for long-term growth." },
+    { question: "Do I need a page for every area I cover?", answer: "Only for areas where you genuinely work and can show it. Copying the same page for dozens of towns rarely ranks and can hold the rest of the site back. A few honest area pages with real jobs in them are worth more." },
+    { question: "Can you improve my existing roofing website instead of rebuilding it?", answer: "Often, yes. If the site is fast and easy to update, adding service pages, fixing technical issues and improving calls to action may be enough. If it is slow or built on a heavy page builder, a rebuild like MB Legacy Roofing’s is usually the better investment." },
+    { question: "Do you work with roofers outside London?", answer: "Yes. WD Marketing is based in London, but SEO, websites and Google Ads for roofing companies can be delivered anywhere in the UK. The work is always built around the areas you actually serve." },
   ],
 };
