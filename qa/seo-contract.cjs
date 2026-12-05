@@ -370,6 +370,16 @@ assert.ok(llms.includes('/industries/stone-worktops'), 'Sector missing from llms
 assert.ok(read('src/lib/measurement.ts').includes('"/industries/stone-worktops"'), 'Measurement page path must be mapped');
 assert.ok(read('src/app/work/page.tsx').includes('/industries/stone-worktops'), 'Work page must link to sector page');
 assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/stone-worktops'), 'Stone case studies must link to the sector hub');
+const tradesPath = 'src/app/industries/trades/page.tsx';
+assert.ok(fs.existsSync(tradesPath), 'Trades industry page must exist');
+const tradesPage = read(tradesPath);
+for (const needle of ['serviceSchema','featuredProjects','asset.ready']) assert.ok(tradesPage.includes(needle), `Trades page must include ${needle}`);
+assert.ok(!tradesPage.includes('FAQPage'), 'Trades page must not add FAQPage markup');
+assert.ok(sitemap.includes('"/industries/trades"'), 'Trades page missing from sitemap');
+assert.ok(redirects.includes('/industries/trades/ /industries/trades 301'), 'Trades page must resolve canonical trailing slash');
+assert.ok(llms.includes('/industries/trades'), 'Trades page missing from llms discovery');
+assert.ok(read('src/lib/measurement.ts').includes('"/industries/trades"'), 'Measurement page path must be mapped for trades');
+assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/trades'), 'Trade case studies must link to the trades hub');
 assert.ok(sitemap.includes('item.modified ?? item.date'), 'Insight sitemap lastmod must use real editorial dates only');
 assert.ok(sitemap.includes('...(lastModified ? { lastModified } : {})'), 'Undated pages must not receive synthetic lastmod timestamps');
 const projectData = read('src/data/projects.ts');

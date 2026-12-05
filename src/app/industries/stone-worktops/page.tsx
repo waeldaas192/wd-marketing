@@ -10,7 +10,7 @@ import { serviceSchema } from "@/lib/structured-data";
 import { resolveMedia } from "@/lib/media";
 import { projects } from "@/data/projects";
 import { stoneWorktopsIndustry as industry } from "@/data/industries";
-import styles from "./page.module.css";
+import styles from "@/components/industries/industry.module.css";
 
 const pathname = "/industries/stone-worktops";
 const description = "Web design, SEO, Google and Meta Ads for stone and worktop companies, with real projects covering material catalogues and quote journeys.";
