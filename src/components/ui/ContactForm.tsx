@@ -7,10 +7,12 @@ import type { ContactConfig } from "@/lib/address-types";
 import { SecurityCheck } from "./SecurityCheck";
 import { ArrowIcon, CheckIcon, SendRocketIcon } from "./Icons";
 import { site } from "@/data/site";
+import { LibraryIcon, type LibraryIconName } from "./LibraryIcon";
 import styles from "./ContactForm.module.css";
 const labels = ["Your project", "Contact details"];
 const fieldsByStep: (keyof Brief)[][] = [["service", "budget", "message"], ["name", "email", "phone", "company", "website"]];
 const serviceLabels = [["A better website", "Design, performance and enquiries"], ["Get found on Google", "SEO and organic growth"], ["Reach customers with ads", "Google Ads and paid campaigns"], ["Connect my marketing", "Analytics, CRM and automation"], ["Help me choose", "A plan across more than one service"]];
+const serviceIcons: LibraryIconName[] = ["panels-top-left", "search", "megaphone", "workflow", "compass"];
 const MIN_SEND_MOTION_MS = 1050;
 export function ContactForm() {
   const [step, setStep] = useState(0), [furthest, setFurthest] = useState(0);
@@ -94,8 +96,8 @@ export function ContactForm() {
       <p className={styles.intro}>{["Choose a starting point. We’ll help with the details.", "Only your name and email are required. You can go back to change your project details before sending."][step]}</p>
       <div className={styles.srOnly} aria-hidden="true"><label>Leave this empty<input name="websiteCheck" tabIndex={-1} autoComplete="off"/></label></div>
       <fieldset className={styles.panel} hidden={step !== 0} disabled={locked}><legend className={styles.srOnly}>Your project</legend>
-        <div className={styles.serviceGrid}>{contactServices.map((item, index) => <label key={item}><input type="radio" name="service" value={item} checked={brief.service === item} onChange={() => update("service", item)} required aria-invalid={!!errors.service} aria-describedby={errors.service ? "error-service" : undefined}/><span><strong>{serviceLabels[index][0]}</strong><small>{serviceLabels[index][1]}</small></span></label>)}</div>{error("service")}
-        <div className={styles.field}><label htmlFor="project-budget">Indicative budget <small>It’s OK to be unsure</small></label><select id="project-budget" name="budget" value={brief.budget} onChange={event => update("budget", event.target.value)} aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "error-budget" : undefined}>{contactBudgets.map(item => <option key={item}>{item}</option>)}</select>{error("budget")}</div>
+        <div className={styles.serviceGrid}>{contactServices.map((item, index) => <label key={item} className={styles.serviceOption}><input type="radio" name="service" value={item} checked={brief.service === item} onChange={() => update("service", item)} required aria-invalid={!!errors.service} aria-describedby={errors.service ? "error-service" : undefined}/><span className={styles.serviceIcon} aria-hidden="true"><LibraryIcon name={serviceIcons[index]} size={22}/></span><span className={styles.serviceText}><strong>{serviceLabels[index][0]}</strong><small>{serviceLabels[index][1]}</small></span><span className={styles.serviceTick} aria-hidden="true"><CheckIcon size={14}/></span></label>)}</div>{error("service")}
+        <fieldset className={styles.budget} aria-describedby={errors.budget ? "error-budget" : "budget-hint"}><legend>Indicative budget <small id="budget-hint">It’s OK to be unsure</small></legend><div className={styles.budgetChips}>{contactBudgets.map(item => <label key={item}><input type="radio" name="budget" value={item} checked={brief.budget === item} onChange={() => update("budget", item)} aria-invalid={!!errors.budget}/><span>{item}</span></label>)}</div>{error("budget")}</fieldset>
         <div className={styles.field}><label htmlFor="project-message">What would success look like?</label><textarea id="project-message" name="message" value={brief.message} onChange={event => update("message", event.target.value)} required minLength={10} maxLength={5000} rows={4} placeholder="A little about your business, your goal and any timing…" aria-invalid={!!errors.message} aria-describedby={errors.message ? "error-message" : "message-hint"}/>{error("message")}<small id="message-hint">A few sentences are enough. Please leave out passwords and sensitive information.</small></div>
         {!brief.message && <div className={styles.starters} aria-label="Start your description">{["I’d like more local enquiries. ", "I need a new website for my business. ", "I want to improve our marketing results. "].map(text => <button type="button" key={text} onClick={() => { update("message", text); formRef.current?.querySelector<HTMLElement>("#project-message")?.focus(); }}>{text.trim()} +</button>)}</div>}
       </fieldset>

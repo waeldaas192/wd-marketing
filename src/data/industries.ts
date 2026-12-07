@@ -51,10 +51,10 @@ export const tradesIndustry: IndustryPageData = {
     { title: "Tracking every call and quote", copy: "GA4, Google Tag Manager and enquiry tracking show which searches, adverts and pages produced real enquiries. Where it helps, leads flow into a custom dashboard instead of another monthly CRM subscription, as built for Classic Kitchens & Bathrooms." },
   ],
   trades: [
-    { label: "Roofing", href: "/work/mb-legacy-roofing" },
-    { label: "Building & renovation", href: "/work/bunyan-london" },
+    { label: "Roofing", href: "/industries/roofing" },
+    { label: "Building & construction", href: "/industries/construction" },
     { label: "Painting & decorating", href: "/work/prestige-painters" },
-    { label: "Kitchens & bathrooms", href: "/work/classic-kitchens-bathrooms-crm" },
+    { label: "Kitchens & bathrooms", href: "/industries/kitchens-bathrooms" },
     { label: "Bathroom tiling", href: "/work/tim-paints-tiles" },
     { label: "Floor cleaning & restoration", href: "/work/floor-care-london" },
     { label: "Stone & worktops", href: "/industries/stone-worktops" },
@@ -71,5 +71,123 @@ export const tradesIndustry: IndustryPageData = {
     { question: "Do I need a new website before doing SEO or ads?", answer: "Not always. If your current site is fast, indexable and makes calling easy, it can be improved. If it is slow or hard to update, a rebuild is often cheaper than paying for traffic that does not convert." },
     { question: "Should I rely on Checkatrade or MyBuilder instead?", answer: "Directories can bring work, but you pay for leads or membership and appear next to competing trades on the same page. Your own website, Business Profile and reviews build an asset you keep. Many trades use both while their own search visibility grows." },
     { question: "How much does it cost?", answer: "Scope comes before price. After a short call about your trade, the areas you cover and your current website, you receive a written proposal with the scope and cost before any work starts." },
+  ],
+};
+
+export const roofingIndustry: IndustryPageData = {
+  slug: "roofing",
+  name: "Roofing Companies",
+  title: "SEO for Roofers",
+  accent: "and roofing websites that win local jobs.",
+  summary: "Local SEO, fast roofing websites and Google Ads for roofing contractors in London and across the UK. Built by a specialist who has already rebuilt a London roofing company’s website from the ground up, with every call and estimate request tracked.",
+  projectSlugs: ["mb-legacy-roofing", "km-capital-roofing"],
+  challenges: [
+    { title: "Urgent searches go to whoever Google trusts", copy: "Leaks and storm damage send homeowners straight to “roofer near me”. The map pack and the first organic results take most of those calls, so a missing Business Profile or thin service pages hand the job to a competitor." },
+    { title: "Directories and lead sites take a cut", copy: "Checkatrade, MyBuilder and lead-generation sites charge per lead or per month and show you beside other roofers. Your own search visibility is the work you do not have to share." },
+    { title: "Every job type needs its own page", copy: "Flat roofs, slate and tile repairs, chimney work, guttering and fascias are searched separately. One generic “roofing services” page rarely ranks for any of them." },
+  ],
+  approach: [
+    { title: "Local SEO for roofers", copy: "A complete Google Business Profile with the right categories and service areas, a steady routine for genuine reviews, and consistent business details across the web. These are the signals Google uses to decide which roofers appear in the map pack for searches in your area." },
+    { title: "Service pages that match how people search", copy: "Separate pages for the work you want more of, such as flat roof installation, roof repairs, chimney repairs, guttering and fascias, each with real project photos, the areas you cover and a clear way to request an estimate. Area pages are added only where you genuinely work." },
+    { title: "A fast roofing website built for phones", copy: "Most roofing enquiries start on a phone, often in a hurry. Click-to-call, WhatsApp, a short estimate form and fast loading come first. In a Google PageSpeed Insights snapshot (September 2026), the MB Legacy Roofing rebuild scored 99 for desktop performance, 90 for mobile and 100 for SEO." },
+    { title: "Google Ads and tracking for roofing jobs", copy: "Search campaigns for high-intent jobs such as emergency repairs, pointed at the matching service page, with calls and forms tracked through GA4 and Google Tag Manager. You see which keywords and pages produce real estimate requests, not just clicks." },
+  ],
+  trades: [
+    { label: "MB Legacy Roofing case study", href: "/work/mb-legacy-roofing" },
+    { label: "K&M Capital Roofing case study", href: "/work/km-capital-roofing" },
+    { label: "All trades & contractors", href: "/industries/trades" },
+    { label: "Local SEO London", href: "/services/local-seo-london" },
+  ],
+  services: [
+    { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and area signals for the map pack." },
+    { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Fast, call-first roofing websites with one page per job type." },
+    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for emergency and high-value roofing jobs." },
+    { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and call tracking so you know what brings the work." },
+  ],
+  faqs: [
+    { question: "How do roofers get more leads from Google?", answer: "Three things move the needle most: a complete Google Business Profile with genuine reviews, a separate page for each roofing service you want more of, and a fast website that makes calling easy on a phone. Paid search can add urgent jobs while organic visibility grows." },
+    { question: "Is local SEO or Google Ads better for a roofing company?", answer: "They do different jobs. Google Ads can bring calls within days but stop when the budget stops. Local SEO takes longer but keeps working without paying for each click. Most roofing companies benefit from ads for urgent jobs and SEO for long-term growth." },
+    { question: "Do I need a page for every area I cover?", answer: "Only for areas where you genuinely work and can show it. Copying the same page for dozens of towns rarely ranks and can hold the rest of the site back. A few honest area pages with real jobs in them are worth more." },
+    { question: "Can you improve my existing roofing website instead of rebuilding it?", answer: "Often, yes. If the site is fast and easy to update, adding service pages, fixing technical issues and improving calls to action may be enough. If it is slow or built on a heavy page builder, a rebuild like MB Legacy Roofing’s is usually the better investment." },
+    { question: "Do you work with roofers outside London?", answer: "Yes. WD Marketing is based in London, but SEO, websites and Google Ads for roofing companies can be delivered anywhere in the UK. The work is always built around the areas you actually serve." },
+  ],
+};
+
+export const kitchensBathroomsIndustry: IndustryPageData = {
+  slug: "kitchens-bathrooms",
+  name: "Kitchen & Bathroom Companies",
+  title: "Digital Marketing",
+  accent: "for Kitchen & Bathroom Fitters.",
+  summary: "Websites, local SEO, Meta lead ads and a lead dashboard for kitchen fitters, bathroom fitters and worktop companies in London and the UK. Built by a specialist who has already delivered a custom CRM for a London kitchen and bathroom company and quote-led websites for worktop and bathroom businesses.",
+  projectSlugs: ["classic-kitchens-bathrooms-crm", "tim-paints-tiles", "stone-pro-worktops", "sma-marble"],
+  challenges: [
+    { title: "High-value jobs, long decisions", copy: "A new kitchen or bathroom is planned over weeks. Customers compare photos, finishes and reviews several times before they ask for a quote, so the website has to keep working long after the first visit." },
+    { title: "Leads scattered across too many places", copy: "Enquiries arrive through the website, Facebook and Instagram lead forms, WhatsApp and phone calls. When nobody owns the follow-up, warm leads go cold before a designer visits." },
+    { title: "Showing the work without slowing the site", copy: "Kitchen and bathroom buyers want to see finished projects, but large galleries can make pages slow on a phone. Images need to be prepared properly, not just uploaded." },
+  ],
+  approach: [
+    { title: "Meta lead ads for visual work", copy: "Kitchens and bathrooms sell on pictures, which makes Facebook and Instagram lead ads a strong fit. Each campaign uses real project photos, a short lead form with the questions you need to price the job, and an instant alert so you can call back while the customer is still comparing quotes." },
+    { title: "One dashboard for every lead", copy: "For Classic Kitchens & Bathrooms, WD Marketing built a private CRM that pulls in Meta lead ads and website enquiries, puts WhatsApp, calls, SMS and email on each customer profile, and moves every job from first contact to quotation, invoice and installation, without a monthly CRM licence." },
+    { title: "SEO for kitchen and bathroom companies", copy: "Separate pages for fitted kitchens, bathroom renovations, worktops and the areas you genuinely cover, plus a complete Google Business Profile and a routine for collecting genuine reviews. The goal is to be found when someone searches for a kitchen fitter or bathroom renovation near them, not only when they already know your name." },
+    { title: "A website that books the survey", copy: "Fast, mobile-first pages with finished projects, clear steps from design to installation, and a quote form that captures room size, style and timing. Calls, WhatsApp messages and form enquiries are tracked so you can see which channel brings the work." },
+  ],
+  trades: [
+    { label: "Classic Kitchens & Bathrooms CRM case study", href: "/work/classic-kitchens-bathrooms-crm" },
+    { label: "TIM bathroom renovation landing page", href: "/work/tim-paints-tiles" },
+    { label: "Stone & worktop companies", href: "/industries/stone-worktops" },
+    { label: "All trades & contractors", href: "/industries/trades" },
+    { label: "Meta Ads", href: "/services/meta-ads" },
+  ],
+  services: [
+    { name: "Meta Ads", href: "/services/meta-ads", copy: "Lead ads built on real project photos, with instant alerts." },
+    { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Project-led websites with a quote form that captures the details." },
+    { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and service pages for the areas you cover." },
+    { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "Lead dashboards, GA4 and tracking so every enquiry is followed up." },
+  ],
+  faqs: [
+    { question: "What is the best way to get kitchen fitting leads?", answer: "For most kitchen fitters it is a mix: Meta lead ads to reach people who are planning a new kitchen, a Google Business Profile with genuine reviews for local searches, and a website that shows finished projects and makes requesting a quote easy. Fast follow-up matters as much as the lead source." },
+    { question: "Do Facebook and Instagram ads work for kitchen and bathroom companies?", answer: "They can work well because the work is visual and the customer is often browsing ideas before searching. The adverts need real project photos, a lead form that asks the right questions and someone who calls back quickly. Lead quality should be judged by surveys booked, not by cost per lead alone." },
+    { question: "Do I need a CRM for my kitchen or bathroom business?", answer: "If leads come from several places and more than one person follows them up, a simple system helps. That can be an existing CRM or a custom dashboard like the one built for Classic Kitchens & Bathrooms. The right choice depends on how many leads you handle and how you sell." },
+    { question: "Can you work with my existing website?", answer: "Often, yes. If the current site is fast and easy to update, adding project pages, a better quote form and tracking may be enough. If it is slow or hard to change, a rebuild is usually the better investment before paying for advertising." },
+    { question: "Do you work with kitchen and bathroom companies outside London?", answer: "Yes. WD Marketing is based in London, but websites, SEO, Meta Ads and lead systems can be delivered for companies anywhere in the UK. Local SEO is always built around the areas you actually serve." },
+  ],
+};
+
+export const constructionIndustry: IndustryPageData = {
+  slug: "construction",
+  name: "Construction & Building Companies",
+  title: "SEO & Marketing",
+  accent: "for Construction Companies and Builders.",
+  summary: "SEO, quote-first websites and Google Ads for builders, renovation contractors and construction companies in London and the UK. Built by a specialist who has already delivered a London building and renovation website, with enquiries tracked back to where they came from.",
+  projectSlugs: ["bunyan-london", "mb-legacy-roofing", "prestige-painters"],
+  challenges: [
+    { title: "Every project type is searched separately", copy: "Extensions, loft conversions, refurbishments, new builds and structural work each have their own searches. A single “our services” page rarely ranks for any of them." },
+    { title: "Trust has to be earned before the site visit", copy: "Building projects are expensive and slow to reverse. Customers look for finished work, a clear process, insurance and accreditations you genuinely hold before they let a builder quote." },
+    { title: "Small jobs crowd out the right ones", copy: "Without clear pages and qualifying questions, a builder can spend days pricing work that was never a fit. The website should attract and filter for the projects you want." },
+  ],
+  approach: [
+    { title: "SEO for construction companies", copy: "One page for each type of project you want more of, with real photos, the areas you cover and a clear next step. Technical foundations come first: fast, indexable pages, accurate business details and structured data that matches what is on the page. Area pages are added only where you genuinely work." },
+    { title: "Web design for builders", copy: "A quote-first website that explains how a project runs from survey to handover, shows finished work, and asks for the details you need before a site visit: project type, postcode, budget range and timing. On mobile, calling stays one tap away, as with the click-to-call actions and sticky contact bar on the Bunyan London build." },
+    { title: "Local search and reviews", copy: "A complete Google Business Profile with the right categories, consistent business details across the web and a simple routine for collecting genuine reviews after each project. These are the signals behind the map pack for searches such as builders or extension contractors near me." },
+    { title: "Google Ads with tracked enquiries", copy: "Search campaigns for high-value project types, each pointing at its matching page, with calls and forms tracked through GA4 and Google Tag Manager. You see which searches and pages produce real quote requests, not just clicks." },
+  ],
+  trades: [
+    { label: "Bunyan London case study", href: "/work/bunyan-london" },
+    { label: "Roofing companies", href: "/industries/roofing" },
+    { label: "Kitchen & bathroom companies", href: "/industries/kitchens-bathrooms" },
+    { label: "All trades & contractors", href: "/industries/trades" },
+  ],
+  services: [
+    { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Quote-first construction websites with a page for each project type." },
+    { name: "SEO & Organic Growth", href: "/services/seo", copy: "Project and service pages based on how customers actually search." },
+    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for high-value projects, pointed at matching pages." },
+    { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and enquiry tracking so you know what brings the work." },
+  ],
+  faqs: [
+    { question: "How can a construction company get more leads online?", answer: "Start with the basics that decide trust: a fast website with a page for each project type, real photos of finished work, a complete Google Business Profile and genuine reviews. Google Ads can add enquiries for specific high-value projects while organic visibility grows." },
+    { question: "How long does SEO take for builders?", answer: "It depends on the competition in your area and where your website starts from. Technical fixes, the Business Profile and core project pages can show movement within a few months; competitive London searches take longer. You see rankings and enquiries reported, not just traffic." },
+    { question: "Should builders use Checkatrade or their own website?", answer: "Directories can bring work, but you pay for membership or leads and appear beside competitors. Your own website, Business Profile and reviews build an asset you keep. Many builders use both while their own search visibility grows." },
+    { question: "What should a builder's website include?", answer: "Clear project types, finished work with real photos, the areas you cover, how a project runs from survey to handover, accreditations and insurance you genuinely hold, and a quote form that asks the questions you need before a site visit." },
+    { question: "Do you work with construction companies outside London?", answer: "Yes. WD Marketing is based in London, but websites, SEO and Google Ads can be delivered for construction companies anywhere in the UK, always built around the areas you actually serve." },
   ],
 };

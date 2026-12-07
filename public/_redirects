@@ -1,6 +1,9 @@
 # Canonical trailing-slash redirects for the new site
 /industries/stone-worktops/ /industries/stone-worktops 301
 /industries/trades/ /industries/trades 301
+/industries/roofing/ /industries/roofing 301
+/industries/kitchens-bathrooms/ /industries/kitchens-bathrooms 301
+/industries/construction/ /industries/construction 301
 /about/ /about 301
 /contact/ /contact 301
 /insights/ /insights 301

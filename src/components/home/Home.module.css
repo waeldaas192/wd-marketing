@@ -160,6 +160,7 @@
 .sectorList dt { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
 .sectorList dt a { text-decoration: underline; text-decoration-color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .sectorList dd { margin: 0; color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.65; }
+.sectorList dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--glow); text-underline-offset: 4px; }
 
 /* Founder */
 .founder { background: #fff; color: var(--ink); padding-block: clamp(80px, 9vw, 136px); }
