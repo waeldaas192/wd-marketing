@@ -10,6 +10,8 @@ export type IndustryPageData = {
   approach?: readonly { title: string; copy: string }[];
   trades?: readonly { label: string; href: string }[];
   faqs?: readonly { question: string; answer: string }[];
+  campaigns?: readonly { label: string; kind: string; metrics: readonly { value: string; label: string }[]; copy: string }[];
+  campaignNote?: string;
 };
 
 export const stoneWorktopsIndustry: IndustryPageData = {
@@ -29,6 +31,31 @@ export const stoneWorktopsIndustry: IndustryPageData = {
     { name: "SEO & Organic Growth", href: "/services/seo", copy: "Clear material, service and location pages based on genuine buyer questions." },
     { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Relevant adverts aligned with landing pages and meaningful customer actions." },
     { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and enquiry tracking so activity is measured rather than assumed." },
+  ],
+  approach: [
+    { title: "Material catalogues that lead to a quote", copy: "Quartz, granite, marble, porcelain and sintered stone organised the way customers compare them: by colour, finish, price band and use. Every colour page links to a sample, a showroom visit or a quote request, so browsing turns into an enquiry rather than a dead end. For SMA Marble and Stone Pro Worktops, the catalogue and the quote journey were planned together." },
+    { title: "Meta lead ads for worktop buyers", copy: "Worktops are bought on looks, which suits Facebook and Instagram. Campaigns use real installation photos and a short lead form that asks for kitchen size, material preference and postcode. The recorded campaigns below generated form leads at £6.06 and £8.37 per lead; those figures describe those campaigns only, not a forecast." },
+    { title: "Local SEO for stone and worktop companies", copy: "Separate pages for the materials and services you want more of, such as quartz worktops, granite worktops, templating and fitting, and stone restoration, plus a complete Google Business Profile and genuine reviews. Area pages are added only where you genuinely install." },
+    { title: "Fast follow-up and tracking", copy: "Worktop leads cool quickly once a customer has two other quotes. New enquiries can be sent straight to WhatsApp or a lead dashboard, and GA4 and Google Tag Manager record which colours, pages and adverts produced real quote requests." },
+  ],
+  campaigns: [
+    { label: "London quartz worktops", kind: "Meta lead generation", metrics: [{ value: "344", label: "Meta form leads" }, { value: "£6.06", label: "Cost per form lead" }, { value: "£2,082.96", label: "Recorded spend" }], copy: "A London-focused worktops campaign recorded 344 Meta-reported form leads at an average £6.06 per lead across the campaign period." },
+    { label: "Prime Stone Worktops", kind: "Meta form leads", metrics: [{ value: "161", label: "Meta form leads" }, { value: "£8.37", label: "Cost per form lead" }, { value: "£1,348.14", label: "Recorded spend" }], copy: "This campaign recorded 161 Meta form leads at £8.37 per lead. Different offers, audiences and creative produce different economics." },
+  ],
+  campaignNote: "Figures are historical Meta Ads Manager metrics from the relevant advertising accounts. Form leads are platform-reported leads, not confirmed sales, and they are not a forecast or guarantee for another business.",
+  trades: [
+    { label: "SMA Marble case study", href: "/work/sma-marble" },
+    { label: "Stone Pro Worktops case study", href: "/work/stone-pro-worktops" },
+    { label: "Meta Ads for lead generation", href: "/services/meta-ads" },
+    { label: "Kitchen & bathroom companies", href: "/industries/kitchens-bathrooms" },
+    { label: "Floor restoration: FloorCare London", href: "/work/floor-care-london" },
+  ],
+  faqs: [
+    { question: "What is the best way to get worktop leads?", answer: "For most worktop companies it is a combination: Meta lead ads with real installation photos for people planning a kitchen, a Google Business Profile with genuine reviews for local searches, and a website where every colour or material page leads to a quote. Calling back quickly matters as much as the lead source." },
+    { question: "Should my website show prices for quartz and granite worktops?", answer: "Exact prices depend on size, edges, cut-outs and fitting, but price bands or a starting price per material help customers qualify themselves and reduce time spent on enquiries that were never a fit. Many stone companies show bands and ask for measurements in the quote form." },
+    { question: "Can you import my supplier's slab catalogue into my website?", answer: "Usually, yes. Slab and colour data can often be imported from supplier files or PDFs and kept up to date, so customers can browse hundreds of colours without each one being entered by hand. The approach depends on the format your supplier provides." },
+    { question: "Do Meta ads work for stone and worktop companies?", answer: "They can, because the product is visual and buyers often browse ideas before they search. The recorded campaigns on this page produced form leads at £6.06 and £8.37 per lead. Lead quality should still be judged by templates booked and jobs won, not by cost per lead alone." },
+    { question: "Do you work with stone companies outside London?", answer: "Yes. Most of the stone and worktop work so far has been for London companies, but websites, SEO and advertising can be delivered for stone businesses anywhere in the UK, built around the areas you actually install." },
   ],
 };
 

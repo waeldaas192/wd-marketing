@@ -20,6 +20,13 @@ const services = [
   { label: "Meta Ads & Social", href: "/services/meta-ads", copy: "Facebook and Instagram lead generation connected to CRM follow-up." },
   { label: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "Analytics, CRM and automation that connect the journey." },
 ];
+export const industries = [
+  { label: "Stone & worktops", href: "/industries/stone-worktops" },
+  { label: "Kitchens & bathrooms", href: "/industries/kitchens-bathrooms" },
+  { label: "Roofing", href: "/industries/roofing" },
+  { label: "Construction", href: "/industries/construction" },
+  { label: "All trades", href: "/industries/trades" },
+];
 const links = [
   { label: "Work", href: "/work" }, { label: "Process", href: "/#process" },
   { label: "About", href: "/about" }, { label: "Insights", href: "/insights" },
@@ -106,7 +113,7 @@ export function Header() {
         <nav className={styles.nav} aria-label="Primary navigation">
           <Link href="/work" onClick={closeForNavigation} aria-current={active("/work") ? "page" : undefined} className={`${styles.link} ${active("/work") ? styles.active : ""}`}>Work</Link>
           <div ref={disclosureRef} className={styles.disclosure}>
-            <button ref={triggerRef} type="button" aria-expanded={megaOpen} aria-controls="services-menu" className={`${styles.link} ${megaOpen || pathname.startsWith("/services/") ? styles.active : ""}`} onClick={() => setMegaOpen(value => !value)} onKeyDown={event => {
+            <button ref={triggerRef} type="button" aria-expanded={megaOpen} aria-controls="services-menu" className={`${styles.link} ${megaOpen || pathname.startsWith("/services/") || pathname.startsWith("/industries/") ? styles.active : ""}`} onClick={() => setMegaOpen(value => !value)} onKeyDown={event => {
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
               event.preventDefault();
               const last = event.key === "ArrowUp";
@@ -120,7 +127,7 @@ export function Header() {
               <div className={`container ${styles.megaInner}`}>
                 <div className={styles.megaIntro}><p className="eyebrow">Capabilities</p><p className={styles.megaTitle}>Where are you losing enquiries?</p><p>Start with the stage that is leaking most, or connect search, ads, website and tracking as one system.</p></div>
                 <div className={styles.serviceGrid}>{services.map((item,index) => <Link key={item.href} href={item.href} className={styles.serviceCard} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}><span>0{index+1}</span><strong>{item.label} <ArrowIcon/></strong><p>{item.copy}</p></Link>)}</div>
-                <div className={styles.megaAside}><Link href="/work" onClick={closeForNavigation}>Selected work <ArrowIcon/></Link><Link href="/about" onClick={closeForNavigation}>About WD <ArrowIcon/></Link><Link href="/insights" onClick={closeForNavigation}>Insights <ArrowIcon/></Link><Link href="/contact" onClick={closeForNavigation}>Discuss your project <ArrowIcon/></Link></div>
+                <div className={styles.megaAside}><span className={styles.megaLabel}>Industries</span>{industries.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}<Link href="/contact" onClick={closeForNavigation}>Discuss your project <ArrowIcon/></Link></div>
               </div>
             </div>
           </div>
@@ -155,6 +162,7 @@ export function Header() {
       <nav className={styles.mobileLinks} aria-label="Mobile navigation links">
         <Link href="/work" onClick={closeForNavigation} aria-current={active("/work") ? "page" : undefined}>Work</Link>
         <details><summary>Services <Icon name="chevron" className={styles.chevron}/></summary><div>{services.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></details>
+        <details><summary>Industries <Icon name="chevron" className={styles.chevron}/></summary><div>{industries.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></details>
         {links.slice(1).map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}
         <Link href="/contact" onClick={closeForNavigation} className={`${styles.cta} liquid-cta`}>Start a project <ArrowIcon/></Link>
       </nav>

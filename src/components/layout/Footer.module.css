@@ -4,7 +4,7 @@
 .title span { display: block; color: var(--muted); }
 .arrow { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 8px; font-size: 24px; }
 .arrow:hover { background: var(--surface-2); }
-.grid { display: grid; grid-template-columns: minmax(0,1.35fr) repeat(3,minmax(0,.8fr)); gap: 32px; padding-block: 40px; }
+.grid { display: grid; grid-template-columns: minmax(0,1.3fr) repeat(4,minmax(0,.8fr)); gap: 32px; padding-block: 40px; }
 .identity { display: inline-flex; align-items: center; gap: 14px; color: var(--text); }
 .identity img { flex: none; width: 64px; height: auto; }
 .identity span { display: grid; gap: 5px; }
@@ -28,6 +28,7 @@
 .bottom { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--line); color: var(--subtle); font-size: var(--type-label); line-height: 1.6; }
 .bottom > div { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .bottom a { display: inline-block; padding-block: 8px; font-weight: var(--weight-control); }
+@media (max-width: 1120px) { .grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .grid > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 940px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 520px) { .grid { grid-template-columns: minmax(0,1fr); gap: 28px; } }
 
