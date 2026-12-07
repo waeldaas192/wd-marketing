@@ -56,3 +56,5 @@
 @keyframes iconDraw{from{stroke-dasharray:0 64}to{stroke-dasharray:64 0}}
 @media(prefers-reduced-motion:reduce){.serviceGrid label.serviceOption,.serviceIcon,.serviceTick,.budgetChips span{transition:none}.serviceOption:hover,.budgetChips label:hover span,.serviceOption:hover .serviceIcon{transform:none}.serviceOption .serviceIcon :global(svg) :is(path,rect,circle){animation:none!important}}
 :global(html[data-motion=paused]) .serviceOption .serviceIcon :global(svg) :is(path,rect,circle){animation:none!important}
+/* The form card stays white in both themes, so its step accent must not follow the dark-theme --accent (#a99cff fails AA on white). */
+.steps button[aria-current]{color:#4f46e5}.steps button[aria-current] span{background:#4f46e5}
