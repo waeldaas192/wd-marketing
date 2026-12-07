@@ -109,7 +109,7 @@ export function HomeSectors() {
       <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Trades I already know.</h2>
       <dl className={styles.sectorList} {...reveal(1)}>
         <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Slab catalogues, colour galleries and template-to-fit quote journeys. Most of my work sits here, so you skip the part where an agency learns what quartz is.</dd></div>
-        <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd>Roofing, building, flooring, painting and security: local search, call-first mobile pages and Google Maps visibility across the areas you cover.</dd></div>
+        <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, flooring, painting and security: local search, call-first mobile pages and Google Maps visibility across the areas you cover.</dd></div>
         <div><dt>Parts and ecommerce</dt><dd>Large catalogues with vehicle compatibility, product data at scale, and checkout tracking that ties revenue to the campaign behind it.</dd></div>
       </dl>
     </div>

@@ -373,7 +373,7 @@ assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/stone-workt
 const landingComponent = read('src/components/industries/IndustryLanding.tsx');
 for (const needle of ['serviceSchema','featuredProjects','asset.ready']) assert.ok(landingComponent.includes(needle), `Industry landing component must include ${needle}`);
 assert.ok(!landingComponent.includes('FAQPage'), 'Industry landing component must not add FAQPage markup');
-for (const slug of ['trades','roofing']) {
+for (const slug of ['trades','roofing','kitchens-bathrooms','construction']) {
   const pagePath = `src/app/industries/${slug}/page.tsx`;
   assert.ok(fs.existsSync(pagePath), `${slug} industry page must exist`);
   const page = read(pagePath);

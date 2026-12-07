@@ -3,10 +3,56 @@
   "version": "1.41.0",
   "license": "ISC; MIT for the Feather-derived search icon",
   "icons": {
-    "panels-top-left": {"path":"icons/panels-top-left.svg","blobSha":"574e4dea55337481f976f0a12148ca56979d9cc6","url":"https://github.com/lucide-icons/lucide/blob/1.41.0/icons/panels-top-left.svg"},
-    "search": {"path":"icons/search.svg","blobSha":"03e442a5440cff92c219fe3a3c1f2b0788d30701","url":"https://github.com/lucide-icons/lucide/blob/1.41.0/icons/search.svg"},
-    "megaphone": {"path":"icons/megaphone.svg","blobSha":"5db6d38d53ef1205cfa16ee149279e53375e6dbe","url":"https://github.com/lucide-icons/lucide/blob/1.41.0/icons/megaphone.svg"},
-    "workflow": {"path":"icons/workflow.svg","blobSha":"20784a2ab7cedbf81fc5f8a6a8f6fcdc5d6552ea","url":"https://github.com/lucide-icons/lucide/blob/1.41.0/icons/workflow.svg"},
-    "send": {"path":"icons/send.svg","blobSha":"001843b91e1052d66954f95d48cfd332536cfeb7","url":"https://github.com/lucide-icons/lucide/blob/1.41.0/icons/send.svg"}
-  }
+    "panels-top-left": {
+      "path": "icons/panels-top-left.svg",
+      "blobSha": "574e4dea55337481f976f0a12148ca56979d9cc6",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/panels-top-left.svg"
+    },
+    "search": {
+      "path": "icons/search.svg",
+      "blobSha": "03e442a5440cff92c219fe3a3c1f2b0788d30701",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/search.svg"
+    },
+    "megaphone": {
+      "path": "icons/megaphone.svg",
+      "blobSha": "5db6d38d53ef1205cfa16ee149279e53375e6dbe",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/megaphone.svg"
+    },
+    "workflow": {
+      "path": "icons/workflow.svg",
+      "blobSha": "20784a2ab7cedbf81fc5f8a6a8f6fcdc5d6552ea",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/workflow.svg"
+    },
+    "send": {
+      "path": "icons/send.svg",
+      "blobSha": "001843b91e1052d66954f95d48cfd332536cfeb7",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/send.svg"
+    },
+    "compass": {
+      "path": "icons/compass.svg",
+      "blobSha": "1a4e8c7dc5558c600d69d679d2112db50112e1be",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/compass.svg"
+    },
+    "phone": {
+      "path": "icons/phone.svg",
+      "blobSha": "dc81f59b5ce3d1c29ffdc9379511a5071b06a4db",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/phone.svg"
+    },
+    "mail": {
+      "path": "icons/mail.svg",
+      "blobSha": "4cff729d97c4b4daacb4d86220bf45b8e5c199fe",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/mail.svg"
+    },
+    "map-pin": {
+      "path": "icons/map-pin.svg",
+      "blobSha": "5d73fbd48b1e663493efaa4523b6c105f996146b",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/map-pin.svg"
+    },
+    "clock": {
+      "path": "icons/clock.svg",
+      "blobSha": "b6ae2834e60fc09547007a89067994e8b5ea55b5",
+      "url": "https://github.com/lucide-icons/lucide/blob/1.41.0/icons/clock.svg"
+    }
+  },
+  "addedFromNpm": "compass, phone, mail, map-pin, clock: taken from the lucide-static@1.41.0 npm package with only its added licence comment line and class attribute removed, which reproduces the upstream GitHub SVG byte-for-byte (checked against search and megaphone)."
 }

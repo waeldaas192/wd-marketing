@@ -106,3 +106,14 @@
 @media(max-width:700px) { .roofing-approach-grid { grid-template-columns: 1fr; gap: 24px; } }
 
 .related-navigation a { display: inline-flex; align-items: center; gap: 9px; }
+
+/* Contact aside: icon channels (Lucide). Hover motion is decorative and disabled under reduced motion or the pause control. */
+.contact-aside .contact-channel { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px 6px 6px; margin-left: -6px; border-radius: 14px; color: var(--text); text-decoration: none; transition: background-color .2s ease, transform .25s cubic-bezier(.22,1,.36,1); }
+.contact-aside .contact-channel b { font-weight: var(--weight-control); overflow-wrap: anywhere; }
+.contact-aside i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 11%, transparent); color: var(--accent); font-style: normal; transition: background .25s ease, color .25s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+.contact-aside .contact-channel:hover, .contact-aside .contact-channel:focus-visible { background: color-mix(in srgb, var(--accent) 6%, transparent); transform: translateX(3px); }
+.contact-aside .contact-channel:hover i, .contact-aside .contact-channel:focus-visible i { background: linear-gradient(135deg,#d6338f,#7b3fe4); color: #fff; transform: rotate(-6deg) scale(1.05); }
+.contact-aside .contact-meta { display: flex; gap: 12px; align-items: flex-start; }
+.contact-aside .contact-meta i { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .contact-aside .contact-channel, .contact-aside i { transition: none; } .contact-aside .contact-channel:hover, .contact-aside .contact-channel:hover i { transform: none; } }
+html[data-motion="paused"] .contact-aside .contact-channel:hover, html[data-motion="paused"] .contact-aside .contact-channel:hover i { transform: none; }

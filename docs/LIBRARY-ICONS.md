@@ -22,3 +22,11 @@ New source-provenance and production-browser audits cover actual SVG geometry, s
 Do not claim a new run has passed until the exact published commit is checked. No main merge, deployment or real email delivery is authorised by this icon change.
 
 Official reference: https://lucide.dev/guide/react/getting-started
+
+## December 2026 additions (owner request: interactive icons)
+
+Five more glyphs from the same Lucide 1.41.0 release: compass, phone, mail, map-pin, clock. They were taken from the `lucide-static@1.41.0` npm package with only its added licence comment line and `class` attribute removed; that procedure reproduces the upstream GitHub SVG byte-for-byte (verified against the existing search and megaphone files). `qa/icon-source.cjs` covers them.
+
+- Contact form: each service choice shows its glyph in a 46px frame; hovering redraws the strokes once and selecting fills the frame with the brand gradient. Budget is a single-tap chip group (native radios, keyboard operable).
+- Contact aside: phone, email, location and next-step rows use the same glyphs; hover/focus tints the frame.
+- All of this motion is decorative and switches off under `prefers-reduced-motion` or the pause control. The services-section rule above (no float/rotate) is unchanged.
