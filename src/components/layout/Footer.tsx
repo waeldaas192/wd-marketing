@@ -5,7 +5,8 @@ import Link from "next/link";
 import { navigation, site } from "@/data/site";
 import { assets } from "@/data/assets";
 import styles from "./Footer.module.css";
-const services = [["Web & Conversion","/services/web-conversion"],["Conversion Optimisation","/services/conversion-rate-optimisation"],["SEO","/services/seo"],["Local SEO London","/services/local-seo-london"],["Technical SEO","/services/technical-seo-london"],["Paid Acquisition","/services/paid-acquisition"],["Meta Ads","/services/meta-ads"],["Growth Infrastructure","/services/growth-infrastructure"],["Stone & Worktop Companies","/industries/stone-worktops"]];
+const services = [["Web & Conversion","/services/web-conversion"],["Conversion Optimisation","/services/conversion-rate-optimisation"],["SEO","/services/seo"],["Local SEO London","/services/local-seo-london"],["Technical SEO","/services/technical-seo-london"],["Paid Acquisition","/services/paid-acquisition"],["Meta Ads","/services/meta-ads"],["Growth Infrastructure","/services/growth-infrastructure"]];
+const industries = [["Stone & Worktop Companies","/industries/stone-worktops"],["Kitchen & Bathroom Companies","/industries/kitchens-bathrooms"],["Roofing Companies","/industries/roofing"],["Construction Companies","/industries/construction"],["Tradespeople & Contractors","/industries/trades"]];
 
 function SocialIcon({ name }: { name: string }) {
   if (name === "LinkedIn") {
@@ -24,6 +25,7 @@ export function Footer() {
       <div className={styles.brand}><Link href="/" className={styles.identity} aria-label="WD Marketing home"><Image src={assets.brand.logo.src} alt="" width={assets.brand.logo.width} height={assets.brand.logo.height}/><span><strong>WD Marketing</strong><small>Digital Growth Systems</small></span></Link><p>{site.description}</p><a className={styles.email} href={`mailto:${site.email}`}>{site.email}</a></div>
       <nav className={styles.column} aria-label="Footer explore"><span className={styles.label}>Explore</span>{navigation.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
       <nav className={styles.column} aria-label="Footer services"><span className={styles.label}>Capabilities</span>{services.map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+      <nav className={styles.column} aria-label="Footer industries"><span className={styles.label}>Industries</span>{industries.map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
       <div className={styles.column}><span className={styles.label}>Connect</span><Link href="/contact">Start a project</Link><a href={`mailto:${site.email}`}>Email</a><a href={`tel:${site.phone.e164}`}>Call {site.phone.display}</a><div className={styles.socials} aria-label="WD Marketing social profiles">{site.socialProfiles.map(profile => <a key={profile.name} className={styles.socialLink} href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={`WD Marketing on ${profile.name}`}><SocialIcon name={profile.name}/><span>{profile.name}</span></a>)}</div><span className={styles.location}>{site.location}</span></div>
     </div>
     <div className={styles.bottom}><span>© {new Date().getFullYear()} WD Marketing</span><span>Strategy · Build · Acquire · Measure</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link><CookieSettingsButton className={styles.cookieSettings}/></div></div>

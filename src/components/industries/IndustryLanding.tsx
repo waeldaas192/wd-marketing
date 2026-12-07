@@ -27,6 +27,8 @@ export type IndustryLandingCopy = {
   tradesTitle?: string;
   tradesIntro?: string;
   faqTitle: string;
+  campaignsTitle?: string;
+  campaignsIntro?: string;
   ctaTitle: string;
   ctaCopy: string;
 };
@@ -89,6 +91,20 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
         </div>
       </div>
     </section>
+
+    {industry.campaigns && <section className="section" aria-labelledby={id("campaigns")}>
+      <div className="container">
+        <SectionHeading id={id("campaigns")} kicker="Recorded campaign data" title={copy.campaignsTitle ?? "Built on campaigns we have actually managed."} intro={copy.campaignsIntro}/>
+        <div className={styles.campaignGrid}>
+          {industry.campaigns.map((campaign, index) => <article key={campaign.label} className={styles.campaign}>
+            <header><span>0{index + 1} / {campaign.label}</span><strong>{campaign.kind}</strong></header>
+            <dl className={styles.metrics}>{campaign.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
+            <p>{campaign.copy}</p>
+          </article>)}
+        </div>
+        {industry.campaignNote && <p className={styles.campaignNote}>{industry.campaignNote} <Link href="/services/meta-ads">See the Meta Ads service <ArrowIcon size={14}/></Link></p>}
+      </div>
+    </section>}
 
     {industry.trades && copy.tradesTitle && <section className="section" aria-labelledby={id("list")}>
       <div className="container">

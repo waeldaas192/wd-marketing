@@ -155,3 +155,8 @@
 :global(html[data-motion="paused"]) .cta::after { display: none; }
 /* The homepage stays light in both schemes, so the daylight header must not let the dark page colour through. */
 :global(html[data-color-scheme="dark"]) .header[data-tone="daylight"] { background: #fbfaff; }
+
+.megaAside { justify-content: flex-start; align-items: center; }
+.megaAside a:last-child { margin-left: auto; }
+.megaLabel { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--subtle); margin-right: 4px; }
+@media (max-width: 1280px) { .megaAside a:last-child { margin-left: 0; } }

@@ -361,9 +361,7 @@ for (const href of ['/services/conversion-rate-optimisation','/services/local-se
 const sectorPath = 'src/app/industries/stone-worktops/page.tsx';
 assert.ok(fs.existsSync(sectorPath), 'Stone & Worktops industry page must exist');
 const sectorPage = read(sectorPath);
-assert.ok(sectorPage.includes('serviceSchema'), 'Sector page must include truthful Service schema');
-assert.ok(sectorPage.includes('featuredProjects'), 'Sector page must reuse project data');
-assert.ok(sectorPage.includes('asset.ready'), 'Sector page must not show missing project imagery as proof');
+assert.ok(sectorPage.includes('IndustryLanding') && !sectorPage.includes('FAQPage'), 'Sector page must use IndustryLanding (Service schema, project data, ready imagery) without FAQPage markup');
 assert.ok(sitemap.includes('"/industries/stone-worktops"'), 'Sector page missing from sitemap');
 assert.ok(redirects.includes('/industries/stone-worktops/ /industries/stone-worktops 301'), 'Sector page must resolve canonical trailing slash');
 assert.ok(llms.includes('/industries/stone-worktops'), 'Sector missing from llms discovery');
@@ -373,7 +371,7 @@ assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/stone-workt
 const landingComponent = read('src/components/industries/IndustryLanding.tsx');
 for (const needle of ['serviceSchema','featuredProjects','asset.ready']) assert.ok(landingComponent.includes(needle), `Industry landing component must include ${needle}`);
 assert.ok(!landingComponent.includes('FAQPage'), 'Industry landing component must not add FAQPage markup');
-for (const slug of ['trades','roofing','kitchens-bathrooms','construction']) {
+for (const slug of ['stone-worktops','trades','roofing','kitchens-bathrooms','construction']) {
   const pagePath = `src/app/industries/${slug}/page.tsx`;
   assert.ok(fs.existsSync(pagePath), `${slug} industry page must exist`);
   const page = read(pagePath);
@@ -399,4 +397,10 @@ assert.ok(caseStudyPage.includes('project.verifiedResults?.length'), 'New result
 assert.ok(caseStudyPage.includes('Source: {result.source}'), 'Documented results must show source');
 assert.ok(caseStudyPage.includes('Period: {result.period}'), 'Documented results must show period');
 assert.ok(!read('src/app/services/seo/page.tsx').includes('receives daily bookings'), 'Do not publish unsupported booking-volume claims');
+const headerNav = read('src/components/layout/Header.tsx');
+const footerNav = read('src/components/layout/Footer.tsx');
+for (const slug of ['stone-worktops','kitchens-bathrooms','roofing','construction','trades']) {
+  assert.ok(headerNav.includes(`"/industries/${slug}"`), `Header must link to /industries/${slug}`);
+  assert.ok(footerNav.includes(`"/industries/${slug}"`), `Footer must link to /industries/${slug}`);
+}
 console.log('WD SEO contract passed');
