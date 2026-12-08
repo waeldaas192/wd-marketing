@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/Icons";
 import styles from "./ServicePage.module.css";
@@ -19,6 +20,7 @@ export type ServicePageData = {
   capabilities: { title: string; copy: string; deliverable: string }[];
   process: { title: string; copy: string }[];
   proof: { eyebrow: string; title: string; copy: string; points: ProofPoint[] };
+  featuredCase?: { eyebrow: string; title: string; copy: string; image: { src: string; alt: string; width: number; height: number }; scope: string[]; facts: { value: string; label: string }[]; href: string; linkLabel: string; note?: string };
   related?: { eyebrow: string; title: string; links: RelatedLink[] };
   faqs: { question: string; answer: string }[];
 };
@@ -117,6 +119,8 @@ export function ServicePage({ data }: { data: ServicePageData }) {
           <div className={styles.capabilities}>{data.capabilities.map((item,index)=><article key={item.title}><span className={styles.capabilityNumber}>0{index+1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><p className={styles.deliverable}><span>Typical output</span>{item.deliverable}</p></article>)}</div>
         </div>
       </section>
+
+      {data.featuredCase && <section className={styles.featuredCase} aria-labelledby="featured-case-title"><div className={`container ${styles.featuredCaseGrid}`}><figure className={styles.featuredCaseMedia}><Image src={data.featuredCase.image.src} alt={data.featuredCase.image.alt} width={data.featuredCase.image.width} height={data.featuredCase.image.height} sizes="(max-width: 900px) 100vw, 55vw"/></figure><div><p className={styles.featuredCaseEyebrow}>{data.featuredCase.eyebrow}</p><h2 id="featured-case-title">{data.featuredCase.title}</h2><p>{data.featuredCase.copy}</p><ul>{data.featuredCase.scope.map(item=><li key={item}>{item}</li>)}</ul><dl>{data.featuredCase.facts.map(fact=><div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl><Link href={data.featuredCase.href} className={styles.textLink}>{data.featuredCase.linkLabel}<Arrow /></Link>{data.featuredCase.note && <small>{data.featuredCase.note}</small>}</div></div></section>}
 
       <section className={styles.proofSection} aria-labelledby="proof-title"><div className={`container ${styles.proofGrid}`}><div><p>{data.proof.eyebrow}</p><h2 id="proof-title">{data.proof.title}</h2></div><div><p>{data.proof.copy}</p><ul>{data.proof.points.map(point=>typeof point === "string" ? <li key={point}>{point}</li> : <li key={point.href}><Link href={point.href} className={styles.textLink}>{point.label}<Arrow /></Link></li>)}</ul><Link href="/work" className={styles.textLink}>Explore selected work <Arrow /></Link></div></div></section>
 

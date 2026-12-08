@@ -117,3 +117,21 @@
 @media (max-width:720px) { .hero { padding-top:16px; }.topline span:last-child { display:none; }.heroGrid { padding:38px 0 30px; }.heroCopy h1 { font-size:clamp(2.55rem,13vw,4.15rem); }.visual { min-height:465px; padding:14px; border-radius:23px; }.browser { margin-inline:0; }.browserBody { grid-template-columns:1fr; min-height:326px; padding:28px 24px; }.mobilePreview { position:absolute; right:18px; bottom:16px; transform:scale(.72); transform-origin:bottom right; }.signalRow { grid-template-columns:1fr; gap:10px; }.funnel { margin-top:23px; }.systemMap { min-height:330px; margin-inline:0; }.systemNode { width:128px; padding:13px; }.flowLineOne,.flowLineThree { left:128px; right:128px; }.outcomes,.problemGrid { grid-template-columns:1fr; }.editorialHeading { grid-template-columns:1fr; align-items:start; }.problemGrid article { min-height:225px; }.problemGrid h3 { margin-top:40px; }.capabilities article { grid-template-columns:32px minmax(0,1fr); }.deliverable { grid-column:2; }.process { grid-template-columns:1fr; }.process li,.process li:not(:first-child) { min-height:0; padding:24px 0; border-right:0; border-bottom:1px solid var(--line); }.process h3 { margin:28px 0 10px; }.inPageNav { grid-template-columns:repeat(2,1fr); }.inPageNav a:nth-child(2) { border-right:0; }.inPageNav a:nth-child(-n+2) { border-bottom:1px solid var(--line); }.connectedHeader,.finalCta > div { align-items:flex-start; flex-direction:column; }.primary { width:100%; }.heroActions .textLink { min-height:48px; }.integrity { flex-direction:column; }.questions details p { margin-right:0; } }
 @media (prefers-reduced-motion:reduce) { .browser,.funnelArrow,.queryLine::after,.budgetRail i,.flowLineOne i,.flowLineTwo i,.flowLineThree i { animation:none!important; } }
 :global(html[data-motion="paused"]) .browser,:global(html[data-motion="paused"]) .funnelArrow,:global(html[data-motion="paused"]) .queryLine::after,:global(html[data-motion="paused"]) .budgetRail i,:global(html[data-motion="paused"]) .flowLineOne i,:global(html[data-motion="paused"]) .flowLineTwo i,:global(html[data-motion="paused"]) .flowLineThree i { animation-play-state:paused!important; }
+/* Featured case on a service page: one real project, its documented scope and facts, linked to the full case study. */
+.featuredCase { padding:clamp(64px,8vw,112px) 0; background:color-mix(in srgb,var(--service-accent) 5%,#fff); }
+.featuredCaseGrid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(32px,5vw,72px); align-items:center; }
+.featuredCaseMedia { margin:0; border-radius:22px; overflow:hidden; border:1px solid #e3e5ec; box-shadow:0 24px 60px rgba(28,31,48,.12); background:#fff; }
+.featuredCaseMedia img { display:block; width:100%; height:auto; }
+.featuredCaseEyebrow { margin:0 0 13px; color:var(--service-accent); font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+.featuredCase h2 { margin:0 0 18px; font-size:clamp(1.9rem,1.4rem + 1.6vw,2.9rem); font-weight:var(--weight-heading); line-height:1.08; letter-spacing:-.04em; text-wrap:balance; color:#171a24; }
+.featuredCase p { margin:0 0 18px; color:#4a5060; line-height:1.65; }
+.featuredCase ul { margin:0 0 24px; padding:0; list-style:none; display:grid; gap:10px; }
+.featuredCase li { position:relative; padding-left:22px; color:#2c3140; line-height:1.5; }
+.featuredCase li::before { content:""; position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; background:var(--service-accent); }
+.featuredCase dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 26px; }
+.featuredCase dl > div { display:flex; flex-direction:column-reverse; gap:6px; padding:14px; border-radius:14px; background:#fff; border:1px solid #e6e8ef; min-width:0; }
+.featuredCase dt { color:#5b6170; font-size:.76rem; line-height:1.35; }
+.featuredCase dd { margin:0; color:#171a24; font-size:1.6rem; font-weight:var(--weight-heading); letter-spacing:-.03em; line-height:1; }
+.featuredCase small { display:block; margin-top:16px; color:#6a7080; font-size:.78rem; line-height:1.5; }
+@media (max-width:900px) { .featuredCaseGrid { grid-template-columns:1fr; } }
+@media (max-width:520px) { .featuredCase dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }

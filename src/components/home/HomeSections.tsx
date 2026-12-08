@@ -19,13 +19,13 @@ export function HomeHero() {
   return <section className={styles.hero} aria-labelledby="home-title" data-home-hero>
     <HeroStone/>
     <div className={`container ${styles.heroInner}`}>
-      <p className={styles.heroKicker}>Web design, SEO and paid ads for London stone, worktop and home-service businesses</p>
+      <p className={styles.heroKicker}>London digital marketing agency: web design, SEO and paid ads</p>
       <h1 id="home-title" className={styles.heroTitle} data-display>
         <span>Be the one</span> <span>they call.</span>
       </h1>
       <div className={styles.heroFoot}>
         <div className={styles.heroCopy}>
-          <p>Most trade firms lose the job before the phone rings: a slow page, a vague ad, a form nobody follows up. I build the website, run the search and ads, and trace every enquiry back to where it came from.</p>
+          <p>Most businesses lose the enquiry before the phone rings: a slow page, a vague ad, a form nobody follows up. I build the website, run the search and ads, and trace every enquiry back to where it came from.</p>
           <div className={styles.actions}>
             <Link href="/contact" className={styles.primary}>Start a project <ArrowIcon/></Link>
             <Link href="/work" className={styles.ghost}>See the work</Link>
@@ -106,7 +106,7 @@ export function HomeJourney() {
 export function HomeSectors() {
   return <section className={styles.sectors} aria-labelledby="sectors-heading">
     <div className={`container ${styles.sectorsGrid}`}>
-      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Trades I already know.</h2>
+      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Sectors I already know.</h2>
       <dl className={styles.sectorList} {...reveal(1)}>
         <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Slab catalogues, colour galleries and template-to-fit quote journeys. Most of my work sits here, so you skip the part where an agency learns what quartz is.</dd></div>
         <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, flooring, painting and security: local search, call-first mobile pages and Google Maps visibility across the areas you cover.</dd></div>

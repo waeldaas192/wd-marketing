@@ -4,6 +4,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { servicePages } from "@/data/servicePages";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/structured-data";
+import { projects } from "@/data/projects";
+
+const classic = projects.find(project => project.slug === "classic-kitchens-bathrooms-crm");
 
 const description = "Responsive web design in London for service businesses and ecommerce, built with technical SEO, landing pages and conversion tracking.";
 export const metadata = pageMetadata(
@@ -16,7 +19,7 @@ const webPageData = {
   ...servicePages.web,
   title: "Web design & SEO in London.",
   accent: "Responsive. Enquiry-focused.",
-  intro: "WD Marketing designs and develops responsive websites for London service businesses, specialist trades and growing ecommerce brands. We connect page structure, technical SEO, mobile usability, landing-page clarity and conversion tracking so visitors can discover the right service and make a relevant enquiry.",
+  intro: "WD Marketing is a web design company in London that designs and develops responsive websites for service businesses, specialist trades and growing ecommerce brands. We connect page structure, technical SEO, mobile usability, landing-page clarity and conversion tracking so visitors can discover the right service and make a relevant enquiry.",
   capabilities: [
     ...servicePages.web.capabilities,
     {
@@ -30,6 +33,17 @@ const webPageData = {
       deliverable: "Redirect map, migration checklist and rebuilt page system",
     },
   ],
+  featuredCase: classic ? {
+    eyebrow: "Featured project",
+    title: "Website enquiries, Meta lead ads and a custom CRM in one system.",
+    copy: "For Classic Kitchens & Bathrooms in London, every enquiry from the website and from the Meta lead ads WD Marketing runs now lands in a private CRM built into the company's own website. Staff contact each lead by WhatsApp, phone, SMS or email from one profile and move it from first contact to quotation, invoice and installation.",
+    image: { src: classic.image, alt: classic.imageAlt, width: 1800, height: 1200 },
+    scope: classic.strategy.slice(0, 4),
+    facts: classic.metrics ?? [],
+    href: `/work/${classic.slug}`,
+    linkLabel: "Read the Classic Kitchens & Bathrooms case study",
+    note: "Features are documented as delivered; no sales or conversion results are claimed. Customer details in the screenshot are replaced with fictional examples.",
+  } : undefined,
   proof: {
     ...servicePages.web.proof,
     eyebrow: "Selected website work",
