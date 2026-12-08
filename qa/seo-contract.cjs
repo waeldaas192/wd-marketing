@@ -397,10 +397,16 @@ assert.ok(caseStudyPage.includes('project.verifiedResults?.length'), 'New result
 assert.ok(caseStudyPage.includes('Source: {result.source}'), 'Documented results must show source');
 assert.ok(caseStudyPage.includes('Period: {result.period}'), 'Documented results must show period');
 assert.ok(!read('src/app/services/seo/page.tsx').includes('receives daily bookings'), 'Do not publish unsupported booking-volume claims');
-const headerNav = read('src/components/layout/Header.tsx');
+const headerNav = read('src/components/layout/Header.tsx') + read('src/data/industryLinks.ts');
+assert.ok(read('src/components/layout/Header.tsx').includes('@/data/industryLinks'), 'Header must use shared industry links');
 const footerNav = read('src/components/layout/Footer.tsx');
 for (const slug of ['stone-worktops','kitchens-bathrooms','roofing','construction','trades']) {
   assert.ok(headerNav.includes(`"/industries/${slug}"`), `Header must link to /industries/${slug}`);
   assert.ok(footerNav.includes(`"/industries/${slug}"`), `Footer must link to /industries/${slug}`);
 }
+const seoPillar = read('src/app/services/seo/page.tsx');
+assert.ok(seoPillar.includes('SEO Agency London | SEO Services in West London'), 'SEO pillar title must target SEO agency London and West London');
+assert.ok(seoPillar.includes('id="seo-london"') && seoPillar.includes('Northwood'), 'SEO pillar must state its North-West London base');
+assert.ok(seoPillar.includes('industries.map'), 'SEO pillar must link to industry pages');
 console.log('WD SEO contract passed');
+
