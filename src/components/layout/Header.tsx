@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { industries } from "@/data/industryLinks";
 import { useEffect, useRef, useState } from "react";
 import { assets } from "@/data/assets";
 import { Icon, ArrowIcon } from "@/components/ui/Icons";
@@ -20,13 +21,7 @@ const services = [
   { label: "Meta Ads & Social", href: "/services/meta-ads", copy: "Facebook and Instagram lead generation connected to CRM follow-up." },
   { label: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "Analytics, CRM and automation that connect the journey." },
 ];
-export const industries = [
-  { label: "Stone & worktops", href: "/industries/stone-worktops" },
-  { label: "Kitchens & bathrooms", href: "/industries/kitchens-bathrooms" },
-  { label: "Roofing", href: "/industries/roofing" },
-  { label: "Construction", href: "/industries/construction" },
-  { label: "All trades", href: "/industries/trades" },
-];
+export { industries };
 const links = [
   { label: "Work", href: "/work" }, { label: "Process", href: "/#process" },
   { label: "About", href: "/about" }, { label: "Insights", href: "/insights" },
