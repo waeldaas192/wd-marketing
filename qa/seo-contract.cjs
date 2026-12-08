@@ -408,5 +408,8 @@ const seoPillar = read('src/app/services/seo/page.tsx');
 assert.ok(seoPillar.includes('SEO Agency London | SEO Services in West London'), 'SEO pillar title must target SEO agency London and West London');
 assert.ok(seoPillar.includes('id="seo-london"') && seoPillar.includes('Northwood'), 'SEO pillar must state its North-West London base');
 assert.ok(seoPillar.includes('industries.map'), 'SEO pillar must link to industry pages');
+const paidPagePpc = read('src/app/services/paid-acquisition/page.tsx');
+assert.ok(paidPagePpc.includes('Google Ads Agency London | PPC Management') && paidPagePpc.includes('PPC agency in London'), 'Paid page must target Google Ads / PPC agency London');
+assert.ok(paidPagePpc.includes('344 recorded form leads at £6.06') && read('src/app/services/meta-ads/page.tsx').includes('<b>344</b>') && read('src/app/services/meta-ads/page.tsx').includes('<b>£6.06</b>'), 'Paid page figures must match the recorded Meta results');
 console.log('WD SEO contract passed');
 
