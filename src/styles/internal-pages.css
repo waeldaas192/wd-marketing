@@ -117,3 +117,6 @@
 .contact-aside .contact-meta i { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .contact-aside .contact-channel, .contact-aside i { transition: none; } .contact-aside .contact-channel:hover, .contact-aside .contact-channel:hover i { transform: none; } }
 html[data-motion="paused"] .contact-aside .contact-channel:hover, html[data-motion="paused"] .contact-aside .contact-channel:hover i { transform: none; }
+
+.case-story h3 { margin: 2rem 0 0.5rem; }
+.case-story p { margin: 0 0 1rem; }
