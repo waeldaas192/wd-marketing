@@ -18,6 +18,29 @@ const capturedProjects: CapturedProject[] = [
     challenge: "Present a broad range of marble, stone and floor-restoration services through a clear, locally relevant customer journey.",
     strategy: ["Introduce specialist services with real surface imagery", "Separate restoration and installation needs", "Keep assessment and telephone options easy to find"],
     deliverables: ["Service-led website", "Restoration and installation content", "Assessment enquiry journey"],
+    story: {
+      "eyebrow": "Stone restoration website · Project insight",
+      "title": "Moving a marble restoration site off WordPress without losing a page, and fixing how enquiries are counted",
+      "intro": "Marble & Stone Polishing restores marble, travertine, limestone and terrazzo for homes and commercial buildings in London. The company advertises on Google, so the website has two jobs: rank for restoration searches, and turn paid clicks into enquiries that are counted correctly. The old WordPress and Elementor site was slow to change and its contact form depended on plugins.",
+      "sections": [
+        {
+          "heading": "A clean migration",
+          "body": "We moved the full public site, including 171 image files, into a private repository and now serve it as a static build on Cloudflare Workers. During the move we removed broken legacy assets and suspicious third-party preconnect domains left by old plugins, kept every canonical URL, and blocked the staging address from search engines. The production sitemap lists 43 pages."
+        },
+        {
+          "heading": "Service, area and project pages",
+          "body": "The build generates dedicated pages for marble polishing, cleaning, sealing, crack and chip repair, stone polishing, commercial restoration and three terrazzo services, plus area pages for Ilford, Romford, Hornchurch and Loughton. Real project write-ups, such as a Carrara fireplace in Kentish Town and a levelled stone floor in Mayfair, give each service visible proof."
+        },
+        {
+          "heading": "An enquiry form that never claims false success",
+          "body": "A native form replaces the plugin. It checks each submission with Cloudflare Turnstile, emails the business and the customer with a reference number, and flags marketing pitches as possible spam without discarding them. If delivery fails, the visitor is told plainly and shown the phone number, instead of seeing a fake thank-you message."
+        },
+        {
+          "heading": "Conversions counted once, after delivery",
+          "body": "The Google Ads conversion fires only after the server confirms delivery, carries the reference as a transaction ID to prevent double counting, and sends contact details only as SHA-256 hashes for enhanced conversions. Phone, WhatsApp and email taps on every page are tracked as separate actions, and the ad landing pages match the campaign's ad groups. 53 automated tests and real-browser checks on desktop and mobile run before each release. Lead and revenue figures will be published only once approved by the client."
+        }
+      ]
+    },
     evidence: "The public website connects service information and project examples with direct assessment and contact options.",
     imageAlt: "Marble and Stone Polishing London homepage with a marble bathroom and assessment links",
     detailAlt: "Marble and Stone Polishing London restoration project examples",
@@ -102,6 +125,29 @@ const capturedProjects: CapturedProject[] = [
     challenge: "Make specialist restoration services and local coverage easy to explore, supported by visible examples of the work.",
     strategy: ["Organise the website around services and areas", "Give project examples a prominent place", "Connect browsing with quote, phone and WhatsApp options"],
     deliverables: ["Service website", "Local service architecture", "Project gallery and enquiry routes"],
+    story: {
+      "eyebrow": "Marble restoration website · Project insight",
+      "title": "A WordPress-to-Astro rebuild that kept every ranking URL and added measurable enquiries",
+      "intro": "London Marble Stone restores, polishes and repairs marble and natural stone across London. Its old WordPress site had years of pages and URLs with search history, so the rebuild had to keep that visibility while making the site faster, easier to manage and able to show which enquiries came from which source.",
+      "sections": [
+        {
+          "heading": "No lost URLs",
+          "body": "Before the switch we mapped every URL Google had recorded in Search Console. The new site keeps all 167 URLs that existed before the rebuild, and any changed address redirects in a single step, enforced both in Cloudflare and in the application. The sitemap now lists 182 URLs, including a wood floor section with fifteen service and locality pages published in November 2026."
+        },
+        {
+          "heading": "Pages generated from structured data",
+          "body": "Services, areas and projects are generated from structured data rather than copied page by page. Each page carries its canonical URL and LocalBusiness, Service, Breadcrumb and FAQ structured data, and empty area pages were given useful local guidance instead of placeholder text."
+        },
+        {
+          "heading": "Enquiries that are verified and counted",
+          "body": "The quote form posts to a Cloudflare Worker that validates each enquiry, filters bots with a honeypot and Cloudflare Turnstile, and emails the business. Google Tag Manager runs with Consent Mode v2 in advanced mode: when a visitor declines cookies, Google receives only cookieless signals, so conversions can still be modelled without tracking anyone. Quote requests, phone taps and WhatsApp taps are separate Google Ads conversion actions under a dedicated campaign goal, and the business's Google Business Profile is linked so the ads can appear on Google Maps."
+        },
+        {
+          "heading": "Tested before every release",
+          "body": "The site is built with Astro, TypeScript and Tailwind CSS on Cloudflare Workers. A suite of 55 automated tests covers routes, redirects, lead validation, SEO output and consent behaviour, and runs before each release. Ranking and enquiry results will be published only once they are measured and approved by the client."
+        }
+      ]
+    },
     evidence: "Visitors can explore restoration services, London coverage and project examples before choosing how to contact the business.",
     imageAlt: "London Marble Stone homepage with marble restoration services and contact options",
     detailAlt: "London Marble Stone website showcasing stone restoration projects",
@@ -131,6 +177,25 @@ const capturedProjects: CapturedProject[] = [
       "Higgsfield portfolio and social campaign artwork"
     ],
     technology: ["HTML5", "CSS3", "JavaScript (ES modules)", "Node.js", "Custom static site generation", "Cloudflare Workers"],
+    story: {
+      "eyebrow": "Floor restoration website · Project insight",
+      "title": "A static rebuild that kept every route and put a working enquiry form on every service page",
+      "intro": "FloorCare London grinds, polishes and restores marble, stone, terrazzo, concrete and tile floors for homes and commercial buildings. Its previous WordPress site relied on form and review plugins that had stopped working properly, so customers could reach dead ends exactly when they were ready to enquire.",
+      "sections": [
+        {
+          "heading": "Migration without losing search history",
+          "body": "We recovered 22 published routes and kept their original canonical URLs, including 11 service pages. 182 media records from WordPress were mapped to an optimised image library, producing 559 responsive image files, and old WordPress media links redirect to their new locations. Sitemap, robots rules, security headers and 404 handling are generated at build time, and only the thank-you page is kept out of Google."
+        },
+        {
+          "heading": "Honest replacements for broken plugins",
+          "body": "A broken review widget was replaced with a plain customer-reference block rather than a fake live review feed. The site no longer depends on animation libraries or third-party font and icon CDNs at runtime, and mobile galleries use native scroll-snap."
+        },
+        {
+          "heading": "An enquiry form on every service page",
+          "body": "Every service page, the homepage, Quote and Contact pages carry the same lead form. Submissions go to a Cloudflare Worker that validates them, emails the owner with the customer as reply-to and sends the customer an automatic reply from an authenticated company address. The Google Ads campaign is limited to floor grinding and polishing searches and has its own conversion goal, so bidding learns only from this site's enquiries. A launch-gate test suite checks indexability, sitemap, links and assets before each deployment."
+        }
+      ]
+    },
     evidence: "The project screenshots document the desktop and mobile experience, surface selector, assessment actions and structured service navigation. Google Search Console is used to monitor organic visibility; ranking, traffic uplift and conversion outcomes are not attributed to the redesign without a comparable baseline and approved evidence.",
     imageAlt: "FloorCare London bespoke website design showcased on desktop and mobile devices in a Higgsfield portfolio mockup",
     detailAlt: "FloorCare London responsive website design campaign artwork by WD Marketing",
