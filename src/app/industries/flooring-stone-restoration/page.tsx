@@ -22,7 +22,7 @@ const copy: IndustryLandingCopy = {
   ctaCopy: "Tell us which surfaces and treatments you want more of and the areas you cover. We will look at your current visibility before recommending anything.",
 };
 
-export const metadata = pageMetadata("Marketing for Stone pageMetadata("Floor & Stone Restoration Marketing | SEO & Ads", Floor Restoration Firms", copy.description, copy.pathname);
+export const metadata = pageMetadata("Marketing for Stone & Floor Restoration Firms", copy.description, copy.pathname);
 
 export default function FloorStoneRestorationPage() {
   return <IndustryLanding industry={floorStoneRestorationIndustry} copy={copy}/>;
