@@ -75,6 +75,14 @@
 /web-design-development/ /services/web-conversion 301
 
 # Legacy service aliases used by the previous theme
+/services/brand-identity /services 301
+/services/brand-identity/ /services 301
+/services/content-production /services 301
+/services/content-production/ /services 301
+/services/conversion-tracking /services/growth-infrastructure 301
+/services/conversion-tracking/ /services/growth-infrastructure 301
+/blog /insights 301
+/blog/ /insights 301
 /services/social-media-ads /services/meta-ads 301
 /services/social-media-ads/ /services/meta-ads 301
 /services/ecommerce /services/web-conversion 301

@@ -134,6 +134,10 @@ const gscObservedLegacyRedirects = [
   ['/2026/03/02/google-ads-agency-london', '/services/paid-acquisition'],
   ['/2026/03/02/professional-web-design-london', '/services/web-conversion'],
   ['/2026/03/02/seo-services-london', '/services/seo'],
+  ['/services/brand-identity', '/services'],
+  ['/services/content-production', '/services'],
+  ['/services/conversion-tracking', '/services/growth-infrastructure'],
+  ['/blog', '/insights'],
 ];
 for (const [from, to] of gscObservedLegacyRedirects) {
   assert.ok(redirects.includes(`${from} ${to} 301`), `GSC-observed legacy URL must redirect directly: ${from}`);
