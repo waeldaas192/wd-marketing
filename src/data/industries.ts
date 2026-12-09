@@ -218,3 +218,43 @@ export const constructionIndustry: IndustryPageData = {
     { question: "Do you work with construction companies outside London?", answer: "Yes. WD Marketing is based in London, but websites, SEO and Google Ads can be delivered for construction companies anywhere in the UK, always built around the areas you actually serve." },
   ],
 };
+
+export const floorStoneRestorationIndustry: IndustryPageData = {
+  slug: "flooring-stone-restoration",
+  name: "Floor & Stone Restoration Companies",
+  title: "Marketing",
+  accent: "for Floor & Stone Restoration Companies.",
+  summary: "Websites, local SEO and Google Ads for marble restoration, stone polishing and floor grinding companies in London and the UK. Built by a specialist who runs the websites and search campaigns for three London restoration businesses, with every quote request, call and WhatsApp message tracked back to its source.",
+  projectSlugs: ["floor-care-london", "london-marble-stone", "marble-stone-polishing"],
+  challenges: [
+    { title: "Customers search by surface and problem", copy: "People search for terrazzo polishing, travertine restoration, scratched marble or concrete floor grinding, not for a generic “floor services” page. Each surface and treatment needs its own page with real before-and-after photos." },
+    { title: "Paid clicks are expensive and easy to waste", copy: "Restoration keywords in London cost several pounds a click and attract cleaners, DIY product searches and jobs you do not do. Without tight negatives and matching landing pages, budget goes on people who were never going to book." },
+    { title: "Most enquiries never fill in a form", copy: "Restoration customers call or send WhatsApp photos of the floor. If only the form is tracked, Google Ads learns from a fraction of the real enquiries and the reports undercount what the website produces." },
+  ],
+  approach: [
+    { title: "A page for every surface and treatment", copy: "Separate pages for marble polishing, stone sealing, crack and chip repair, terrazzo restoration, concrete grinding and the other work you want more of, each with real photos and a clear way to request an assessment. Area pages are added only where you genuinely work, as with the Ilford, Romford, Hornchurch and Loughton pages on the Marble & Stone Polishing site." },
+    { title: "Migrations that keep your search history", copy: "Many restoration companies sit on old WordPress sites with years of ranking URLs. We move them to fast static builds without losing a page: every address Google knows is kept or redirected in one step. The London Marble Stone rebuild kept all 167 URLs that existed before the move." },
+    { title: "Google Ads that only pay for real restoration jobs", copy: "Campaigns split by surface and treatment, each pointing at its matching page, with negative keywords for cleaning products, DIY and services you do not offer, and a schedule that matches when you answer the phone. Related brands in the same market can run side by side without competing, each with its own conversion goal and Google Business Profile." },
+    { title: "Every call, WhatsApp and form counted once", copy: "Quote forms count a conversion only after the server confirms delivery. Phone, WhatsApp and email taps are tracked as separate actions, and calls from the ad itself are linked to their own conversion. Consent Mode v2 keeps measurement working without tracking visitors who decline cookies." },
+  ],
+  trades: [
+    { label: "FloorCare London case study", href: "/work/floor-care-london" },
+    { label: "London Marble Stone case study", href: "/work/london-marble-stone" },
+    { label: "Marble & Stone Polishing case study", href: "/work/marble-stone-polishing" },
+    { label: "Stone & worktop companies", href: "/industries/stone-worktops" },
+    { label: "All trades & contractors", href: "/industries/trades" },
+  ],
+  services: [
+    { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Fast restoration websites with a page for every surface and treatment." },
+    { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and area pages where you really work." },
+    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for restoration jobs, with tight negatives and matching pages." },
+    { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GTM, Consent Mode and conversion tracking for calls, WhatsApp and forms." },
+  ],
+  faqs: [
+    { question: "How do floor restoration companies get more enquiries from Google?", answer: "A page for each surface and treatment you want more of, real before-and-after photos, a complete Google Business Profile with genuine reviews, and a website that makes calling or sending WhatsApp photos easy on a phone. Google Ads can add enquiries for specific high-value jobs while organic visibility grows." },
+    { question: "Should I track calls and WhatsApp messages, not just the form?", answer: "Yes. Most restoration customers call or send photos on WhatsApp. If only the form is tracked, Google Ads optimises on a small share of your real enquiries and the reports make the website look weaker than it is. Each contact method should be a separate conversion, counted once." },
+    { question: "Can two related restoration brands advertise in the same area?", answer: "Yes, if they are set up properly. Each brand needs its own website, Google Business Profile, conversion goal and service focus, so one campaign does not bid against or learn from the other." },
+    { question: "Will moving my old WordPress site lose my rankings?", answer: "Not if every URL with search history is kept or redirected in one step and the content is carried across. We map the old site from Search Console before the switch and check the new one before it goes live." },
+    { question: "Do you work with restoration companies outside London?", answer: "Yes. WD Marketing is based in London, but websites, SEO and Google Ads for floor and stone restoration companies can be delivered anywhere in the UK, built around the areas you actually serve." },
+  ],
+};

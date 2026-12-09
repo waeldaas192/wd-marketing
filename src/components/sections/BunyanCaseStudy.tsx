@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function BunyanCaseStudy() {
   return <section className="section" aria-labelledby="bunyan-case-study-heading" data-reveal>
-    <div className="container" style={{maxWidth:"900px"}}>
+    <div className="container case-story" style={{maxWidth:"900px"}}>
       <p className="eyebrow">Construction website design in London · Project insight</p>
       <h2 id="bunyan-case-study-heading" className="h2">A London construction website built around clear services and confident enquiries</h2>
       <p>For a building company, a website has to do more than display attractive photographs. A prospective customer may be planning a full home renovation, a kitchen or bathroom upgrade, roofing work, or structural changes. They need to understand whether the contractor handles their type of work, which areas the team serves, and how to take the next step. The Bunyan London website presents these decisions through a service-led structure and a quotation journey designed for both desktop and mobile screens.</p>

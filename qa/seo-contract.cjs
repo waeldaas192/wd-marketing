@@ -375,7 +375,7 @@ assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/stone-workt
 const landingComponent = read('src/components/industries/IndustryLanding.tsx');
 for (const needle of ['serviceSchema','featuredProjects','asset.ready']) assert.ok(landingComponent.includes(needle), `Industry landing component must include ${needle}`);
 assert.ok(!landingComponent.includes('FAQPage'), 'Industry landing component must not add FAQPage markup');
-for (const slug of ['stone-worktops','trades','roofing','kitchens-bathrooms','construction']) {
+for (const slug of ['stone-worktops','trades','roofing','kitchens-bathrooms','construction','flooring-stone-restoration']) {
   const pagePath = `src/app/industries/${slug}/page.tsx`;
   assert.ok(fs.existsSync(pagePath), `${slug} industry page must exist`);
   const page = read(pagePath);
@@ -404,7 +404,7 @@ assert.ok(!read('src/app/services/seo/page.tsx').includes('receives daily bookin
 const headerNav = read('src/components/layout/Header.tsx') + read('src/data/industryLinks.ts');
 assert.ok(read('src/components/layout/Header.tsx').includes('@/data/industryLinks'), 'Header must use shared industry links');
 const footerNav = read('src/components/layout/Footer.tsx');
-for (const slug of ['stone-worktops','kitchens-bathrooms','roofing','construction','trades']) {
+for (const slug of ['stone-worktops','kitchens-bathrooms','roofing','construction','trades','flooring-stone-restoration']) {
   assert.ok(headerNav.includes(`"/industries/${slug}"`), `Header must link to /industries/${slug}`);
   assert.ok(footerNav.includes(`"/industries/${slug}"`), `Footer must link to /industries/${slug}`);
 }

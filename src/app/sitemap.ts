@@ -22,6 +22,7 @@ const coreRoutes = [
   "/industries/roofing",
   "/industries/kitchens-bathrooms",
   "/industries/construction",
+  "/industries/flooring-stone-restoration",
   "/about",
   "/insights",
   "/contact",

@@ -6,7 +6,7 @@ import { navigation, site } from "@/data/site";
 import { assets } from "@/data/assets";
 import styles from "./Footer.module.css";
 const services = [["Web & Conversion","/services/web-conversion"],["Conversion Optimisation","/services/conversion-rate-optimisation"],["SEO","/services/seo"],["Local SEO London","/services/local-seo-london"],["Technical SEO","/services/technical-seo-london"],["Paid Acquisition","/services/paid-acquisition"],["Meta Ads","/services/meta-ads"],["Growth Infrastructure","/services/growth-infrastructure"]];
-const industries = [["Stone & Worktop Companies","/industries/stone-worktops"],["Kitchen & Bathroom Companies","/industries/kitchens-bathrooms"],["Roofing Companies","/industries/roofing"],["Construction Companies","/industries/construction"],["Tradespeople & Contractors","/industries/trades"]];
+const industries = [["Stone & Worktop Companies","/industries/stone-worktops"],["Kitchen & Bathroom Companies","/industries/kitchens-bathrooms"],["Roofing Companies","/industries/roofing"],["Construction Companies","/industries/construction"],["Floor & Stone Restoration","/industries/flooring-stone-restoration"],["Tradespeople & Contractors","/industries/trades"]];
 
 function SocialIcon({ name }: { name: string }) {
   if (name === "LinkedIn") {
