@@ -7,6 +7,7 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import { CaseGallery } from "@/components/ui/CaseGallery";
 import { RoofingSystem } from "@/components/ui/RoofingSystem";
 import { RoofingApproach } from "@/components/ui/RoofingApproach";
+import { CaseStory } from "@/components/sections/CaseStory";
 import { BunyanCaseStudy } from "@/components/sections/BunyanCaseStudy";
 import { ClassicCrmCaseStudy } from "@/components/sections/ClassicCrmCaseStudy";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -35,6 +36,7 @@ export default async function CaseStudyPage({params}:{params:Promise<{slug:strin
       </div>)}</div>
     </div></section>}
     <section className="section" data-reveal><div className="container case-columns"><div><h2 className="eyebrow">Strategy</h2>{project.strategy.map((item,index)=><div className="case-line" key={item}><span>0{index+1}</span><p>{item}</p></div>)}</div><div><h2 className="eyebrow">Deliverables</h2>{project.deliverables.map((item,index)=><div className="case-line" key={item}><span>0{index+1}</span><p>{item}</p></div>)}</div></div></section>
+    {project.story && <CaseStory story={project.story} id={slug}/>}
     {slug === "bunyan-london" && <BunyanCaseStudy/>}
     {slug === "classic-kitchens-bathrooms-crm" && <ClassicCrmCaseStudy/>}
     <section className="section"><div className="container"><h2 className="h2 gallery-title">The experience</h2>{slug === "mb-legacy-roofing" && <RoofingSystem/>}<CaseGallery images={project.gallery.map(resolveMedia)} project={project.name}/></div></section>

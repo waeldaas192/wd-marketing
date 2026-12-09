@@ -23,6 +23,14 @@ export type VerifiedProjectResult = {
   context?: string;
 };
 
+/** Long-form project write-up. Describe the work delivered; never add unapproved results. */
+export type ProjectStory = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  sections: { heading: string; body: string }[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -40,6 +48,7 @@ export type Project = {
   metrics?: ProjectMetric[];
   verifiedResults?: VerifiedProjectResult[];
   technology?: string[];
+  story?: ProjectStory;
   gallery: ProjectGalleryImage[];
 };
 
@@ -127,6 +136,29 @@ export const projects: Project[] = [
     challenge: "SMA Marble needed to present a wide range of premium surfaces without overwhelming visitors, while turning high-intent searches into clear quote enquiries across desktop and mobile.",
     strategy: ["Lead with material quality and London service coverage", "Organise quartz, marble, granite and porcelain around buyer intent", "Connect project proof to a short quote journey", "Build trust through workmanship, reviews and service-area signals"],
     deliverables: ["Website strategy", "Responsive UX and visual design", "Worktop service architecture", "Local SEO foundations", "Quote conversion journey"],
+    story: {
+      "eyebrow": "Stone & worktop website · Project insight",
+      "title": "Turning supplier slab catalogues into a browsable gallery that feeds the quote form",
+      "intro": "SMA Marble supplies and installs quartz, granite, marble, Dekton and porcelain worktops across London. Its customers want to see the actual slab before asking for a price, but the slabs come from many suppliers, published as websites and PDF catalogues in very different formats. The project was to bring those slabs into one gallery on the SMA Marble WordPress site and connect the customer's choice directly to a quote.",
+      "sections": [
+        {
+          "heading": "Supplier scrapers and PDF extraction",
+          "body": "We wrote Python scrapers for more than eight suppliers, including Artemistone, Cosentino (Dekton and Silestone), Granite Slabs UK and Quartz City. Where a supplier only published PDF catalogues, the scripts read the pages using text anchors, OCR and line detection to identify each slab, its name and its image. Every source produces the same import sheet, with duplicate detection, cleaned names and consistent SKUs."
+        },
+        {
+          "heading": "A custom slab importer",
+          "body": "The standard WordPress import plugin was blocked by the hosting provider's security scanner, so we built a dedicated Slab Importer plugin. It loads the cleaned sheets into a structured slab catalogue organised by material type, which keeps the gallery fast to filter and simple to update when a supplier adds new colours."
+        },
+        {
+          "heading": "From chosen slab to quote request",
+          "body": "A Slab Gallery and Quote Connector passes the colour, SKU and image the customer selected into hidden fields of the quote form. The enquiry arrives already telling the team which slab the customer wants, so the first reply can be a price instead of a question."
+        },
+        {
+          "heading": "The rest of the website",
+          "body": "Around the gallery we built the service pages, About and Contact pages, header and footer, and the privacy and terms pages. Traffic and enquiry results will be published only once they are measured and approved by the client."
+        }
+      ]
+    },
     evidence: "The live experience brings worktop discovery, completed-project proof and quote capture into one focused customer journey.",
     website: "https://smamarble.co.uk/",
     gallery: [
@@ -146,6 +178,29 @@ export const projects: Project[] = [
     challenge: "A large catalogue of materials and colours needed to become easy to browse, search-friendly and useful as a lead-generation journey rather than a static gallery.",
     strategy: ["Build a scalable material and colour information architecture", "Create dedicated commercial landing pages around high-intent services", "Connect visual browsing to quote and sample actions", "Design technical SEO into templates from the start"],
     deliverables: ["UX architecture", "Responsive interface system", "SEO page framework", "Colour/product templates", "Lead tracking plan"],
+    story: {
+      "eyebrow": "Stone & worktop website · Project insight",
+      "title": "A worktop colour library customers can actually browse, built to lead to a quote",
+      "intro": "Stone Pro Worktops templates, fabricates and fits quartz, granite, marble and porcelain worktops from its workshop in Hayes, west London. Customers choose a worktop by colour first, but the colours they want to see are spread across many supplier catalogues, each with its own names, formats and image quality. The website needed to turn that into one clear library that leads to a quote, without creating hundreds of thin pages for Google.",
+      "sections": [
+        {
+          "heading": "Ten supplier catalogues in one colour library",
+          "body": "We built a data pipeline that collects colour names and slab images from ten UK stone suppliers, merges name variants, and holds back duplicates, placeholder photos and undersized images as drafts instead of publishing them. Around 1,450 colours are live, filterable by material: quartz, granite, marble, porcelain and quartzite. Images are served from Cloudflare R2 rather than the code repository, so adding a new supplier is a data task, not a development project."
+        },
+        {
+          "heading": "A search structure without thin pages",
+          "body": "Every colour has its own page so a customer can share or save it, but only colours with real search demand are indexed. The rest stay visible on the site and out of Google until they have kitchen visualisations that make them genuinely useful. Search effort goes into the commercial pages: quartz, kitchen, granite, marble, Dekton, porcelain and bathroom worktops, the Hayes area page and a projects section with real installations. Old URLs that still had Google history were redirected only where a live equivalent exists."
+        },
+        {
+          "heading": "Built around the enquiry",
+          "body": "The pages answer the questions that stop people enquiring: the starting price for supplied-and-fitted quartz, the fitting time after templating, and the materials on offer. One phone number handles both calls and WhatsApp, and every colour and service page leads to the same quote journey, so the sales team receives enquiries in one place."
+        },
+        {
+          "heading": "Fast, maintainable and checked",
+          "body": "The site runs on vinext, a Next.js-compatible framework, on Cloudflare Workers and deploys automatically from GitHub. A crawl of around 435 pages in December 2026 found no broken pages, redirect chains, missing canonicals or duplicate titles. Organic traffic and enquiry results will be published only once they are measured over a comparable period and approved by the client."
+        }
+      ]
+    },
     evidence: "Performance figures will be published only after verified live measurement is available.",
     gallery: [
       { src: "/images/projects/stone-pro/stone-pro-worktops-website-desktop.webp", alt: "Stone Pro Worktops responsive website desktop design", width: 1800, height: 1125 },
