@@ -12,7 +12,7 @@ import { site } from "@/data/site";
 import { industries } from "@/data/industryLinks";
 import styles from "./seo.module.css";
 
-const description = "Founder-led SEO agency in London, based in Northwood. SEO services for West and North-West London businesses: technical fixes, service pages, local search and enquiry tracking.";
+const description = "Founder-led SEO agency in London, based in Greenford. SEO services for West and North-West London businesses: technical fixes, service pages, local search and enquiry tracking.";
 export const metadata = pageMetadata("SEO Agency London | SEO Services in West London", description, "/services/seo");
 
 const deliverables = [
@@ -22,7 +22,7 @@ const deliverables = [
   { title: "Local visibility that reflects your business", copy: "For eligible local businesses, we review Google Business Profile information alongside your service coverage and website content. The work reflects where you actually operate and what you genuinely offer.", output: "Local search priorities" },
   { title: "Reporting that helps you decide", copy: "We review search visibility and landing-page behaviour alongside valid enquiries. Where suitable tracking and sales information are available, we also examine lead quality and use it to choose the next priority.", output: "Progress review and next actions" },
 ];
-const areas = ["Northwood", "Harrow", "Wembley", "Ealing", "Hillingdon & Uxbridge", "Watford", "Kensington & Notting Hill", "Central London"];
+const areas = ["Greenford", "Northwood", "Harrow", "Wembley", "Ealing", "Hillingdon & Uxbridge", "Watford", "Kensington & Notting Hill", "Central London"];
 const steps = [
   { title: "Understand the business", copy: "Agree which services, customers and locations matter most. Review your website and available measurement so the starting point is clear." },
   { title: "Find the useful opportunities", copy: "Assess the search landscape, important pages and technical barriers. Connect each priority to a problem, its value and the work required." },
@@ -56,7 +56,7 @@ export default function SeoPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="seo-title"><span>SEO agency London.</span>Built around the work you want to win.</h1>
-              <p className={styles.intro}>WD Marketing is an SEO company in London, based in Northwood in North-West London. We connect search strategy, practical website improvements and enquiry tracking to help businesses across West London and the wider city attract relevant opportunities.</p>
+              <p className={styles.intro}>WD Marketing is an SEO company in London, based in Greenford in West London. We connect search strategy, practical website improvements and enquiry tracking to help businesses across West London and the wider city attract relevant opportunities.</p>
               <div className={styles.actions}><a className={styles.primaryButton} href="#seo-enquiry">Discuss my SEO project <Arrow /></a><a className={styles.textLink} href="#seo-work">Explore our work <Arrow diagonal /></a></div>
               <p className={styles.heroNote}>Founder-led. Clear priorities. Agreed implementation.</p>
             </div>
@@ -90,7 +90,7 @@ export default function SeoPage() {
 
       <section className={styles.section} id="seo-deliverables" aria-labelledby="deliverables-title"><div className="container"><div className={styles.sharedHeading}><SectionHeading id="deliverables-title" kicker="SEO services, made practical" title={<>Know what the work<br /><span>is meant to achieve.</span></>} intro="A clear plan is useful only when someone can act on it. We agree the priorities, deliverables and responsibilities for your project." /></div><div className={styles.deliverables}>{deliverables.map((item, index) => <article key={item.title}><span className={styles.rowNumber}>0{index + 1}</span><h3>{item.title}</h3><div><p>{item.copy}</p><p className={styles.output}><span>Output</span>{item.output}</p></div></article>)}</div></div></section>
 
-      <section className={styles.scope} id="seo-london" aria-labelledby="london-title"><div className={`container ${styles.scopeGrid}`}><div><p className={styles.eyebrow}>SEO in West &amp; North-West London</p><h2 id="london-title">Based in Northwood.<br /><span>Working across London.</span></h2></div><div><p>WD Marketing is based in Northwood, North-West London. Most SEO work (audits, page changes, technical fixes and reporting) is delivered remotely, so we work with businesses across London and the wider UK. For West and North-West London businesses, we can arrange a call or meeting where it helps.</p><p>Areas we cover include:</p><ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul><p>Much of our search work is for specialist trade and service businesses, where one qualified quote request is worth far more than a page of traffic:</p><ul className={styles.areaList}>{industries.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul><Link className={styles.textLink} href="/services/local-seo-london">How we approach Local SEO in London <Arrow diagonal /></Link></div></div></section>
+      <section className={styles.scope} id="seo-london" aria-labelledby="london-title"><div className={`container ${styles.scopeGrid}`}><div><p className={styles.eyebrow}>SEO in West &amp; North-West London</p><h2 id="london-title">Based in Greenford.<br /><span>Working across London.</span></h2></div><div><p>WD Marketing is based in Greenford, West London. Most SEO work (audits, page changes, technical fixes and reporting) is delivered remotely, so we work with businesses across London and the wider UK. For West and North-West London businesses, we can arrange a call or meeting where it helps.</p><p>Areas we cover include:</p><ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul><p>Much of our search work is for specialist trade and service businesses, where one qualified quote request is worth far more than a page of traffic:</p><ul className={styles.areaList}>{industries.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul><Link className={styles.textLink} href="/services/local-seo-london">How we approach Local SEO in London <Arrow diagonal /></Link></div></div></section>
 
       <section className={styles.approach} id="seo-approach" aria-labelledby="approach-title"><div className="container"><div className={styles.sharedHeading}><SectionHeading id="approach-title" kicker="Our approach" title={<>Start with a plan<br /><span>you can inspect.</span></>} intro="Your starting point shapes the work. We keep the plan practical, the responsibilities clear and the next decision grounded in evidence." /></div><ol className={styles.steps}>{steps.map((step, index) => <li key={step.title}><span className={styles.stepNumber}>0{index + 1}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol></div></section>
 

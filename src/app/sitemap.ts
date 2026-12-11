@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 const coreRoutes = [
   "/",
   "/services",
+  "/pricing",
   "/services/web-conversion",
   "/services/seo",
   "/services/local-seo-london",
