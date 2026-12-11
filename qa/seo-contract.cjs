@@ -415,5 +415,11 @@ assert.ok(seoPillar.includes('industries.map'), 'SEO pillar must link to industr
 const paidPagePpc = read('src/app/services/paid-acquisition/page.tsx');
 assert.ok(paidPagePpc.includes('Google Ads Agency London | PPC Management') && paidPagePpc.includes('PPC agency in London'), 'Paid page must target Google Ads / PPC agency London');
 assert.ok(paidPagePpc.includes('344 recorded form leads at £6.06') && read('src/app/services/meta-ads/page.tsx').includes('<b>344</b>') && read('src/app/services/meta-ads/page.tsx').includes('<b>£6.06</b>'), 'Paid page figures must match the recorded Meta results');
+const pricingPage = read('src/app/pricing/page.tsx');
+for (const price of ['"£350"','"£40"','"£120"','"£400"','"£450"']) assert.ok(pricingPage.includes(price), `Pricing page must show ${price}`);
+assert.ok(pricingPage.includes('Hosting not included') && pricingPage.includes('Ad spend paid separately'), 'Pricing page must state hosting and ad-spend exclusions');
+assert.ok(!pricingPage.includes('FAQPage'), 'Pricing page must not emit FAQPage schema');
+assert.ok(read('src/app/sitemap.ts').includes('"/pricing"') && read('src/data/site.ts').includes('href: "/pricing"'), 'Pricing must be in the sitemap and navigation');
+assert.ok(!read('src/app/services/seo/page.tsx').includes('based in Northwood'), 'SEO page must show the Greenford base');
 console.log('WD SEO contract passed');
 

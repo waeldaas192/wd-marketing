@@ -97,7 +97,7 @@ export const tradesIndustry: IndustryPageData = {
     { question: "How long does SEO take for a trade business?", answer: "It depends on the competition in your area and where your website starts from. Fixing technical issues, your Google Business Profile and core service pages can show movement within a few months; competitive city searches take longer. You see rankings, calls and enquiries reported, not just traffic." },
     { question: "Do I need a new website before doing SEO or ads?", answer: "Not always. If your current site is fast, indexable and makes calling easy, it can be improved. If it is slow or hard to update, a rebuild is often cheaper than paying for traffic that does not convert." },
     { question: "Should I rely on Checkatrade or MyBuilder instead?", answer: "Directories can bring work, but you pay for leads or membership and appear next to competing trades on the same page. Your own website, Business Profile and reviews build an asset you keep. Many trades use both while their own search visibility grows." },
-    { question: "How much does it cost?", answer: "Scope comes before price. After a short call about your trade, the areas you cover and your current website, you receive a written proposal with the scope and cost before any work starts." },
+    { question: "How much does it cost?", answer: "Websites start from £350 for up to five pages, or from £40 a month for design and maintenance (hosting not included). Google Ads management is £400 a month and Meta Ads management starts from £350 a month, with ad spend paid directly to Google or Meta. Full details are on the pricing page, and every project gets a written scope before work starts." },
   ],
 };
 
