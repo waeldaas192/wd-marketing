@@ -178,7 +178,8 @@ async function axe(page,label) {
     await dialog.locator('summary',{hasText:'Services'}).click();
     await controlWeight(page.locator('#mobile-navigation[open] details[open] a[href]'), 'Mobile service navigation');
     await dialog.locator('summary',{hasText:'Industries'}).click();
-    check(await dialog.locator('details[open] a[href^="/industries/"]').count()===5,'Mobile Industries disclosure must list the five industry hubs');
+    const industryHubCount=(fs.readFileSync(path.join(__dirname,'..','src','data','industryLinks.ts'),'utf8').match(/href: "\/industries\//g)||[]).length;
+    check(industryHubCount>0 && await dialog.locator('details[open] a[href^="/industries/"]').count()===industryHubCount,`Mobile Industries disclosure must list all ${industryHubCount} industry hubs`);
     await dialog.getByRole('link',{name:'Start a project',exact:false}).focus(); await page.keyboard.press('Tab');
     check(await dialog.getByRole('button',{name:'Close menu',exact:true}).evaluate(el=>el===document.activeElement),'Expanded mobile menu did not wrap from last link to Close');
     await page.keyboard.press('Shift+Tab');
