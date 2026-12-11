@@ -21,7 +21,7 @@ const websitePlans: Plan[] = [
 const marketingPlans: Plan[] = [
   { name: "Google Ads management", icon: "search", price: "£400", unit: "/month", summary: "Your Google Ads campaigns managed for a fixed monthly fee.", includes: ["Google Ads campaign management"], notes: ["Ad spend paid separately to Google"], href: "/services/paid-acquisition" },
   { name: "Meta Ads management", icon: "meta", price: "£350", unit: "/month", from: true, summary: "Facebook and Instagram ad campaigns managed for you.", includes: ["Facebook and Instagram ads management"], notes: ["Ad spend paid separately to Meta"], href: "/services/meta-ads" },
-  { name: "Social media management", icon: "social", price: "£450", unit: "/month", from: true, summary: "Your social media accounts managed for you each month.", includes: ["Social media management"], href: "/services/meta-ads" },
+  { name: "Social media management", icon: "social", price: "£450", unit: "/month", from: true, summary: "Instagram, Facebook and LinkedIn managed for you each month.", includes: ["20 posts a month", "Reels video editing", "Replies to comments and DMs", "Monthly report"], href: "/services/social-media-management" },
 ];
 
 const facts = [

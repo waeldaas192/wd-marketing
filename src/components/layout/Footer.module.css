@@ -35,3 +35,4 @@
 .cookieSettings { border: 0; padding-block: 8px; background: none; color: inherit; font: inherit; font-size: .875rem; cursor: pointer; min-height: 44px; font-weight: var(--weight-control); }
 .cookieSettings:hover { text-decoration: underline; }
 .cookieSettings:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.address { margin-top: 4px; color: var(--muted); font-size: var(--type-small); font-style: normal; line-height: 1.6; }

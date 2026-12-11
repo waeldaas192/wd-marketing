@@ -15,6 +15,7 @@ const coreRoutes = [
   "/services/technical-seo-london",
   "/services/paid-acquisition",
   "/services/meta-ads",
+  "/services/social-media-management",
   "/services/conversion-rate-optimisation",
   "/services/growth-infrastructure",
   "/work",
