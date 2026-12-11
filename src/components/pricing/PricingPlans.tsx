@@ -16,6 +16,7 @@ export type Plan = {
   includes: string[];
   notes?: string[];
   href: string;
+  cta?: string;
   featured?: boolean;
 };
 
@@ -70,7 +71,7 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
         {plan.notes?.map(note => <li key={note} className={styles.noteItem}><svg className={styles.check} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="1.2"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg><span>{note}</span></li>)}
       </ul>
       <Link className={styles.cta} href={plan.href}>
-        <span>See the service</span><ArrowIcon size={16}/>
+        <span>{plan.cta ?? "See the service"}</span><ArrowIcon size={16}/>
       </Link>
     </article>)}
   </div>;

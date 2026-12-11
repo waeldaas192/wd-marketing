@@ -421,5 +421,10 @@ assert.ok(pricingPage.includes('Hosting not included') && pricingPage.includes('
 assert.ok(!pricingPage.includes('FAQPage'), 'Pricing page must not emit FAQPage schema');
 assert.ok(read('src/app/sitemap.ts').includes('"/pricing"') && read('src/data/site.ts').includes('href: "/pricing"'), 'Pricing must be in the sitemap and navigation');
 assert.ok(!read('src/app/services/seo/page.tsx').includes('based in Northwood'), 'SEO page must show the Greenford base');
+const socialPage = read('src/app/services/social-media-management/page.tsx');
+assert.ok(socialPage.includes('serviceSchema(') && socialPage.includes('£450') && socialPage.includes('20 posts'), 'Social media page must carry service schema and owner-stated price/scope');
+assert.ok(read('src/app/sitemap.ts').includes('"/services/social-media-management"') && read('src/components/layout/Header.tsx').includes('href: "/services/social-media-management"'), 'Social media page must be in sitemap and services navigation');
+const graph = read('src/lib/structured-data.ts');
+assert.ok(graph.includes('PostalAddress') && graph.includes('OpeningHoursSpecification') && read('src/data/site.ts').includes('UB6 0SD'), 'Organization schema must carry the Greenford address and opening hours');
 console.log('WD SEO contract passed');
 
