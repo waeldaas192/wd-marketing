@@ -89,6 +89,7 @@
 .heroFoot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 8px; }
 @keyframes wd-rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 .heroCopy { display: flex; flex-direction: column; gap: 32px; max-width: 580px; }
+.heroLead { margin: 0 0 -20px; color: #1d1728; font-family: var(--font-body), Arial, sans-serif; font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); font-weight: var(--weight-heading, 700); line-height: 1.4; letter-spacing: -.01em; }
 .heroCopy > p { margin: 0; color: #4a4357; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.7; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 

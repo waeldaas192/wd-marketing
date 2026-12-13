@@ -25,6 +25,7 @@ export function HomeHero() {
       </h1>
       <div className={styles.heroFoot}>
         <div className={styles.heroCopy}>
+          <h2 className={styles.heroLead}>A digital marketing agency in London for web design, SEO and paid ads.</h2>
           <p>Most businesses lose the enquiry before the phone rings: a slow page, a vague ad, a form nobody follows up. I build the website, run the search and ads, and trace every enquiry back to where it came from.</p>
           <div className={styles.actions}>
             <Link href="/contact" className={styles.primary}>Start a project <ArrowIcon/></Link>
