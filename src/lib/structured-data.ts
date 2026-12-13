@@ -13,6 +13,19 @@ const areaServed = [
   { "@type": "Country", name: "United Kingdom" },
 ] as const;
 
+// Services offered on the site's own service pages; keep in step with /services.
+const knowsAbout = [
+  "Web design",
+  "Search engine optimisation",
+  "Technical SEO",
+  "Local SEO",
+  "Google Ads",
+  "Meta Ads",
+  "Conversion rate optimisation",
+  "Conversion tracking",
+  "Social media management",
+];
+
 export function siteGraph() {
   return {
     "@context": "https://schema.org",
@@ -36,6 +49,7 @@ export function siteGraph() {
         sameAs: site.socialProfiles.map((profile) => profile.href),
         founder: { "@id": founderId },
         areaServed,
+        knowsAbout,
       },
       {
         "@type": "WebSite",
