@@ -13,7 +13,7 @@ export const services = [
   },
   {
     number: "03",
-    title: "Paid Acquisition",
+    title: "Google Ads & PPC",
     description: "Paid media connected to the right offer, landing experience and measurement system.",
     items: ["Google Ads", "Meta Ads", "Retargeting", "Campaign optimisation"],
   },

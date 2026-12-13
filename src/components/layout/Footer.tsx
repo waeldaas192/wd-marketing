@@ -5,7 +5,7 @@ import Link from "next/link";
 import { navigation, site } from "@/data/site";
 import { assets } from "@/data/assets";
 import styles from "./Footer.module.css";
-const services = [["Web Design","/services/web-conversion"],["Conversion Optimisation","/services/conversion-rate-optimisation"],["SEO","/services/seo"],["Local SEO London","/services/local-seo-london"],["Technical SEO","/services/technical-seo-london"],["Paid Acquisition","/services/paid-acquisition"],["Meta Ads","/services/meta-ads"],["Social Media Management","/services/social-media-management"],["Growth Infrastructure","/services/growth-infrastructure"]];
+const services = [["Web Design","/services/web-conversion"],["Conversion Optimisation","/services/conversion-rate-optimisation"],["SEO","/services/seo"],["Local SEO London","/services/local-seo-london"],["Technical SEO","/services/technical-seo-london"],["Google Ads & PPC","/services/paid-acquisition"],["Meta Ads","/services/meta-ads"],["Social Media Management","/services/social-media-management"],["Growth Infrastructure","/services/growth-infrastructure"]];
 const industries = [["Stone & Worktop Companies","/industries/stone-worktops"],["Kitchen & Bathroom Companies","/industries/kitchens-bathrooms"],["Roofing Companies","/industries/roofing"],["Construction Companies","/industries/construction"],["Floor & Stone Restoration","/industries/flooring-stone-restoration"],["Tradespeople & Contractors","/industries/trades"]];
 
 function SocialIcon({ name }: { name: string }) {
