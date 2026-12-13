@@ -18,7 +18,7 @@ export function siteGraph() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": "Organization",
         "@id": organizationId,
         name: site.name,
         url: site.url,
@@ -26,17 +26,9 @@ export function siteGraph() {
         telephone: site.phone.e164,
         address: {
           "@type": "PostalAddress",
-          streetAddress: site.address.street,
-          addressLocality: site.address.locality,
-          addressRegion: site.address.region,
-          postalCode: site.address.postalCode,
-          addressCountry: site.address.country,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: site.openingHours.days,
-          opens: site.openingHours.opens,
-          closes: site.openingHours.closes,
+          addressLocality: site.base.locality,
+          addressRegion: site.base.region,
+          addressCountry: site.base.country,
         },
         description: site.description,
         logo: new URL(assets.brand.mark.src, site.url).toString(),

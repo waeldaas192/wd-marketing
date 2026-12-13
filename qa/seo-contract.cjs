@@ -425,6 +425,10 @@ const socialPage = read('src/app/services/social-media-management/page.tsx');
 assert.ok(socialPage.includes('serviceSchema(') && socialPage.includes('£450') && socialPage.includes('20 posts'), 'Social media page must carry service schema and owner-stated price/scope');
 assert.ok(read('src/app/sitemap.ts').includes('"/services/social-media-management"') && read('src/components/layout/Header.tsx').includes('href: "/services/social-media-management"'), 'Social media page must be in sitemap and services navigation');
 const graph = read('src/lib/structured-data.ts');
-assert.ok(graph.includes('PostalAddress') && graph.includes('OpeningHoursSpecification') && read('src/data/site.ts').includes('UB6 0SD'), 'Organization schema must carry the Greenford address and opening hours');
+const siteData = read('src/data/site.ts');
+assert.ok(siteData.includes('Greenford, West London') && footer.includes('{site.location}'), 'Footer must show the general Greenford base');
+assert.ok(footer.includes('Contact hours:') && !footer.includes('<address'), 'Footer hours must be contact hours, not visiting hours');
+assert.ok(graph.includes('addressLocality: site.base.locality') && graph.includes('areaServed'), 'Organization schema must preserve general locality and service areas');
+assert.ok(!/streetAddress|postalCode|ProfessionalService|openingHoursSpecification/.test(graph), 'Organization schema must not advertise a street address or walk-in hours');
+assert.ok(!/street:|postalCode:/.test(siteData), 'Public site data must not carry a street or postcode');
 console.log('WD SEO contract passed');
-
