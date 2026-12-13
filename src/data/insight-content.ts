@@ -125,7 +125,7 @@ export const insightContent:Record<string,InsightSection[]>={
       ],
       links:[
         {label:"Google: Understanding page experience",href:"https://developers.google.com/search/docs/appearance/page-experience"},
-        {label:"Web & Conversion",href:"/services/web-conversion"}
+        {label:"Web design London",href:"/services/web-conversion"}
       ]
     },
     {
@@ -476,7 +476,7 @@ export const insightContent:Record<string,InsightSection[]>={
         "Do not redirect every removed URL to the homepage."
       ],
       links:[
-        {label:"Web & Conversion",href:"/services/web-conversion"}
+        {label:"Web design London",href:"/services/web-conversion"}
       ]
     },
     {
@@ -620,7 +620,7 @@ export const insightContent:Record<string,InsightSection[]>={
         "Retest redirects after deployment on the production domain."
       ],
       links:[
-        {label:"Web & Conversion",href:"/services/web-conversion"}
+        {label:"Web design London",href:"/services/web-conversion"}
       ]
     },
     {
@@ -707,7 +707,7 @@ export const insightContent:Record<string,InsightSection[]>={
         {label:"Technical SEO London",href:"/services/technical-seo-london"},
         {label:"Why Google may not be indexing your page",href:"/insights/why-google-is-not-indexing-my-website"},
         {label:"SEO & Organic Growth",href:"/services/seo"},
-        {label:"Web & Conversion",href:"/services/web-conversion"}
+        {label:"Web design London",href:"/services/web-conversion"}
       ]
     }
   ],

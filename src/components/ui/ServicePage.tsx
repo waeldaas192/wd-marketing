@@ -26,7 +26,7 @@ export type ServicePageData = {
 };
 
 const connectedServices = [
-  { tone: "web", label: "Web & Conversion", href: "/services/web-conversion" },
+  { tone: "web", label: "Web Design", href: "/services/web-conversion" },
   { tone: "seo", label: "SEO & Organic Growth", href: "/services/seo" },
   { tone: "paid", label: "Paid Acquisition", href: "/services/paid-acquisition" },
   { tone: "infrastructure", label: "Growth Infrastructure", href: "/services/growth-infrastructure" },

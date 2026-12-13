@@ -330,7 +330,7 @@ for (const href of ['/services/local-seo-london','/services/technical-seo-london
   assert.ok(footer.includes(href), `Footer services must expose ${href}`);
 }
 const webConversionPage = read('src/app/services/web-conversion/page.tsx');
-assert.ok(webConversionPage.includes('"Web Design London | Lead-Focused Websites"'), 'Web & Conversion title must be descriptive and concise');
+assert.ok(webConversionPage.includes('"Web Design London | Websites from £350"'), 'Web design page title must target web design london and stay concise');
 assert.ok(metaPage.includes('"Meta Ads Agency London | Facebook Ads"'), 'Meta Ads title must stay concise');
 assert.ok(technicalSeoPage.includes('"Technical SEO London | Audits & Fixes"'), 'Technical SEO title must stay concise');
 assert.ok(fs.existsSync('src/data/project-service-links.ts'), 'case-study service-link map must exist');
@@ -415,7 +415,8 @@ assert.ok(seoPillar.includes('industries.map'), 'SEO pillar must link to industr
 const paidPagePpc = read('src/app/services/paid-acquisition/page.tsx');
 assert.ok(paidPagePpc.includes('Google Ads Agency London | PPC Management') && paidPagePpc.includes('PPC agency in London'), 'Paid page must target Google Ads / PPC agency London');
 assert.ok(paidPagePpc.includes('344 recorded form leads at £6.06') && read('src/app/services/meta-ads/page.tsx').includes('<b>344</b>') && read('src/app/services/meta-ads/page.tsx').includes('<b>£6.06</b>'), 'Paid page figures must match the recorded Meta results');
-const pricingPage = read('src/app/pricing/page.tsx');
+// Website plans live in src/data/pricing.ts (shared with the web design page).
+const pricingPage = read('src/app/pricing/page.tsx') + read('src/data/pricing.ts');
 for (const price of ['"£350"','"£40"','"£120"','"£400"','"£450"']) assert.ok(pricingPage.includes(price), `Pricing page must show ${price}`);
 assert.ok(pricingPage.includes('Hosting not included') && pricingPage.includes('Ad spend paid separately'), 'Pricing page must state hosting and ad-spend exclusions');
 assert.ok(!pricingPage.includes('FAQPage'), 'Pricing page must not emit FAQPage schema');
