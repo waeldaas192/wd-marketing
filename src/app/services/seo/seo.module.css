@@ -61,6 +61,8 @@
 .projectService { font-size: .875rem; color: var(--seo-blue); margin-top: 12px !important; }
 .featuredCopy > p:not(.projectMeta, .projectService), .projectCopy > p:not(.projectMeta, .projectService) { color: var(--seo-muted); margin-top: 24px; }
 .featuredCopy .textLink, .projectCopy .textLink { margin-top: 22px; }
+.projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 22px; }
+.featuredCopy .projectLinks .textLink, .projectCopy .projectLinks .textLink { margin-top: 0; }
 .projectPair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; }
 .projectCopy { padding-top: 25px; }
 .projectCopy h3 { font-size: var(--type-card); }
