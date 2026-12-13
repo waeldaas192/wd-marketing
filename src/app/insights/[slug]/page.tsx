@@ -13,7 +13,7 @@ import { ArrowIcon } from "@/components/ui/Icons";
 const relatedServiceByCategory: Record<string, { href: string; label: string }> = {
   "Technical SEO": { href: "/services/technical-seo-london", label: "Technical SEO London" },
   "SEO": { href: "/services/seo", label: "SEO services" },
-  "Paid Acquisition": { href: "/services/paid-acquisition", label: "Paid acquisition" },
+  "Paid Acquisition": { href: "/services/paid-acquisition", label: "Google Ads & PPC in London" },
   "Growth Systems": { href: "/services/growth-infrastructure", label: "Growth infrastructure" },
 };
 export function generateStaticParams(){return insights.map(({slug})=>({slug}));}

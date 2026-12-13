@@ -5,19 +5,13 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { pageMetadata } from "@/lib/metadata";
 import { PricingPlans, type Plan } from "@/components/pricing/PricingPlans";
-import { websitePlans } from "@/data/pricing";
+import { websitePlans, marketingPlans } from "@/data/pricing";
 import styles from "@/components/pricing/pricing.module.css";
 import industry from "@/components/industries/industry.module.css";
 
 const description = "Website and marketing prices from WD Marketing in London: websites from £350 or £40 a month, Google Ads from £400 and Meta Ads from £350 a month.";
 
 export const metadata = pageMetadata("Web Design & Marketing Prices | London", description, "/pricing");
-
-const marketingPlans: Plan[] = [
-  { name: "Google Ads management", icon: "search", price: "£400", unit: "/month", summary: "Your Google Ads campaigns managed for a fixed monthly fee.", includes: ["Google Ads campaign management"], notes: ["Ad spend paid separately to Google"], href: "/services/paid-acquisition" },
-  { name: "Meta Ads management", icon: "meta", price: "£350", unit: "/month", from: true, summary: "Facebook and Instagram ad campaigns managed for you.", includes: ["Facebook and Instagram ads management"], notes: ["Ad spend paid separately to Meta"], href: "/services/meta-ads" },
-  { name: "Social media management", icon: "social", price: "£450", unit: "/month", from: true, summary: "Instagram, Facebook and LinkedIn managed for you each month.", includes: ["20 posts a month", "Reels video editing", "Replies to comments and DMs", "Monthly report"], href: "/services/social-media-management" },
-];
 
 const facts = [
   { title: "Written scope first", copy: "Price and scope agreed in writing before work starts.", icon: <path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/> },

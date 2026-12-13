@@ -29,7 +29,7 @@ export const stoneWorktopsIndustry: IndustryPageData = {
   services: [
     { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Responsive product and service journeys that help buyers compare surfaces and request quotes." },
     { name: "SEO & Organic Growth", href: "/services/seo", copy: "Clear material, service and location pages based on genuine buyer questions." },
-    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Relevant adverts aligned with landing pages and meaningful customer actions." },
+    { name: "Google Ads & PPC", href: "/services/paid-acquisition", copy: "Relevant adverts aligned with landing pages and meaningful customer actions." },
     { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and enquiry tracking so activity is measured rather than assumed." },
   ],
   approach: [
@@ -128,7 +128,7 @@ export const roofingIndustry: IndustryPageData = {
   services: [
     { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and area signals for the map pack." },
     { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Fast, call-first roofing websites with one page per job type." },
-    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for emergency and high-value roofing jobs." },
+    { name: "Google Ads & PPC", href: "/services/paid-acquisition", copy: "Google Ads for emergency and high-value roofing jobs." },
     { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and call tracking so you know what brings the work." },
   ],
   faqs: [
@@ -207,7 +207,7 @@ export const constructionIndustry: IndustryPageData = {
   services: [
     { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Quote-first construction websites with a page for each project type." },
     { name: "SEO & Organic Growth", href: "/services/seo", copy: "Project and service pages based on how customers actually search." },
-    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for high-value projects, pointed at matching pages." },
+    { name: "Google Ads & PPC", href: "/services/paid-acquisition", copy: "Google Ads for high-value projects, pointed at matching pages." },
     { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GA4, GTM and enquiry tracking so you know what brings the work." },
   ],
   faqs: [
@@ -247,7 +247,7 @@ export const floorStoneRestorationIndustry: IndustryPageData = {
   services: [
     { name: "Web Design & Conversion", href: "/services/web-conversion", copy: "Fast restoration websites with a page for every surface and treatment." },
     { name: "Local SEO London", href: "/services/local-seo-london", copy: "Business Profile, reviews and area pages where you really work." },
-    { name: "Paid Acquisition", href: "/services/paid-acquisition", copy: "Google Ads for restoration jobs, with tight negatives and matching pages." },
+    { name: "Google Ads & PPC", href: "/services/paid-acquisition", copy: "Google Ads for restoration jobs, with tight negatives and matching pages." },
     { name: "Growth Infrastructure", href: "/services/growth-infrastructure", copy: "GTM, Consent Mode and conversion tracking for calls, WhatsApp and forms." },
   ],
   faqs: [
