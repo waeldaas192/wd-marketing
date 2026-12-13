@@ -12,7 +12,7 @@ import { initialiseMotionPreference, toggleMotionPreference, useMotionPreference
 import styles from "./Header.module.css";
 
 const services = [
-  { label: "Web & Conversion", href: "/services/web-conversion", copy: "Websites and landing pages built around customer intent." },
+  { label: "Web Design", href: "/services/web-conversion", copy: "Websites for London businesses, from £350." },
   { label: "Conversion Optimisation", href: "/services/conversion-rate-optimisation", copy: "CRO for landing pages, forms and lead journeys built around qualified enquiries." },
   { label: "SEO & Organic Growth", href: "/services/seo", copy: "Search strategy, technical SEO and demand-led content." },
   { label: "Local SEO London", href: "/services/local-seo-london", copy: "Google Maps, local search and service-area visibility." },

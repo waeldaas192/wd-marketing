@@ -5,18 +5,13 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { pageMetadata } from "@/lib/metadata";
 import { PricingPlans, type Plan } from "@/components/pricing/PricingPlans";
+import { websitePlans } from "@/data/pricing";
 import styles from "@/components/pricing/pricing.module.css";
 import industry from "@/components/industries/industry.module.css";
 
 const description = "Website and marketing prices from WD Marketing in London: websites from £350 or £40 a month, Google Ads from £400 and Meta Ads from £350 a month.";
 
 export const metadata = pageMetadata("Web Design & Marketing Prices | London", description, "/pricing");
-
-const websitePlans: Plan[] = [
-  { name: "Five-page website", icon: "pages", price: "£350", unit: "one-off", summary: "A small-business website designed and built for you, paid once.", includes: ["Up to five pages", "Designed and built by WD Marketing"], href: "/services/web-conversion" },
-  { name: "Website Care", icon: "care", price: "£40", unit: "/month", summary: "Your website designed and maintained for a monthly fee.", includes: ["Website design", "Ongoing maintenance", "Small edits (not structural changes)"], notes: ["Hosting not included"], href: "/services/web-conversion" },
-  { name: "Website Growth", icon: "growth", price: "£120", unit: "/month", featured: true, summary: "For businesses whose website needs to keep changing and growing.", includes: ["Website design and maintenance", "Major edits and structural changes", "Continuous publishing of new content"], href: "/services/web-conversion" },
-];
 
 const marketingPlans: Plan[] = [
   { name: "Google Ads management", icon: "search", price: "£400", unit: "/month", summary: "Your Google Ads campaigns managed for a fixed monthly fee.", includes: ["Google Ads campaign management"], notes: ["Ad spend paid separately to Google"], href: "/services/paid-acquisition" },

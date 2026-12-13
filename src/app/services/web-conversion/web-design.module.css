@@ -1,0 +1,36 @@
+/* Web design London page: portfolio grid, images and small additions.
+   Base layout, type and colour come from the shared SEO page module and design tokens. */
+.heroImage, .featureImage, .cardImage { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.heroImage { aspect-ratio: 3 / 2; }
+.featureImage { aspect-ratio: 3 / 2; }
+.cardImage { aspect-ratio: 3 / 2; }
+.heroImage img, .featureImage img, .cardImage img { object-fit: cover; object-position: center top; }
+
+.portfolio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 32px; margin: 0; padding: 0; list-style: none; }
+.portfolio > li { min-width: 0; }
+.card { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.card .cardImage img { transition: transform .5s var(--ease, ease); }
+.card:hover .cardImage img { transform: scale(1.03); }
+.card:focus-visible { outline: 3px solid #5543b5; outline-offset: 6px; border-radius: var(--radius); }
+.cardMeta { margin-top: 20px !important; font-size: .8125rem; color: var(--muted); }
+.card h3 { margin-top: 8px !important; font-size: var(--type-card); }
+.cardType { margin-top: 8px !important; font-size: .875rem; color: #5543b5; }
+.cardLink { display: inline-flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; font-size: .9375rem; font-weight: var(--weight-control); text-decoration: underline; text-decoration-color: #b9b1ce; text-underline-offset: 6px; }
+.card:hover .cardLink { color: #5543b5; text-decoration-color: currentColor; }
+.workMore { margin-top: 40px !important; }
+
+.pricingNote { margin-top: 28px !important; max-width: 760px; font-size: .875rem; color: var(--muted); }
+.pricingNote a { text-decoration: underline; text-underline-offset: 4px; }
+
+.included { list-style: none; margin: 0 0 26px; padding: 0; }
+.included li { padding: 12px 0; border-bottom: 1px solid #ffffff38; }
+.included li::before { content: "—"; margin-right: 12px; opacity: .8; }
+.featureTitle { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+
+@media (max-width: 1024px) { .portfolio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .portfolio { grid-template-columns: 1fr; gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .card .cardImage img { transition: none; } .card:hover .cardImage img { transform: none; } }
+:global(html[data-motion="paused"]) .card .cardImage img { transition: none !important; transform: none !important; }
+.links { display: flex; flex-direction: column; align-items: flex-start; }
+.captionLink { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.captionLink:hover { text-decoration-color: currentColor; }

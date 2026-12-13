@@ -1,7 +1,7 @@
 export const services = [
   {
     number: "01",
-    title: "Web & Conversion",
+    title: "Web Design",
     description: "High-performance websites and landing experiences engineered around user intent and measurable action.",
     items: ["Web design & development", "Landing pages", "CRO", "Tracking architecture"],
   },
