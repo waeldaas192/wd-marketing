@@ -12,10 +12,11 @@
 .stage .viewport img,.stage .phone img,.stage .closeup img {width:100%;height:auto;max-width:none;display:block;position:absolute;top:0;left:0;object-fit:initial;transform:none;transition:none}
 .phone {bottom:8%;left:68%;width:18%;aspect-ratio:.49;border-radius:2.4cqw;transform:rotate(3deg);background:#191c25}
 .stage[data-project-art="stone"] .phone {width:17%;aspect-ratio:.463;border:.56cqw solid #191c25;border-radius:2cqw}
-.stage[data-project-art="stone"] .phone img {width:393%;left:-146.5%;top:-6.6%}
-.stage[data-project-art="bunyan"] .phone img {width:186%;left:-43%;top:-3.6%}
-.stage[data-project-art="bunyan"] .viewport img {width:154%;left:-14.8%;top:-16%}
-.stage[data-project-art="classic"] .viewport img {width:115%;left:-7.5%;top:-10.5%}
+/* Keep the image box within its screen. Crop the artwork inside that box. */
+.stage[data-project-art="stone"] .phone img {height:109.6%;top:-6.6%;object-fit:cover;object-position:center}
+.stage[data-project-art="bunyan"] .phone img {height:113.925%;top:-3.6%;object-fit:cover;object-position:center}
+.stage[data-project-art="bunyan"] .viewport img {height:137.87%;top:-16%;object-fit:cover;object-position:27.41% center}
+.stage[data-project-art="classic"] .viewport img {height:122.67%;top:-10.5%;object-fit:cover;object-position:center}
 .stage[data-project-art="classic"] .browser {top:14%}
 .stage[data-project-art="exp"] .browser {top:14%;left:6%;width:69%}
 .closeup {width:84%;height:84%;left:8%;top:8%;border-radius:1.3cqw;background:#fff}
