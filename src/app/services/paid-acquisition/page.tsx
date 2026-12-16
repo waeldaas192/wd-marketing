@@ -1,3 +1,5 @@
+import { LeadReport } from "@/components/portfolio/LeadReport";
+import { ProjectStage } from "@/components/portfolio/ProjectStage";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -80,7 +82,7 @@ export default function GoogleAdsPage() {
               <p className={seo.heroNote}>{marketingPlans[0].price} per month for management. You pay Google separately for ad spend.</p>
             </div>
             {project ? <div className={seo.heroVisual}>
-              <div className={styles.heroImage}><Image src={project.image} alt={project.imageAlt} fill priority sizes="(max-width: 760px) calc(100vw - 28px), 560px" /></div>
+              <div className={styles.heroImage}><ProjectStage slug="marble-stone-polishing" priority/></div>
               <div className={seo.heroCaption}><span>{project.name}</span><p><Link href={`/work/${project.slug}`} className={styles.captionLink}>Google Ads landing pages and conversion tracking</Link></p></div>
             </div> : null}
           </div>
@@ -116,12 +118,12 @@ export default function GoogleAdsPage() {
               <h2 id="proof-title" className={styles.featureTitle}>When does an enquiry count?</h2>
               <p className={seo.projectService}>{project.name}</p>
               <p>For this London stone restoration company, the tracking setup uses a server confirmation and a unique transaction ID to distinguish a saved enquiry from another click on the button. Phone, WhatsApp and email taps are tracked as separate actions, and the ad landing pages match the campaign&apos;s ad groups.</p>
-              <p className={styles.small}>Lead and revenue figures will be published only once approved by the client.</p>
+              <p className={styles.small}>A homeowner asking for a repair can submit a request once. Tapping a contact link alone does not count as a completed form.</p>
               <div className={seo.projectLinks}><Link className={seo.textLink} href={`/work/${project.slug}`}>Read the {project.name} case study <Arrow /></Link></div>
             </div>
           </article>
           <aside className={seo.projectNote} aria-labelledby="review-example">
-            <h3 id="review-example">What I check in a review</h3>
+            <h3 id="review-example">Three checks before increasing spend</h3>
             <div>
               <p><strong>Search intent.</strong> For example, a kitchen fitter wants local installation enquiries. Job vacancies and DIY instructions can eat into the same budget.</p>
               <p><strong>Landing page.</strong> Does an installation ad lead to fitted kitchens, examples of local work and a way to ask for a quote?</p>
@@ -132,6 +134,8 @@ export default function GoogleAdsPage() {
           </aside>
         </div>
       </section> : null}
+
+      <LeadReport/>
 
       <section className={seo.approach} aria-labelledby="process-title">
         <div className="container">
@@ -146,6 +150,7 @@ export default function GoogleAdsPage() {
           <div>
             <p>If the landing page does not answer the search, load quickly on a phone and make calling easy, better ads only buy more bounces. We check the page before scaling the budget.</p>
             <div className={styles.links}>
+              <Link className={seo.textLink} href="/insights/google-ads-vs-meta-ads-uk">Compare Google and Meta Ads <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/services/web-conversion">Web design in London <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/services/conversion-rate-optimisation">Conversion rate optimisation <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/insights/landing-page-before-more-ad-spend">Fix the landing page before buying more clicks <Arrow diagonal /></Link>

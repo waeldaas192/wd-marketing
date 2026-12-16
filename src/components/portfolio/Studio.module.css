@@ -1,0 +1,37 @@
+/* The editorial photo and captured interface are independent. No generated UI. */
+.stage { width:100%; height:100%; aspect-ratio:3/2; position:relative; overflow:hidden; isolation:isolate; background:#23273d; container-type:inline-size; }
+.stage .photo,.shade {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.shade {background:linear-gradient(115deg,#0c0e2240,transparent 70%),linear-gradient(to top,#12132759,transparent 50%)}
+.canvas {position:absolute; width:100%; aspect-ratio:3/2; top:50%; left:0; transform:translateY(-50%);}
+.browser,.phone,.closeup {position:absolute;overflow:hidden;box-shadow:0 1px 1px #1113,0 2cqw 4cqw -1cqw #09091a87,0 4cqw 9cqw -2cqw #0e101e75}
+.browser {width:72%;left:8%;top:13%;border-radius:1.35cqw;background:#fbfaf7;transform:perspective(160cqw) rotateY(8deg) rotateZ(-2deg);border:1px solid #ffffffb0}
+.chrome {display:flex;align-items:center;gap:.5cqw;padding-left:1.4cqw;height:3.3cqw;background:linear-gradient(155deg,#fafafa,#e4e4e8)}
+.chrome i{width:.7cqw;height:.7cqw;border-radius:50%;background:#aeafb9}
+.chrome b {margin-left:15%;width:51%;height:1.8cqw;background:#fff;border-radius:.6cqw}
+.viewport {aspect-ratio:1.6;position:relative;overflow:hidden}
+.stage .viewport img,.stage .phone img,.stage .closeup img {width:100%;height:auto;max-width:none;display:block;position:absolute;top:0;left:0;object-fit:initial;transform:none;transition:none}
+.phone {bottom:8%;left:68%;width:18%;aspect-ratio:.49;border-radius:2.4cqw;transform:rotate(3deg);background:#191c25}
+.stage[data-project-art="stone"] .phone {width:17%;aspect-ratio:.463;border:.56cqw solid #191c25;border-radius:2cqw}
+.stage[data-project-art="stone"] .phone img {width:393%;left:-146.5%;top:-6.6%}
+.stage[data-project-art="bunyan"] .phone img {width:186%;left:-43%;top:-3.6%}
+.stage[data-project-art="bunyan"] .viewport img {width:154%;left:-14.8%;top:-16%}
+.stage[data-project-art="classic"] .viewport img {width:115%;left:-7.5%;top:-10.5%}
+.stage[data-project-art="classic"] .browser {top:14%}
+.stage[data-project-art="exp"] .browser {top:14%;left:6%;width:69%}
+.closeup {width:84%;height:84%;left:8%;top:8%;border-radius:1.3cqw;background:#fff}
+.stage .closeup img{width:100%;height:100%;object-fit:contain}
+.stage[data-project-art="bunyan"] .closeup {width:45%;left:27.5%}
+.viewer {min-width:0}
+.frame {position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface-2)}
+.viewer .switch, .arrows button {font:inherit;font-size:.875rem;font-weight:var(--weight-control);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;cursor:pointer}
+.viewer .switch{position:absolute;bottom:12px;right:12px;gap:8px;padding:8px 16px;background:#11121deb;color:white;border:1px solid #ffffff59;box-shadow:0 4px 14px #1112}
+.caption {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 2px 0}
+.caption a {font-weight:var(--weight-heading);line-height:1.25;display:inline-flex;align-items:center;gap:7px;letter-spacing:-.02em;color:var(--text)}
+.caption a:hover {text-decoration:underline;text-underline-offset:4px}
+.caption>div>span {color:var(--muted);font-size:.875rem;display:block;line-height:1.45;margin-top:3px}
+.arrows {display:flex;gap:8px}
+.arrows button {color:var(--text);background:var(--surface);border:1px solid var(--line)}
+.viewer button:hover {background:#5543b5;color:white}
+.viewer button:focus-visible {outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 3px white}
+:global(.case-hero) .viewer {margin:32px auto 0;max-width:1050px}
+@media(max-width:480px){.viewer .switch {bottom:7px;right:7px;padding:7px 11px;gap:5px;font-size:.78rem}.arrows{gap:4px}.caption{gap:8px}.frame{border-radius:17px}}

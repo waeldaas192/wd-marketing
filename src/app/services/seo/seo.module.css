@@ -196,3 +196,7 @@
 :global(html[data-color-scheme="dark"]) .hero .primaryButton,
 :global(html[data-color-scheme="dark"]) .section .primaryButton { background:linear-gradient(120deg,#6748cc,#5632a7);border-color:#9b82e0;color:#fff; }
 :global(html[data-color-scheme="dark"]) .hero .primaryButton:hover {background:#6542c2;}
+:global(html[data-color-scheme="dark"]) .designPage { --seo-blue:#c2b5ff; }
+:global(html[data-color-scheme="dark"]) .designPage .approach,
+:global(html[data-color-scheme="dark"]) .designPage .enquiry { background:var(--surface-2); }
+:global(html[data-color-scheme="dark"]) .designPage .enquiry h2 span { color:var(--seo-blue); }

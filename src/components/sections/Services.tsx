@@ -13,6 +13,7 @@ const capabilities = [
 ] as const satisfies readonly { icon: LibraryIconName; href: string }[];
 
 const specialistServices = [
+  { label: "Ecommerce Web Design", href: "/services/ecommerce-web-design", copy: "Product search, online shops and catalogue migrations." },
   { label: "Conversion Optimisation", href: "/services/conversion-rate-optimisation", copy: "Landing pages, forms and enquiry journeys." },
   { label: "Local SEO London", href: "/services/local-seo-london", copy: "Google Maps, local search and service-area visibility." },
   { label: "Technical SEO London", href: "/services/technical-seo-london", copy: "Crawling, indexation, canonicals, migrations and performance." },

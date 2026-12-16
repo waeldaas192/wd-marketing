@@ -1,3 +1,5 @@
+import { ProjectStage } from "@/components/portfolio/ProjectStage";
+import { isStudio } from "@/data/studio";
 import Image from "next/image";
 import Link from "next/link";
 import { projects, type Project } from "@/data/projects";
@@ -27,7 +29,7 @@ export function HomeHero() {
         </div>
       </div>
       <Link href="/work/bunyan-london" className={styles.spotlight}>
-        <Image src="/images/projects/bunyan-london/bunyan-london-construction-website-mockup.webp" alt="Bunyan London’s construction website on desktop and mobile" width={1344} height={752} priority sizes="(max-width: 840px) 100vw, 50vw"/>
+        <div style={{borderRadius:16,overflow:"hidden"}}><ProjectStage slug="bunyan-london" priority/></div>
         <span><strong>Bunyan London</strong><span>View project <ArrowIcon/></span></span>
       </Link>
     </div>
@@ -35,7 +37,7 @@ export function HomeHero() {
       <nav aria-label="Choose a service" className={["container",styles.routes].join(" ")}>
         <div><strong>Manage my ads</strong><span><Link href="/services/paid-acquisition">Google Ads <ArrowIcon/></Link><Link href="/services/meta-ads">Meta Ads <ArrowIcon/></Link></span></div>
         <div><strong>Build a business website</strong><Link href="/services/web-conversion">Web design from £350 <ArrowIcon/></Link></div>
-        <div><strong>Build an online shop</strong><Link href="/services/web-conversion#ecommerce">Explore ecommerce <ArrowIcon/></Link></div>
+        <div><strong>Build an online shop</strong><Link href="/services/ecommerce-web-design">Explore ecommerce <ArrowIcon/></Link></div>
       </nav>
     </div>
   </section>;
@@ -55,7 +57,7 @@ export function HomeWork() {
         <p>See how three businesses handle different parts of a sale, from finding the right part to following up a kitchen enquiry.</p>
       </div>
       <Link href={`/work/${featured.slug}`} className={styles.feature} {...reveal(1)}>
-        <div className={styles.featureMedia}><Image src={featured.image} alt={featured.imageAlt} width={1800} height={1125} sizes="(max-width: 900px) 100vw, 55vw"/></div>
+        <div className={styles.featureMedia}><ProjectStage slug={featuredSlug}/></div>
         <div className={styles.featureCopy}>
           <div>
             <span className={styles.sector}>{featured.sector}, London</span>
@@ -66,7 +68,7 @@ export function HomeWork() {
         </div>
       </Link>
       <div className={styles.workGrid}>{rest.map((project, index) => <Link key={project.slug} href={`/work/${project.slug}`} className={styles.card} {...reveal(index, true)}>
-        <div className={styles.cardMedia}><Image src={project.image} alt={project.imageAlt} width={1200} height={900} sizes="(max-width: 900px) 100vw, 50vw"/></div>
+        <div className={styles.cardMedia}>{isStudio(project.slug) ? <ProjectStage slug={project.slug}/> : <Image src={project.image} alt={project.imageAlt} width={1200} height={900} sizes="(max-width: 900px) 100vw, 50vw"/>}</div>
         <span className={styles.sector}>{project.sector}</span>
         <h3>{project.name}</h3>
         <p>{project.slug === "bunyan-london" ? "Help homeowners check a contractor’s previous work and ask for a price." : "Help drivers find a part that fits their vehicle before buying online."}</p>
@@ -89,6 +91,7 @@ export function HomeJourney() {
           <li><Link href="/services/paid-acquisition">Google Ads</Link></li>
           <li><Link href="/services/meta-ads">Meta Ads</Link></li>
           <li><Link href="/services/web-conversion">Web design and build</Link></li>
+          <li><Link href="/services/ecommerce-web-design">Ecommerce website design</Link></li>
           <li><Link href="/services/conversion-rate-optimisation">Conversion optimisation</Link></li>
           <li><Link href="/services/growth-infrastructure">Tracking, CRM and automation</Link></li>
         </ul>
@@ -133,7 +136,7 @@ export function HomeFounder() {
   </section>;
 }
 
-const recentInsights = ["seo-that-generates-leads", "landing-page-before-more-ad-spend", "growth-stack-for-local-services"]
+const recentInsights = ["website-cost-uk", "google-ads-management-cost-uk", "ecommerce-website-cost-uk"]
   .map(slug => insights.find(item => item.slug === slug))
   .filter((item): item is (typeof insights)[number] => Boolean(item));
 

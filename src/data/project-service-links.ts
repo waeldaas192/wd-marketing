@@ -37,6 +37,7 @@ const projectServiceLinks: Record<string, readonly ProjectServiceLink[]> = {
     { label: "Technical SEO London", href: "/services/technical-seo-london" },
   ],
   "exp-auto-parts": [
+    { label: "Ecommerce Web Design", href: "/services/ecommerce-web-design" },
     { label: "Web Design & Conversion", href: "/services/web-conversion" },
     { label: "Technical SEO London", href: "/services/technical-seo-london" },
     { label: "Growth Infrastructure", href: "/services/growth-infrastructure" },
@@ -52,6 +53,7 @@ const projectServiceLinks: Record<string, readonly ProjectServiceLink[]> = {
     { label: "Technical SEO London", href: "/services/technical-seo-london" },
   ],
   "marble-stone-polishing": [
+    { label: "Google Ads management", href: "/services/paid-acquisition" },
     { label: "Web Design & Conversion", href: "/services/web-conversion" },
     { label: "Local SEO London", href: "/services/local-seo-london" },
     { label: "SEO & Organic Growth", href: "/services/seo" },

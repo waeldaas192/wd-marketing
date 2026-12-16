@@ -32,3 +32,5 @@ Contact: https://wdmarketing.co.uk/contact
 - Insights: https://wdmarketing.co.uk/insights
 
 The canonical HTML pages above are the authoritative source for current service descriptions, project context, legal information and contact details.
+
+- [Ecommerce Web Design](https://wdmarketing.co.uk/services/ecommerce-web-design)

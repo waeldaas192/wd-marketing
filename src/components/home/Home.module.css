@@ -246,7 +246,8 @@
 .headline span { background:linear-gradient(113deg,#a41d64 2%, #6732c7 92%); color:transparent; background-clip:text; }
 .summary { font-size:clamp(1.06rem,1.23vw,1.26rem); color:#50495c; max-width:52ch; line-height:1.48; margin:0 0 26px; }
 .spotlight { display:block; background:#ffffffda; border-radius:22px; padding:8px; box-shadow:0 16px 56px -26px #45276985,0 0 0 1px #ffffff; color:var(--ink); }
-.spotlight img { display:block; width:100%; height:auto; border-radius:16px; }
+.spotlight [data-project-art] {border-radius:16px}
+.spotlight [data-project-art] img {border-radius:0}
 .spotlight > span, .spotlight span span, .routes a, .routes span { display:flex; align-items:center; gap:8px; }
 .spotlight > span { padding:16px 12px 10px; justify-content:space-between; }
 .spotlight span span, .routes a { font-weight:600; color:#722e90; }

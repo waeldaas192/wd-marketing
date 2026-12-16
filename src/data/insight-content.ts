@@ -1,6 +1,8 @@
+import { buyingGuideContent } from "./buying-guides";
 export type InsightLink={label:string;href:string};
 export type InsightSection={id:string;title:string;paragraphs:string[];bullets?:string[];links?:InsightLink[]};
 export const insightContent:Record<string,InsightSection[]>={
+  ...buyingGuideContent,
   "core-web-vitals-website-speed-seo":[
     {
       id:"what-matters",

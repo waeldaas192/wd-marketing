@@ -42,7 +42,7 @@ export default function PricingPage() {
       <div className={`container ${styles.group}`} id="websites">
         <SectionHeading id="pricing-websites" kicker="Websites" title="Website design prices." intro="Pay once for a five-page site, or spread the cost with a monthly plan that keeps it maintained."/>
         <PricingPlans plans={websiteEnquiries}/>
-        <p className={styles.note}>Hosting is separate on both monthly plans. Online shops, migrations and integrations are quoted after a written scope. <Link href="/services/web-conversion#ecommerce">Explore ecommerce</Link> · <Link href="/contact?service=ecommerce">Plan my online shop</Link></p>
+        <p className={styles.note}>Hosting is separate on both monthly plans. Online shops, migrations and integrations are quoted after a written scope. <Link href="/services/ecommerce-web-design">Explore ecommerce</Link> · <Link href="/contact?service=ecommerce">Plan my online shop</Link></p>
       </div>
     </section>
 

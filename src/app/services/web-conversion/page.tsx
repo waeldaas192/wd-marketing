@@ -1,4 +1,7 @@
-import Image from "next/image";
+import { ServiceLead } from "@/components/portfolio/ServiceLead";
+import { ProjectStage } from "@/components/portfolio/ProjectStage";
+import { studio } from "@/data/studio";
+import ui from "@/components/portfolio/ServiceLead.module.css";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -33,7 +36,7 @@ const portfolioSlugs = [
   "tim-paints-tiles",
 ] as const;
 const portfolio = portfolioSlugs.map(slug => getProject(slug)).filter((project): project is Project => Boolean(project));
-const hero = getProject("bunyan-london");
+const featured = ["bunyan-london", "london-marble-stone", "marble-stone-polishing"] as const;
 const classic = getProject("classic-kitchens-bathrooms-crm");
 
 const plans = websiteEnquiries;
@@ -56,8 +59,8 @@ const included = [
 ];
 
 const steps = [
-  { title: "Brief and scope", copy: "We talk through your business, the customers you want and the pages you need. You get a written scope and price before any work starts." },
-  { title: "Structure and content", copy: "We plan each page's job, the services and areas it covers and what proof to show. You supply photos and details; we can write or tidy the copy." },
+  { title: "Brief and scope", copy: "Send me a link to your existing site or a few examples of jobs you want more of. I’ll map the essential pages and send a written price." },
+  { title: "Structure and content", copy: "Choose two or three jobs you can show. I’ll place the brief, photos and finished work beside the relevant service, with a clear way to enquire." },
   { title: "Design and build", copy: "Desktop and mobile are designed and built together. You review the site on a preview link and send changes." },
   { title: "Launch and handover", copy: "We connect the domain, submit the sitemap to Google, test forms and calls, and hand over access. Support continues on a monthly plan if you want it." },
 ];
@@ -82,56 +85,47 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 
 export default function WebDesignPage() {
   return (
-    <div className={seo.page}>
+    <div className={seo.page+" "+seo.designPage}>
       <JsonLd data={serviceSchema({ name: "Web Design London", description, pathname: "/services/web-conversion", serviceType: "Web design" })} />
       <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: "Web design London", href: "/services/web-conversion" }]} />
 
-      <section className={seo.hero} aria-labelledby="web-title">
-        <div className="container">
-          <div className={seo.heroTopline}>
-            <span>Web design / London</span>
-            <span>Founder-led. Prices agreed before we start.</span>
-          </div>
-          <div className={seo.heroGrid}>
-            <div className={seo.heroCopy}>
-              <h1 id="web-title"><span>Web design London.</span>Websites that make it easy to get in touch.</h1>
-              <p className={seo.intro}>WD Marketing is a web design company based in Greenford, West London. We design and build websites for small businesses, trades and online shops across London and the UK, on WordPress or custom code, with search foundations built in. Websites start from £350.</p>
-              <div className={seo.actions}><a className={seo.primaryButton} href="/contact?service=website" data-cta-position="hero">Get my website quote <Arrow /></a><a className={seo.textLink} href="#web-work">See websites we have built <Arrow diagonal /></a></div>
-              <p className={seo.heroNote}>Business sites up to five pages from £350 or monthly plans from £40. <a href="#ecommerce"><u>Planning an online shop?</u></a></p>
-            </div>
-            {hero ? <div className={seo.heroVisual}>
-              <div className={styles.heroImage}><Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(max-width: 760px) calc(100vw - 28px), 560px" /></div>
-              <div className={seo.heroCaption}><span>{hero.name}</span><p><Link href={`/work/${hero.slug}`} className={styles.captionLink}>{hero.type}</Link></p></div>
-            </div> : null}
-          </div>
-          <nav className={seo.sectionNav} aria-label="On this page"><a href="#web-work"><span>01</span> Websites we built</a><a href="#web-pricing"><span>02</span> Prices</a><a href="#web-types"><span>03</span> What we build</a><a href="#web-faq"><span>04</span> Questions</a></nav>
-        </div>
-      </section>
-
+      <ServiceLead/>
+      <div className="container">
+        <nav className={ui.belt} aria-label="On this page">
+          <a href="#web-work"><span>01</span> Selected work</a><a href="#web-pricing"><span>02</span> Website prices</a>
+          <a href="#web-types"><span>03</span> Build options</a><a href="#ecommerce"><span>04</span> Online shops</a>
+          <a href="#web-faq"><span>05</span> Questions</a>
+        </nav>
+      </div>
       <section className={seo.section} id="web-work" aria-labelledby="work-title">
         <div className="container">
-          <div className={seo.sharedHeading}><SectionHeading id="work-title" kicker="Our web design work" title={<>Websites built for<br /><span>real businesses.</span></>} intro="Roofers, stone and worktop specialists, painters, a bathroom renovation company, a restaurant and an online parts shop. Each site is shaped around how its own customers search and decide." /></div>
-          <ul className={styles.portfolio}>
-            {portfolio.map(project => (
-              <li key={project.slug}>
-                <Link href={`/work/${project.slug}`} className={styles.card}>
-                  <div className={styles.cardImage}><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1024px) 45vw, 400px" /></div>
-                  <p className={styles.cardMeta}>{project.sector} · {project.location}</p>
-                  <h3>{project.name}</h3>
-                  <p className={styles.cardType}>{project.type}</p>
-                  <span className={styles.cardLink}>Read the case study <Arrow /></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.workMore}><Link className={seo.textLink} href="/work">See all our work <Arrow diagonal /></Link></p>
+          <div className={seo.sharedHeading}>
+            <SectionHeading id="work-title" kicker="Selected websites" title={<>What does your customer<br/><span>need to see first?</span></>} intro="A homeowner choosing a builder wants to see a similar job. Someone searching for stone repairs wants to see what can be restored. Here’s how those decisions shaped three London websites."/>
+          </div>
+          <div className={ui.featureList}>
+            {featured.map(slug => <article key={slug}>
+              <Link href={"/work/"+slug} className={ui.preview} aria-label={"View "+studio[slug].title}><ProjectStage slug={slug}/></Link>
+              <div className={ui.featureBody}>
+                <p className={ui.tag}>{studio[slug].label}</p>
+                <h3>{studio[slug].question}</h3>
+                <p>{studio[slug].answer}</p>
+                <Link href={"/work/"+slug} className={ui.jump}>{studio[slug].title}<ArrowIcon direction="up-right"/></Link>
+              </div>
+            </article>)}
+          </div>
+          <details className={ui.extra}><summary>More websites and catalogues</summary>
+            <nav aria-label="Other website projects">
+              {portfolio.filter(item=>!featured.some(slug=>slug===item.slug)).map(item=><Link className={ui.read} href={"/work/"+item.slug} key={item.slug}>{item.name}</Link>)}
+              <Link className={ui.read} href="/work">All projects</Link>
+            </nav>
+          </details>
         </div>
       </section>
 
       <section className={seo.approach} id="web-pricing" aria-labelledby="pricing-title">
         <div className="container">
-          <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>Clear website prices.<br /><span>Agreed before we start.</span></>} intro="Pay once for a five-page website, or spread the cost with a monthly plan that keeps the site maintained. Bigger projects get a written quote." /></div>
-          <p className={styles.pricingNote}>Need a website that brings in quote requests? See how a London contractor presents its work and gives homeowners a clear way to ask for a price. <Link href="/work/bunyan-london">See the Bunyan London project</Link>.</p>
+          <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>One payment or<br /><span>ongoing support?</span></>} intro="If you have your content ready and rarely need updates, start with the one-off option. Choose a monthly plan if you want me to maintain the site and make changes after launch." /></div>
+          <p className={styles.pricingNote}>Unsure which option fits? <Link href="/insights/website-cost-uk">Compare first-year website costs</Link>.</p>
           <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
           <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link>.</p>
         </div>
@@ -140,17 +134,22 @@ export default function WebDesignPage() {
       <section className={seo.section} id="ecommerce" aria-labelledby="shop-heading">
         <div className="container">
           <div className={seo.sharedHeading}><SectionHeading id="shop-heading" kicker="Ecommerce website design" title={<>Planning an <span>online shop?</span></>} intro="Tell me what you sell and how customers choose the right product. I’ll scope the catalogue, checkout and any migration before quoting." /></div>
-          <div className={styles.shopExamples}>
-            <figure><Image src="/images/projects/exp-auto-parts/exp-auto-parts-ecommerce-desktop.webp" width={1800} height={1200} sizes="(max-width:760px) 100vw, 50vw" alt="EXP Auto Parts shop with a vehicle selector above the product range"/><figcaption>Start with the vehicle to narrow the catalogue.</figcaption></figure>
-            <figure><Image src="/images/projects/exp-auto-parts/exp-auto-parts-product-catalogue.webp" width={1800} height={1200} sizes="(max-width:760px) 100vw, 50vw" alt="EXP Auto Parts product view showing part details and vehicle compatibility"/><figcaption>Check the part number and compatibility before ordering.</figcaption></figure>
+          <div className={ui.featureList}>
+            <article>
+              <Link href="/services/ecommerce-web-design" className={ui.preview}><ProjectStage slug="exp-auto-parts"/></Link>
+              <div className={ui.featureBody}><p className={ui.tag}>EXP Auto Parts</p><h3>Start with the car. Then find the part.</h3>
+              <p>The most useful search term might be a vehicle model, a year or a part number. We built a route for customers who have each of those starting points.</p>
+              <Link className={ui.read} href="/services/ecommerce-web-design">Explore ecommerce website design</Link>
+              <div className={seo.actions}><Link className={seo.primaryButton} href="/contact?service=ecommerce">Plan my online shop <Arrow /></Link></div></div>
+            </article>
           </div>
-          <div className={seo.actions}><Link className={seo.primaryButton} href="/contact?service=ecommerce">Plan my online shop <Arrow /></Link><Link className={seo.textLink} href="/work/exp-auto-parts">Explore the EXP Auto Parts catalogue <Arrow /></Link></div>
         </div>
       </section>
 
       <section className={seo.section} id="web-types" aria-labelledby="types-title">
         <div className="container">
           <div className={seo.sharedHeading}><SectionHeading id="types-title" kicker="Website design services" title={<>The right website<br /><span>for how you sell.</span></>} intro="A local trade, a product catalogue and a business that edits its own pages need different builds. We choose the platform and structure around the job." /></div>
+          <nav className={ui.divider} aria-label="Build decisions"><Link className={ui.read} href="/insights/wordpress-vs-custom-coded-websites">Should I choose WordPress or a custom build?</Link><Link className={ui.read} href="/services/technical-seo-london">Check the SEO risks of a redesign</Link></nav>
           <div className={seo.deliverables}>{websiteTypes.map((item, index) => <article key={item.title}><span className={seo.rowNumber}>0{index + 1}</span><h3>{item.title}</h3><div><p>{item.copy}</p><p className={seo.output}><span>Typical output</span>{item.output}</p></div></article>)}</div>
         </div>
       </section>
@@ -180,12 +179,12 @@ export default function WebDesignPage() {
       {classic ? <section className={seo.section} aria-labelledby="classic-title">
         <div className="container">
           <article className={seo.featuredProject}>
-            <div className={styles.featureImage}><Image src={classic.image} alt={classic.imageAlt} fill sizes="(max-width: 760px) calc(100vw - 28px), 640px" /></div>
+            <div className={ui.preview}><ProjectStage slug="classic-kitchens-bathrooms-crm"/></div>
             <div className={seo.featuredCopy}>
               <p className={seo.projectMeta}>Featured project · Kitchens &amp; bathrooms · London</p>
               <h2 id="classic-title" className={styles.featureTitle}>A website with its own lead dashboard.</h2>
               <p className={seo.projectService}>{classic.type}</p>
-              <p>For Classic Kitchens &amp; Bathrooms, every enquiry from the website and from their Meta lead ads lands in a private CRM built into the company&apos;s own website. Staff follow up by WhatsApp, phone, SMS or email from one profile, with no CRM subscription.</p>
+              <p>For Classic Kitchens &amp; Bathrooms, every enquiry from the website and from their Meta lead ads lands in a private CRM built into the company&apos;s own website. The team can check the last conversation and see which enquiries need a quote. The preview uses demonstration data.</p>
               <div className={seo.projectLinks}><Link className={seo.textLink} href={`/work/${classic.slug}`}>Read the Classic Kitchens &amp; Bathrooms case study <Arrow /></Link></div>
             </div>
           </article>

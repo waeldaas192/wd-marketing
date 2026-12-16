@@ -10,6 +10,7 @@ const coreRoutes = [
   "/services",
   "/pricing",
   "/services/web-conversion",
+  "/services/ecommerce-web-design",
   "/services/seo",
   "/services/local-seo-london",
   "/services/technical-seo-london",

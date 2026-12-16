@@ -34,7 +34,7 @@ for(const [page,{hrefs}] of routes){
   }
 }
 const services={
-  "paid-acquisition":"google-ads","meta-ads":"meta-ads","web-conversion":"website",
+  "paid-acquisition":"google-ads","meta-ads":"meta-ads","web-conversion":"website","ecommerce-web-design":"ecommerce",
   "social-media-management":"social","conversion-rate-optimisation":"cro","growth-infrastructure":"crm",
   "seo":"seo","technical-seo-london":"seo","local-seo-london":"seo"
 };
@@ -47,4 +47,12 @@ check("/services/web-conversion","ecommerce");
 for(const option of ["new","existing"])check("/services/paid-acquisition","google-ads&campaign="+option);
 check("/work/bunyan-london","website"); check("/work/exp-auto-parts","ecommerce");
 check("/work/classic-kitchens-bathrooms-crm","crm");check("/work/classic-kitchens-bathrooms-crm","meta-ads");
+const stages = ["stone-pro-worktops","bunyan-london","classic-kitchens-bathrooms-crm","marble-stone-polishing","london-marble-stone","exp-auto-parts"];
+for (const slug of stages) {
+  const page = routes.get("/work/"+slug);
+  const art = page.html.match(/data-project-art="([a-z]+)"/)?.[1];
+  assert.ok(art, "Missing project artwork for "+slug);
+  for (const size of ["","-small"]) assert.ok(existsSync("out/images/studio/"+art+size+".webp"),slug+" artwork missing "+size);
+  assert.ok(page.html.includes("Illustrative background"),slug+" needs artwork context");
+}
 console.log({pages:pages.length,uniqueTitles:titles.size,uniqueDescriptions:descriptions.size,links,images});
