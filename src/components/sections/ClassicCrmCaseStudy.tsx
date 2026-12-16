@@ -178,7 +178,7 @@ export function ClassicCrmCaseStudy() {
           {questions.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
         </div>
         <div className={styles.cta}>
-          <Link href="/contact" className="button button-primary">Discuss a custom CRM<ArrowIcon direction="up-right" size={18}/></Link>
+          <Link href="/contact?service=meta-ads">Discuss my Meta campaigns</Link><Link href="/contact?service=crm" className="button button-primary">Discuss a custom CRM<ArrowIcon direction="up-right" size={18}/></Link>
           <Link href="/services/growth-infrastructure" className="button button-ghost">CRM &amp; automation services<ArrowIcon size={18}/></Link>
           <Link href="/services/meta-ads">Meta Ads management<ArrowIcon size={16}/></Link>
         </div>

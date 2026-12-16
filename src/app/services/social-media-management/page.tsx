@@ -49,7 +49,7 @@ export default function SocialMediaManagementPage() {
       <PageHero eyebrow="Social media management · London" title="Social Media Management London." accent="Content that keeps your business visible." intro="Instagram, Facebook and LinkedIn managed for you: 20 posts a month, Reels, replies to comments and DMs, and a monthly report. From £450 a month."/>
       <div className="container">
         <nav className={pricing.jump} aria-label="Page sections">
-          <Link href="/contact">Start a project</Link>
+          <Link href="/contact?service=social">Discuss social media management</Link>
           <a href="#included">What is included</a>
           <a href="#how">How it works</a>
           <a href="#questions">Questions</a>
@@ -87,7 +87,7 @@ export default function SocialMediaManagementPage() {
           <h2 id="social-cta">Tell us about your business and the platforms you use.</h2>
           <p>You receive the scope and price in writing before anything is published.</p>
         </div>
-        <Link href="/contact" className="button button-primary">Start a project <ArrowIcon/></Link>
+        <Link href="/contact?service=social" className="button button-primary">Discuss social media management <ArrowIcon/></Link>
       </div>
     </section>
   </>;

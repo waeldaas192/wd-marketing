@@ -102,6 +102,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
             <p>{campaign.copy}</p>
           </article>)}
         </div>
+        {industry.slug === "kitchens-bathrooms" && <p className={styles.campaignNote}><Link href="/work/classic-kitchens-bathrooms-crm">See how Classic Kitchens &amp; Bathrooms follows enquiries through to quotes <ArrowIcon size={14}/></Link></p>}
         {industry.campaignNote && <p className={styles.campaignNote}>{industry.campaignNote} <Link href="/services/meta-ads">See the Meta Ads service <ArrowIcon size={14}/></Link></p>}
       </div>
     </section>}

@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'docs/gtm/consent-template.js'), 'utf8');
 function bundle(file, enabled = true) {
   return buildSync({entryPoints:[path.join(root,file)],bundle:true,format:'cjs',platform:'browser',write:false,
-    define:{'process.env.NEXT_PUBLIC_MEASUREMENT_ENABLED':JSON.stringify(String(enabled)), 'process.env.NEXT_PUBLIC_GTM_ID':'"GTM-TEST123"','process.env.NEXT_PUBLIC_GA4_ID':'"G-TEST123"'}}).outputFiles[0].text;
+    define:{'process.env.NEXT_PUBLIC_WD_REVIEW':'"0"', 'process.env.NEXT_PUBLIC_MEASUREMENT_ENABLED':JSON.stringify(String(enabled)), 'process.env.NEXT_PUBLIC_GTM_ID':'"GTM-TEST123"','process.env.NEXT_PUBLIC_GA4_ID':'"G-TEST123"'}}).outputFiles[0].text;
 }
 function harness(enabled = true) {
   const scripts=[], microtasks=[], states=[], globals={}, timers=[], removed=[];
@@ -47,7 +47,16 @@ h.location.search='';h.location.pathname='/services/seo';h.api.trackPage('/servi
 h.api.trackLead('internal-reference');h.api.trackLead('internal-reference'); assert.equal(events().filter(x=>x.event==='wd_generate_lead').length,1);
 h.api.trackContactClick('email'); assert.equal(events().at(-1).contact_method,'email');
 assert.ok(!JSON.stringify(events()).includes('private'));assert.ok(!JSON.stringify(events()).includes('internal-reference'));assert.ok(!JSON.stringify(events()).includes('gclid'));
-const count=events().length; h.api.applyConsent(rejected); h.api.trackPage('/about'); h.api.trackLead('after-withdrawal'); h.api.trackContactClick('phone');h.flush(); assert.equal(events().length,count); assert.equal(h.window['ga-disable-G-TEST123'],true); assert.equal(h.states.at(-1).analytics_storage,'denied');
+h.api.trackContactCta('google-ads','hero');
+assert.equal(h.api.leadContext().attribution.placement,'hero');
+h.api.trackFormError('validation',1,'private@example.com','not-a-service');
+assert.equal(events().at(-1).service_id,'unselected');
+assert.equal(events().at(-1).field_name,'form');
+h.api.trackFormStep(2,'meta-ads');
+assert.equal(events().at(-1).form_step_direction,'forward');
+assert.equal(events().at(-1).service_id,'meta-ads');
+assert.ok(!JSON.stringify(events()).includes('private'));
+const count=events().length; h.api.applyConsent(rejected); assert.equal(h.api.leadContext().attribution,undefined); h.api.trackPage('/about'); h.api.trackLead('after-withdrawal'); h.api.trackContactClick('phone');h.flush(); assert.equal(events().length,count); assert.equal(h.window['ga-disable-G-TEST123'],true); assert.equal(h.states.at(-1).analytics_storage,'denied');
 h.api.applyConsent(accepted);h.flush();assert.equal(h.scripts.length,1);assert.equal(h.window['ga-disable-G-TEST123'],false);assert.equal(events().at(-1).page_path,'/about');
 assert.equal(h.api.safePath('/work/private-person'),'/other');assert.equal(h.api.safePath('/work/stone-pro-worktops'),'/work/stone-pro-worktops');
 assert.equal(h.api.safePageLocation('/contact','?utm_source=private%40example.com&utm_campaign=customer123456789'),'https://wdmarketing.co.uk/contact');
@@ -63,7 +72,7 @@ const triggers=new Map(imported.trigger.map(t=>[t.triggerId,t]));
 const param=(item,key)=>item.parameter.find(p=>p.key===key);
 const constant=imported.variable.find(v=>v.name==='WD - GA4 Measurement ID');
 assert.equal(param(constant,'value').value,'G-P2D95M1T98');
-assert.equal(imported.tag.length,7); assert.equal(imported.trigger.length,7);
+assert.equal(imported.tag.length,8); assert.equal(imported.trigger.length,8);
 for(const tag of imported.tag) {
   assert.equal(tag.consentSettings.consentStatus,'NEEDED');
   assert.deepEqual(tag.consentSettings.consentType.list,[{type:'TEMPLATE',value:'analytics_storage'}]);
@@ -74,7 +83,7 @@ for(const tag of imported.tag) {
   if(tag.type==='gaawe') {
     assert.equal(source,'wd_'+param(tag,'eventName').value);
     assert.equal(tag.setupTag[0].tagName,'WD - Google tag - GA4');assert.equal(tag.setupTag[0].stopOnSetupFailure,true);
-    const allowed=new Set(['page_location','page_path','page_referrer','form_id','step','lead_method','contact_method']);
+    const allowed=new Set(['page_location','page_path','page_referrer','form_id','step','lead_method','contact_method','service_id','cta_position','form_step_direction','field_name','error_type']);
     for(const row of param(tag,'eventParameters').list)assert.ok(allowed.has(row.map.find(p=>p.key==='name').value));
   } else {assert.equal(tag.type,'googtag');assert.equal(source,'wd_analytics_ready');assert.equal(tag.tagFiringOption,'ONCE_PER_LOAD');}
 }

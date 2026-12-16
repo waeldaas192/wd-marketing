@@ -1,3 +1,4 @@
+import type { Attribution } from "./attribution";
 import { formatBrief, type Brief } from "./contact-validation";
 
 const home = "https://wdmarketing.co.uk";
@@ -24,15 +25,16 @@ ${content}
 </table></td></tr></table></body></html>`;
 }
 
-export function contactEmails(data: Brief, reference: string): Record<EmailKind, ContactEmail> {
+export function contactEmails(data: Brief, reference: string, attribution: Attribution | null = null): Record<EmailKind, ContactEmail> {
   const headers = { "Auto-Submitted": "auto-generated", "X-Auto-Response-Suppress": "All" };
-  const details = formatBrief(data);
+  const source = attribution ? Object.entries(attribution).map(([k,v]) => k + ": " + v).join("\n") : "Unavailable";
+  const details = formatBrief(data) + "\n\nEnquiry source\n" + source;
   const notificationTitle = "A new project starts here.";
   const confirmationTitle = "Your brief is with us.";
   return {
     notification: {
       from, to: [contactMailbox], reply_to: data.email, headers,
-      subject: `New project enquiry | ${reference}`,
+      subject: `New project enquiry | ${data.service} | ${reference}`,
       text: `WD Marketing\nNew project enquiry\nReference: ${reference}\n\n${details}\n\nReply to this email to contact the customer.`,
       html: frame(notificationTitle, `New enquiry · ${reference}`, `<p style="font-size:16px;line-height:1.7">A project brief has been saved. Reply to this email to contact the customer.</p><div style="padding:20px;background:#f8f9fe;border:1px solid #e8eaf5;border-radius:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere;word-break:break-word">${escape(details).replace(/\n/g, "<br>")}</div>`, reference),
     },

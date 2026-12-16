@@ -21,11 +21,13 @@ export function CookieConsent() {
     const click = (event: MouseEvent) => {
       const link = (event.target as Element)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!link) return;
+      const position=link.closest<HTMLElement>("[data-cta-position]")?.dataset.ctaPosition ||
+        (link.closest("header")?"header":link.closest("footer")?"footer":link.closest("nav")?"navigation":location.pathname==="/pricing"?"pricing":location.pathname.startsWith("/work/")?"case_study":"service");
       const href = link.getAttribute("href") || "";
-      if (href.startsWith("mailto:")) trackContactClick("email");
-      else if (href.startsWith("tel:")) trackContactClick("phone");
-      else if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(link.hostname)) trackContactClick("whatsapp");
-      else if (link.origin === location.origin && link.pathname === "/contact") trackContactCta();
+      if (href.startsWith("mailto:")) trackContactClick("email",position);
+      else if (href.startsWith("tel:")) trackContactClick("phone",position);
+      else if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(link.hostname)) trackContactClick("whatsapp",position);
+      else if (link.origin === location.origin && link.pathname === "/contact") trackContactCta(new URL(link.href).searchParams.get("service"),position);
     };
     window.addEventListener("wd-cookie-settings", open); window.addEventListener("storage", storage);
     window.addEventListener("wd-consent-expired", expired); document.addEventListener("click", click);
@@ -40,7 +42,7 @@ export function CookieConsent() {
   }
   return <>
     {visible && <section className={styles.banner} aria-label="Cookie choices">
-      <div><p className={styles.label}>Your privacy</p><h2>A choice that stays yours.</h2><p>We use essential technologies to run this site. With your permission, we also use Google Analytics to understand visits and improve the website. You can change your choice at any time.</p><Link href="/cookies">Read our cookie policy</Link></div>
+      <div><p>We use essential cookies. May we use analytics to understand visits and how you found us? <Link href="/cookies">Cookie policy</Link></p></div>
       <div className={styles.actions}><button className={styles.choice} type="button" onClick={() => save(false)}>Reject optional</button><button className={styles.choice} type="button" onClick={() => save(true)}>Accept analytics</button><button className={styles.settings} type="button" onClick={event => { setAnalytics(committedAnalytics.current); returnFocus.current = event.currentTarget; setSettings(true); }}>Customise</button></div>
     </section>}
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="cookie-dialog-title" aria-describedby="cookie-dialog-description" onCancel={event => { event.preventDefault(); close(); }} onClose={() => setSettings(false)}>

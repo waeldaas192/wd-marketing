@@ -175,6 +175,43 @@ async function main() {
     assert.equal(await (await handleRequest(request("/work", null, {}, "GET"), env)).text(), "asset:/work");
   });
   const emailEnv = () => ({ ...environment(), CONTACT_EMAIL_ENABLED: "true", RESEND_API_KEY: "re_test_only" });
+  for (const [service,budget,campaignStatus,kind] of [
+    ["Website / Conversion","£350–£999","","Project budget"],["Website / Conversion","Monthly plan","","Website plan"],
+    ["Ecommerce","Request a tailored quote","","Project budget"],["Meta Ads","Under £500","Yes","Monthly ad spend"],
+    ["Google Ads / Paid Acquisition","£1,000–£2,999","No","Monthly ad spend"],["Conversion optimisation","Not sure yet","","Budget"],
+    ["Social media management","Not sure yet","","Budget"],["Analytics / CRM / Automation","Not sure yet","","Budget"]
+  ]) await test("phase one enquiry, source and idempotent email intent for "+service+" / "+budget,async()=>{
+    const env=emailEnv();
+    const entry={landing:"/services/paid-acquisition",referral:"google",utm_medium:"cpc",utm_campaign:"London_1",ctaPage:"/pricing",placement:"pricing"};
+    const data={...valid(),service,budget,campaignStatus,formVersion:2,analyticsConsent:true,attribution:{...entry,utm_source:"private@example.test",name:"forbidden",utm_id:"id123456789"}};
+    const saved=await (await send(data,env)).json();
+    assert.ok(saved.ok);
+    assert.deepEqual(await (await send({...data,analyticsConsent:false},env)).json(),saved);
+    const row=env.DB.sql.prepare("SELECT * FROM contact_enquiries").get();
+    assert.equal(row.budget_kind,kind);assert.equal(row.budget,budget);
+    assert.equal(row.campaign_status,campaignStatus||null);assert.equal(row.lead_stage,"new");
+    assert.deepEqual(JSON.parse(row.attribution),entry);
+    const payloads=env.DB.sql.prepare("SELECT kind,payload FROM contact_email_outbox").all();
+    assert.equal(payloads.length,2);
+    const internal=JSON.parse(payloads.find(row=>row.kind==="notification").payload);
+    assert.ok(internal.text.includes(kind+": "+budget));
+    assert.ok(internal.text.includes("London_1")&&internal.subject.includes(service)&&internal.subject.includes(row.reference));
+    assert.ok(!payloads.find(row=>row.kind==="confirmation").payload.includes("London_1"));
+  });
+  await test("No consent and unsafe attribution both preserve the operational brief",async()=>{
+    for(const [analyticsConsent,attribution] of [[false,{landing:"/pricing"}],[true,"invalid"]]){
+      const env=emailEnv(),data={...valid(),formVersion:2,analyticsConsent,attribution};
+      assert.equal((await send(data,env)).status,200);
+      assert.equal(env.DB.sql.prepare("SELECT attribution FROM contact_enquiries").get().attribution,null);
+    }
+  });
+  await test("Service changes cannot carry incompatible budget or campaign fields",async()=>{
+    const env=emailEnv();
+    for(const fields of [{service:"Ecommerce",budget:"£350–£999"},{service:"Ecommerce",campaignStatus:"Yes"},{service:"Meta Ads",budget:"Monthly plan"},{service:"Meta Ads",budget:"£1k–£3k"}]) {
+      assert.equal((await send({...valid(),formVersion:2,...fields},env)).status,400);
+    }
+    assert.equal(env.DB.sql.prepare("SELECT COUNT(*) n FROM contact_enquiries").get().n,0);
+  });
   const due = env => env.DB.sql.prepare("UPDATE contact_email_outbox SET next_attempt_at=0 WHERE status='pending'").run();
   const acceptedMail = async () => Response.json({ id: randomUUID() });
   await test("email disabled requires both switch and credential; old briefs are not backfilled", async () => {

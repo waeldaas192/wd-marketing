@@ -8,7 +8,7 @@ import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/structured-data";
 import { getProject, type Project } from "@/data/projects";
-import { websitePlans } from "@/data/pricing";
+import { websiteEnquiries } from "@/data/pricing";
 import { site } from "@/data/site";
 import { industries } from "@/data/industryLinks";
 import seo from "../seo/seo.module.css";
@@ -36,7 +36,7 @@ const portfolio = portfolioSlugs.map(slug => getProject(slug)).filter((project):
 const hero = getProject("bunyan-london");
 const classic = getProject("classic-kitchens-bathrooms-crm");
 
-const plans = websitePlans.map(plan => ({ ...plan, href: "/contact", cta: "Get a website quote" }));
+const plans = websiteEnquiries;
 
 const websiteTypes = [
   { title: "Small business websites", copy: "A clear site for a local business or trade: what you do, where you work, proof of past jobs and an easy way to call or ask for a quote. This is where the five-page website starts.", output: "Up to five pages, from £350" },
@@ -96,8 +96,8 @@ export default function WebDesignPage() {
             <div className={seo.heroCopy}>
               <h1 id="web-title"><span>Web design London.</span>Websites that make it easy to get in touch.</h1>
               <p className={seo.intro}>WD Marketing is a web design company based in Greenford, West London. We design and build websites for small businesses, trades and online shops across London and the UK, on WordPress or custom code, with search foundations built in. Websites start from £350.</p>
-              <div className={seo.actions}><a className={seo.primaryButton} href="#web-enquiry">Get a website quote <Arrow /></a><a className={seo.textLink} href="#web-work">See websites we have built <Arrow diagonal /></a></div>
-              <p className={seo.heroNote}>Up to five pages from £350 · Monthly plans from £40 · You work with the founder directly.</p>
+              <div className={seo.actions}><a className={seo.primaryButton} href="/contact?service=website" data-cta-position="hero">Get my website quote <Arrow /></a><a className={seo.textLink} href="#web-work">See websites we have built <Arrow diagonal /></a></div>
+              <p className={seo.heroNote}>Business sites up to five pages from £350 or monthly plans from £40. <a href="#ecommerce"><u>Planning an online shop?</u></a></p>
             </div>
             {hero ? <div className={seo.heroVisual}>
               <div className={styles.heroImage}><Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(max-width: 760px) calc(100vw - 28px), 560px" /></div>
@@ -131,8 +131,20 @@ export default function WebDesignPage() {
       <section className={seo.approach} id="web-pricing" aria-labelledby="pricing-title">
         <div className="container">
           <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>Clear website prices.<br /><span>Agreed before we start.</span></>} intro="Pay once for a five-page website, or spread the cost with a monthly plan that keeps the site maintained. Bigger projects get a written quote." /></div>
-          <div className={pricing.shell}><PricingPlans plans={plans} /></div>
+          <p className={styles.pricingNote}>Need a website that brings in quote requests? See how a London contractor presents its work and gives homeowners a clear way to ask for a price. <Link href="/work/bunyan-london">See the Bunyan London project</Link>.</p>
+          <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
           <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link>.</p>
+        </div>
+      </section>
+
+      <section className={seo.section} id="ecommerce" aria-labelledby="shop-heading">
+        <div className="container">
+          <div className={seo.sharedHeading}><SectionHeading id="shop-heading" kicker="Ecommerce website design" title={<>Planning an <span>online shop?</span></>} intro="Tell me what you sell and how customers choose the right product. I’ll scope the catalogue, checkout and any migration before quoting." /></div>
+          <div className={styles.shopExamples}>
+            <figure><Image src="/images/projects/exp-auto-parts/exp-auto-parts-ecommerce-desktop.webp" width={1800} height={1200} sizes="(max-width:760px) 100vw, 50vw" alt="EXP Auto Parts shop with a vehicle selector above the product range"/><figcaption>Start with the vehicle to narrow the catalogue.</figcaption></figure>
+            <figure><Image src="/images/projects/exp-auto-parts/exp-auto-parts-product-catalogue.webp" width={1800} height={1200} sizes="(max-width:760px) 100vw, 50vw" alt="EXP Auto Parts product view showing part details and vehicle compatibility"/><figcaption>Check the part number and compatibility before ordering.</figcaption></figure>
+          </div>
+          <div className={seo.actions}><Link className={seo.primaryButton} href="/contact?service=ecommerce">Plan my online shop <Arrow /></Link><Link className={seo.textLink} href="/work/exp-auto-parts">Explore the EXP Auto Parts catalogue <Arrow /></Link></div>
         </div>
       </section>
 
@@ -200,11 +212,11 @@ export default function WebDesignPage() {
         </div>
       </section>
 
-      <section className={seo.enquiry} id="web-enquiry" aria-labelledby="enquiry-title">
+      <section className={seo.enquiry} id="web-enquiry" data-cta-position="closing" aria-labelledby="enquiry-title">
         <div className={`container ${seo.enquiryGrid}`}>
           <div><p className={seo.eyebrow}>Get a website quote</p><h2 id="enquiry-title">Tell us about<br /><span>the website you need.</span></h2><p>Send your business name, your current website if you have one and the pages you need. You will get a written scope and price before any work starts.</p></div>
           <div className={seo.enquiryAction}>
-            <Link className={seo.primaryButton} href="/contact">Start my website project <Arrow /></Link>
+            <Link className={seo.primaryButton} href="/contact?service=website">Get my website quote <Arrow /></Link>
             <a className={seo.emailLink} href={emailHref}>Or email {site.email}</a>
             <a className={seo.emailLink} href={`tel:${site.phone.e164}`}>Call {site.phone.display}</a>
           </div>

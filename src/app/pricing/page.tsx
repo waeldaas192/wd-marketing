@@ -4,8 +4,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { pageMetadata } from "@/lib/metadata";
-import { PricingPlans, type Plan } from "@/components/pricing/PricingPlans";
-import { websitePlans, marketingPlans } from "@/data/pricing";
+import { PricingPlans } from "@/components/pricing/PricingPlans";
+import { websiteEnquiries, marketingEnquiries } from "@/data/pricing";
 import styles from "@/components/pricing/pricing.module.css";
 import industry from "@/components/industries/industry.module.css";
 
@@ -41,14 +41,15 @@ export default function PricingPage() {
     <section className="section" aria-labelledby="pricing-websites">
       <div className={`container ${styles.group}`} id="websites">
         <SectionHeading id="pricing-websites" kicker="Websites" title="Website design prices." intro="Pay once for a five-page site, or spread the cost with a monthly plan that keeps it maintained."/>
-        <PricingPlans plans={websitePlans}/>
+        <PricingPlans plans={websiteEnquiries}/>
+        <p className={styles.note}>Hosting is separate on both monthly plans. Online shops, migrations and integrations are quoted after a written scope. <Link href="/services/web-conversion#ecommerce">Explore ecommerce</Link> · <Link href="/contact?service=ecommerce">Plan my online shop</Link></p>
       </div>
     </section>
 
     <section className="section" aria-labelledby="pricing-marketing">
       <div className={`container ${styles.group}`} id="marketing">
         <SectionHeading id="pricing-marketing" kicker="Monthly management" title="Ads and social media management." intro="Monthly management for Google Ads, Meta Ads and social media. Prices exclude ad spend, which you pay directly to Google or Meta."/>
-        <PricingPlans plans={marketingPlans}/>
+        <PricingPlans plans={marketingEnquiries}/>
         <ul className={styles.facts}>{facts.map(fact => <li key={fact.title}><span className={styles.factIcon} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">{fact.icon}</svg></span><span><strong>{fact.title}</strong>{fact.copy}</span></li>)}</ul>
         <p className={styles.note}>Need SEO, tracking or a larger build? These are scoped individually. See <Link href="/services/seo">SEO</Link> and <Link href="/services/growth-infrastructure">tracking and growth infrastructure</Link>.</p>
       </div>

@@ -149,7 +149,7 @@ export default function TechnicalSeoLondonPage() {
               </h1>
               <p className={base.intro}>Founder-led Technical SEO audits and implementation for London businesses that need clearer crawl paths, cleaner indexation, stronger site architecture and safer migrations.</p>
               <div className={base.actions}>
-                <a className={base.primaryButton} href="#technical-seo-enquiry">Discuss my Technical SEO project <Arrow /></a>
+                <a className={base.primaryButton} href="/contact?service=seo" data-cta-position="hero">Discuss my SEO priorities <Arrow /></a>
                 <a className={base.textLink} href="#technical-seo-scope">See what we inspect <Arrow diagonal /></a>
               </div>
               <p className={base.heroNote}>Audit. Prioritise. Implement. Validate.</p>
@@ -385,7 +385,7 @@ export default function TechnicalSeoLondonPage() {
             <p>Send the URL, platform and the problem you are seeing — indexing, migration, duplicate URLs, crawl issues, performance or something less obvious.</p>
           </div>
           <div className={base.enquiryAction}>
-            <a className={base.primaryButton} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
+            <Link className={base.primaryButton} href="/contact?service=seo">Discuss my SEO priorities <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
             <p>Opens a structured draft in your email app.<br />No Search Console or hosting passwords are needed at this stage.</p>
             <a className={base.emailLink} href={`mailto:${site.email}`}>{site.email}</a>
           </div>

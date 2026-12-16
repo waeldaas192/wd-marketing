@@ -191,3 +191,8 @@
 .scopeGrid ul.areaList a:hover { text-decoration-color: currentColor; }
 @media (max-width: 520px) { .scopeGrid ul.areaList { grid-template-columns: 1fr; } }
 .scopeGrid > div > p + p { margin-top: 14px; }
+
+:global(html[data-color-scheme="dark"]) .hero { --seo-blue:#c2b5ff; }
+:global(html[data-color-scheme="dark"]) .hero .primaryButton,
+:global(html[data-color-scheme="dark"]) .section .primaryButton { background:linear-gradient(120deg,#6748cc,#5632a7);border-color:#9b82e0;color:#fff; }
+:global(html[data-color-scheme="dark"]) .hero .primaryButton:hover {background:#6542c2;}

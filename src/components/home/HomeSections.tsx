@@ -13,52 +13,46 @@ import styles from "./Home.module.css";
 /* Scroll reveal hooks for the shared PageMotion controller (content stays visible without JavaScript). */
 const reveal = (order = 0, media = false) => ({ "data-reveal": "", "data-reveal-order": order, "data-reveal-travel": "lg", ...(media ? { "data-reveal-media": "true" } : {}) });
 
-const shippedFor = ["Bunyan London", "SMA Marble", "Stone Pro Worktops", "MB Legacy Roofing", "Floor Care London", "EXP Auto Parts"];
-
 export function HomeHero() {
-  return <section className={styles.hero} aria-labelledby="home-title" data-home-hero>
+  return <section className={styles.hero} aria-labelledby="home-title" data-home-hero data-cta-position="hero">
     <HeroStone/>
-    <div className={`container ${styles.heroInner}`}>
-      <p className={styles.heroKicker}>London digital marketing agency: web design, SEO and paid ads</p>
-      <h1 id="home-title" className={styles.heroTitle} data-display>
-        <span>Be the one</span> <span>they call.</span>
-      </h1>
-      <div className={styles.heroFoot}>
-        <div className={styles.heroCopy}>
-          <h2 className={styles.heroLead}>A digital marketing agency in London for web design, SEO and paid ads.</h2>
-          <p>Most businesses lose the enquiry before the phone rings: a slow page, a vague ad, a form nobody follows up. I build the website, run the search and ads, and trace every enquiry back to where it came from.</p>
-          <div className={styles.actions}>
-            <Link href="/contact" className={styles.primary}>Start a project <ArrowIcon/></Link>
-            <Link href="/work" className={styles.ghost}>See the work</Link>
-          </div>
+    <div className={["container", styles.showcase].join(" ")}>
+      <div>
+        <p className={styles.heroKicker}>Be the one they call.</p>
+        <h1 id="home-title" className={styles.headline} data-display>Web design, online shops and ads <span>for UK businesses</span></h1>
+        <p className={styles.summary}>Work directly with Wael in London. I build websites and online shops, manage Google and Meta Ads, and help you see which enquiries turn into quotes.</p>
+        <div className={styles.actions}>
+          <Link href="/contact" className={styles.primary}>Start a project <ArrowIcon/></Link>
+          <Link href="/work" className={styles.ghost}>See the work</Link>
         </div>
-        <Link href="/about" className={styles.founderChip}>
-          <Image src={assets.founder.portrait.src} alt={assets.founder.portrait.alt} width={96} height={96} sizes="48px"/>
-          <span>Founder-led from London.<br/>You work with Wael directly.</span>
-        </Link>
       </div>
+      <Link href="/work/bunyan-london" className={styles.spotlight}>
+        <Image src="/images/projects/bunyan-london/bunyan-london-construction-website-mockup.webp" alt="Bunyan London’s construction website on desktop and mobile" width={1344} height={752} priority sizes="(max-width: 840px) 100vw, 50vw"/>
+        <span><strong>Bunyan London</strong><span>View project <ArrowIcon/></span></span>
+      </Link>
     </div>
     <div className={styles.shipped}>
-      <div className={`container ${styles.shippedInner}`}>
-        <span>Sites and campaigns shipped for</span>
-        <ul aria-label="Clients">{shippedFor.map(name => <li key={name}>{name}</li>)}</ul>
-      </div>
+      <nav aria-label="Choose a service" className={["container",styles.routes].join(" ")}>
+        <div><strong>Manage my ads</strong><span><Link href="/services/paid-acquisition">Google Ads <ArrowIcon/></Link><Link href="/services/meta-ads">Meta Ads <ArrowIcon/></Link></span></div>
+        <div><strong>Build a business website</strong><Link href="/services/web-conversion">Web design from £350 <ArrowIcon/></Link></div>
+        <div><strong>Build an online shop</strong><Link href="/services/web-conversion#ecommerce">Explore ecommerce <ArrowIcon/></Link></div>
+      </nav>
     </div>
   </section>;
 }
 
 const featuredSlug = "classic-kitchens-bathrooms-crm";
-const gridSlugs = ["stone-pro-worktops", "sma-marble", "bunyan-london"];
+const gridSlugs = ["bunyan-london", "exp-auto-parts"];
 const bySlug = (slug: string) => projects.find(project => project.slug === slug) as Project;
 
 export function HomeWork() {
   const featured = bySlug(featuredSlug);
   const rest = gridSlugs.map(bySlug).filter(Boolean);
-  return <section id="work" className={styles.work} aria-labelledby="work-heading">
+  return <section id="work" className={styles.work} data-cta-position="case_study" aria-labelledby="work-heading">
     <div className="container">
       <div className={styles.head} {...reveal(0)}>
-        <h2 id="work-heading" className={styles.display} data-display>Work that has to win quotes.</h2>
-        <p>Each of these projects is judged on one thing: whether the right customers ask for a price and get followed up. Case studies show the build, the systems behind it and what gets measured.</p>
+        <h2 id="work-heading" className={styles.display} data-display>From first visit to follow-up.</h2>
+        <p>See how three businesses handle different parts of a sale, from finding the right part to following up a kitchen enquiry.</p>
       </div>
       <Link href={`/work/${featured.slug}`} className={styles.feature} {...reveal(1)}>
         <div className={styles.featureMedia}><Image src={featured.image} alt={featured.imageAlt} width={1800} height={1125} sizes="(max-width: 900px) 100vw, 55vw"/></div>
@@ -66,16 +60,16 @@ export function HomeWork() {
           <div>
             <span className={styles.sector}>{featured.sector}, London</span>
             <h3>{featured.name}</h3>
-            <p>{featured.headline}</p>
+            <p>A kitchen and bathroom team needed to follow enquiries from Meta through to quotes. Explore the workflow with demonstration data.</p>
           </div>
           <span className={styles.readLink}>Read the case study <ArrowIcon/></span>
         </div>
       </Link>
       <div className={styles.workGrid}>{rest.map((project, index) => <Link key={project.slug} href={`/work/${project.slug}`} className={styles.card} {...reveal(index, true)}>
-        <div className={styles.cardMedia}><Image src={project.image} alt={project.imageAlt} width={1200} height={900} sizes="(max-width: 900px) 100vw, 33vw"/></div>
+        <div className={styles.cardMedia}><Image src={project.image} alt={project.imageAlt} width={1200} height={900} sizes="(max-width: 900px) 100vw, 50vw"/></div>
         <span className={styles.sector}>{project.sector}</span>
         <h3>{project.name}</h3>
-        <p>{project.headline}</p>
+        <p>{project.slug === "bunyan-london" ? "Help homeowners check a contractor’s previous work and ask for a price." : "Help drivers find a part that fits their vehicle before buying online."}</p>
       </Link>)}</div>
       <Link href="/work" className={styles.underline} {...reveal(0)}>See all projects <ArrowIcon/></Link>
     </div>
@@ -87,7 +81,7 @@ export function HomeJourney() {
     <div className={`container ${styles.journeyGrid}`}>
       <div className={styles.journeyCopy} {...reveal(0)}>
         <h2 id="journey-heading" className={styles.display} data-display>How a stranger becomes an enquiry.</h2>
-        <p>Five moments decide whether you get the call. Most agencies own one of them. I connect all five, and you can start with whichever is leaking most.</p>
+        <p>Choose a stage to see how search, ads and your website work together, and where an enquiry can get lost.</p>
         <ul className={styles.serviceList} aria-label="Services">
           <li><Link href="/services/seo">SEO and organic growth</Link></li>
           <li><Link href="/services/local-seo-london">Local SEO London</Link></li>
@@ -149,7 +143,7 @@ export function HomeFAQ() {
     <div className={`container ${styles.faqGrid}`}>
       <div className={styles.faqAside} {...reveal(0)}>
         <h2 id="faq-heading" className={styles.display} data-display>Before you get in touch.</h2>
-        <p>Something else on your mind? <Link href="/contact">Ask it in the enquiry form.</Link></p>
+        <Link href="/pricing" className={styles.underline}>Compare services and prices <ArrowIcon/></Link><p>Something else on your mind? <Link href="/contact">Ask it in the enquiry form.</Link></p>
         <nav aria-labelledby="insights-label" className={styles.insightLinks}>
           <span id="insights-label">Recent insights</span>
           {recentInsights.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title}</Link>)}
@@ -165,7 +159,7 @@ export function HomeFAQ() {
 }
 
 export function HomeCTA() {
-  return <section className={styles.cta} aria-labelledby="cta-heading">
+  return <section className={styles.cta} aria-labelledby="cta-heading" data-cta-position="closing">
     <HeroStone variant="cta"/>
     <div className={`container ${styles.ctaInner}`} {...reveal(0)}>
       <h2 id="cta-heading" className={styles.ctaTitle} data-display>Tell me what you sell.</h2>

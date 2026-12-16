@@ -5,21 +5,22 @@ const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'docs/gtm');
 const parameter = (key, value, type = 'TEMPLATE') => ({type, key, value: String(value)});
 const dlv = key => '{{WD - DLV - ' + key + '}}';
-const keys = ['page_location', 'page_path', 'page_referrer', 'form_id', 'step', 'lead_method', 'contact_method'];
+const keys = ['page_location', 'page_path', 'page_referrer', 'form_id', 'step', 'lead_method', 'contact_method','service_id','cta_position','form_step_direction','error_type','field_name'];
 const events = [
   ['wd_page_view', 'page_view', []],
-  ['wd_form_start', 'form_start', ['form_id']],
-  ['wd_form_step', 'form_step', ['form_id', 'step']],
-  ['wd_generate_lead', 'generate_lead', ['form_id', 'lead_method']],
-  ['wd_contact_click', 'contact_click', ['contact_method']],
-  ['wd_contact_cta_click', 'contact_cta_click', []]
+  ['wd_form_start', 'form_start', ['form_id','service_id']],
+  ['wd_form_step', 'form_step', ['form_id','step','form_step_direction','service_id']],
+  ['wd_generate_lead', 'generate_lead', ['form_id','lead_method','service_id','cta_position']],
+  ['wd_contact_click', 'contact_click', ['contact_method','cta_position']],
+  ['wd_contact_cta_click', 'contact_cta_click', ['service_id','cta_position']],
+  ['wd_form_error','form_error',['form_id','step','service_id','error_type','field_name']]
 ];
 const trigger = ['wd_analytics_ready', ...events.map(x => x[0])].map((name, i) => ({
   triggerId: String(i + 1), name: 'WD - Event - ' + name, type: 'CUSTOM_EVENT',
   customEventFilter: [{type: 'EQUALS', parameter: [parameter('arg0', '{{_event}}'), parameter('arg1', name)]}]
 }));
 const variable = keys.map((key, i) => ({
-  variableId: String(i + 1), name: 'WD - DLV - ' + key, type: 'v',
+  variableId: String(i < 7 ? i + 1 : i + 4), name: 'WD - DLV - ' + key, type: 'v',
   parameter: [parameter('name', key), parameter('dataLayerVersion', 2, 'INTEGER')]
 }));
 variable.push(
@@ -82,4 +83,4 @@ fs.writeFileSync(path.join(dir, 'WD-Marketing-consent.tpl'),
   section('SANDBOXED_JS_FOR_WEB_TEMPLATE', fs.readFileSync(path.join(dir, 'consent-template.js'), 'utf8')) +
   section('WEB_PERMISSIONS', permissions) + section('TESTS', 'scenarios: []') + section('NOTES', 'Prepared for GTM-MJL3LG77. Import and validate in GTM Preview before publishing.').trimEnd() + '\n'
 );
-console.log('Prepared GA4 import: 7 tags, 7 triggers, 10 variables; separate native consent template. Not published.');
+console.log('Prepared GA4 import: 8 tags, 8 triggers, 15 variables; separate native consent template. Not published.');

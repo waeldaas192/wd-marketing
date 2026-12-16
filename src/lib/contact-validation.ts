@@ -1,8 +1,9 @@
-export const contactServices = ["Website / Conversion", "SEO / Organic Growth", "Google Ads / Paid Acquisition", "Analytics / CRM / Automation", "Multiple services"] as const;
-export const contactBudgets = ["£1k–£3k", "£3k–£7.5k", "£7.5k–£15k", "£15k+", "Not sure yet"] as const;
-export type Brief = { service: string; budget: string; name: string; email: string; phone: string; company: string; website: string; message: string; country: string; postcode: string; addressLine1: string; addressLine2: string; city: string; region: string };
+import { options, byService, budgets, budgetKind, isAdvertising, campaignOptions } from "./enquiry-options";
+export const contactServices = options.map(item => item.value);
+const legacyBudgets = ["£1k–£3k", "£3k–£7.5k", "£7.5k–£15k", "£15k+"];
+export type Brief = { campaignStatus: string; service: string; budget: string; name: string; email: string; phone: string; company: string; website: string; message: string; country: string; postcode: string; addressLine1: string; addressLine2: string; city: string; region: string };
 export type BriefErrors = Partial<Record<keyof Brief, string>>;
-export const emptyBrief: Brief = { service: "", budget: "Not sure yet", name: "", email: "", phone: "", company: "", website: "", message: "", country: "", postcode: "", addressLine1: "", addressLine2: "", city: "", region: "" };
+export const emptyBrief: Brief = { campaignStatus: "", service: "", budget: "Not sure yet", name: "", email: "", phone: "", company: "", website: "", message: "", country: "", postcode: "", addressLine1: "", addressLine2: "", city: "", region: "" };
 export const ukPostcodePattern = /^(GIR 0AA|[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2})$/;
 export function normalisePostcode(value: string) {
   const compact = value.trim().toUpperCase().replace(/\s/g, "");
@@ -14,7 +15,7 @@ export function normaliseWebsite(value: string) {
 }
 export function formatBrief(data: Brief) {
   const location = [data.addressLine1, data.addressLine2, data.city, data.region, data.postcode, data.country].filter(Boolean).join(", ");
-  return [`Service: ${data.service}`, `Budget: ${data.budget}`, `Name: ${data.name}`, `Email: ${data.email}`, data.phone && `Phone: ${data.phone}`, data.company && `Company: ${data.company}`, data.website && `Website: ${data.website}`, location ? `Location: ${location}` : null, "", data.message].filter(item => item !== null).join("\n");
+  return [`Service: ${data.service}`, `${budgetKind(data.service,data.budget)}: ${data.budget}`, data.campaignStatus ? `Already running ads: ${data.campaignStatus}` : null, `Name: ${data.name}`, `Email: ${data.email}`, data.phone && `Phone: ${data.phone}`, data.company && `Company: ${data.company}`, data.website && `Website: ${data.website}`, location ? `Location: ${location}` : null, "", data.message].filter(item => item !== null).join("\n");
 }
 export function validateBrief(input: unknown): { data: Brief; errors: BriefErrors; valid: boolean } {
   const source = input && typeof input === "object" && !Array.isArray(input) ? input as Record<string, unknown> : {};
@@ -30,7 +31,10 @@ export function validateBrief(input: unknown): { data: Brief; errors: BriefError
   data.website = normaliseWebsite(data.website);
   if (data.country === "United Kingdom") data.postcode = normalisePostcode(data.postcode);
   if (!contactServices.includes(data.service as typeof contactServices[number])) errors.service = "Choose the service you need.";
-  if (!contactBudgets.includes(data.budget as typeof contactBudgets[number])) errors.budget = "Choose a budget, or select Not sure yet.";
+  const option = byService(data.service);
+  const legacy = source.formVersion === undefined && !data.campaignStatus && ["website","seo","google-ads","crm","help"].includes(option?.id || "") && legacyBudgets.includes(data.budget);
+  if (data.campaignStatus && (!isAdvertising(option?.id) || !campaignOptions.includes(data.campaignStatus))) errors.campaignStatus = "Choose your campaign status.";
+  if (!legacy && !budgets(option?.id).includes(data.budget)) errors.budget = "Choose a budget, or select Not sure yet.";
   if (!data.name || data.name.length > 150 || /[\r\n\x00]/.test(data.name)) errors.name = "Enter your name (up to 150 characters).";
   if (data.email.length > 254 || /[\x00-\x1f\x7f]/.test(data.email) || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email)) errors.email = "Enter a valid email address.";
   if (data.company.length > 200 || /[\r\n\x00]/.test(data.company)) errors.company = "Enter a company name of up to 200 characters.";

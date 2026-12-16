@@ -184,7 +184,7 @@ for (const phrase of [
 assert.ok(sitemap.includes('/services/technical-seo-london'), 'Technical SEO London page must be in sitemap');
 assert.ok(read('src/app/services/seo/page.tsx').includes('/services/technical-seo-london'), 'SEO pillar page must link to Technical SEO London');
 assert.ok(localSeoPage.includes('/services/technical-seo-london'), 'Local SEO page must link to Technical SEO London');
-assert.ok(read('src/lib/measurement.ts').includes('/services/technical-seo-london'), 'Technical SEO route must be allowed in measurement');
+assert.ok(read('src/lib/attribution.ts').includes('/services/technical-seo-london'), 'Technical SEO route must be allowed in measurement');
 for (const href of ['/services/seo','/services/local-seo-london','/services/web-conversion']) {
   assert.ok(technicalSeoPage.includes(href), `Technical SEO page must link to connected service: ${href}`);
 }
@@ -213,7 +213,7 @@ assert.ok(insightContentData.includes('/services/technical-seo-london'), 'Techni
 assert.ok(insightContentData.includes('/services/seo'), 'Technical SEO checklist must link to SEO service');
 assert.ok(insightContentData.includes('/services/web-conversion'), 'Technical SEO checklist must link to Web & Conversion');
 assert.ok(technicalSeoPage.includes('/insights/technical-seo-audit-checklist-london'), 'Technical SEO service must link back to its audit checklist');
-assert.ok(read('src/lib/measurement.ts').includes('/insights/technical-seo-audit-checklist-london'), 'Technical SEO checklist route must be allowed in measurement');
+assert.ok(read('src/lib/attribution.ts').includes('/insights/technical-seo-audit-checklist-london'), 'Technical SEO checklist route must be allowed in measurement');
 
 const indexingGuideSlug = 'why-google-is-not-indexing-my-website';
 assert.ok(insightsData.includes(indexingGuideSlug), 'Google indexing diagnostic insight must exist');
@@ -234,7 +234,7 @@ for (const href of ['/services/technical-seo-london','/services/seo','/insights/
   assert.ok(insightContentData.includes(href), `Google indexing guide must link to cluster resource: ${href}`);
 }
 assert.ok(technicalSeoPage.includes('/insights/why-google-is-not-indexing-my-website'), 'Technical SEO service must link to Google indexing guide');
-assert.ok(read('src/lib/measurement.ts').includes('/insights/why-google-is-not-indexing-my-website'), 'Google indexing guide route must be allowed in measurement');
+assert.ok(read('src/lib/attribution.ts').includes('/insights/why-google-is-not-indexing-my-website'), 'Google indexing guide route must be allowed in measurement');
 
 const canonicalGuideSlug = 'canonical-tags-duplicate-urls';
 assert.ok(insightsData.includes(canonicalGuideSlug), 'Canonical tags and duplicate URLs insight must exist');
@@ -255,7 +255,7 @@ for (const href of ['/services/technical-seo-london','/insights/technical-seo-au
   assert.ok(insightContentData.includes(href), `Canonical guide must link to cluster resource: ${href}`);
 }
 assert.ok(technicalSeoPage.includes('/insights/canonical-tags-duplicate-urls'), 'Technical SEO service must link to canonical guide');
-assert.ok(read('src/lib/measurement.ts').includes('/insights/canonical-tags-duplicate-urls'), 'Canonical guide route must be allowed in measurement');
+assert.ok(read('src/lib/attribution.ts').includes('/insights/canonical-tags-duplicate-urls'), 'Canonical guide route must be allowed in measurement');
 
 const webVitalsGuideSlug = 'core-web-vitals-website-speed-seo';
 assert.ok(insightsData.includes(webVitalsGuideSlug), 'Core Web Vitals and website speed insight must exist');
@@ -276,7 +276,7 @@ for (const href of ['/services/technical-seo-london','/insights/technical-seo-au
   assert.ok(insightContentData.includes(href), `Core Web Vitals guide must link to cluster resource: ${href}`);
 }
 assert.ok(technicalSeoPage.includes('/insights/core-web-vitals-website-speed-seo'), 'Technical SEO service must link to Core Web Vitals guide');
-assert.ok(read('src/lib/measurement.ts').includes('/insights/core-web-vitals-website-speed-seo'), 'Core Web Vitals guide route must be allowed in measurement');
+assert.ok(read('src/lib/attribution.ts').includes('/insights/core-web-vitals-website-speed-seo'), 'Core Web Vitals guide route must be allowed in measurement');
 
 const coreIndexableRoutes = [
   '/services/web-conversion',
@@ -331,7 +331,7 @@ for (const href of ['/services/local-seo-london','/services/technical-seo-london
 }
 const webConversionPage = read('src/app/services/web-conversion/page.tsx');
 assert.ok(webConversionPage.includes('"Web Design London | Websites from £350"'), 'Web design page title must target web design london and stay concise');
-assert.ok(metaPage.includes('"Meta Ads Agency London | Facebook Ads"'), 'Meta Ads title must stay concise');
+assert.ok(metaPage.includes('"Meta Ads Agency London | Facebook & Instagram"'), 'Meta Ads title must stay concise');
 assert.ok(technicalSeoPage.includes('"Technical SEO London | Audits & Fixes"'), 'Technical SEO title must stay concise');
 assert.ok(fs.existsSync('src/data/project-service-links.ts'), 'case-study service-link map must exist');
 const projectServiceLinks = read('src/data/project-service-links.ts');
@@ -369,7 +369,7 @@ assert.ok(sectorPage.includes('IndustryLanding') && !sectorPage.includes('FAQPag
 assert.ok(sitemap.includes('"/industries/stone-worktops"'), 'Sector page missing from sitemap');
 assert.ok(redirects.includes('/industries/stone-worktops/ /industries/stone-worktops 301'), 'Sector page must resolve canonical trailing slash');
 assert.ok(llms.includes('/industries/stone-worktops'), 'Sector missing from llms discovery');
-assert.ok(read('src/lib/measurement.ts').includes('"/industries/stone-worktops"'), 'Measurement page path must be mapped');
+assert.ok(read('src/lib/attribution.ts').includes('"/industries/stone-worktops"'), 'Measurement page path must be mapped');
 assert.ok(read('src/app/work/page.tsx').includes('/industries/stone-worktops'), 'Work page must link to sector page');
 assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/stone-worktops'), 'Stone case studies must link to the sector hub');
 const landingComponent = read('src/components/industries/IndustryLanding.tsx');
@@ -383,12 +383,12 @@ for (const slug of ['stone-worktops','trades','roofing','kitchens-bathrooms','co
   assert.ok(sitemap.includes(`"/industries/${slug}"`), `${slug} page missing from sitemap`);
   assert.ok(redirects.includes(`/industries/${slug}/ /industries/${slug} 301`), `${slug} page must resolve canonical trailing slash`);
   assert.ok(llms.includes(`/industries/${slug}`), `${slug} page missing from llms discovery`);
-  assert.ok(read('src/lib/measurement.ts').includes(`"/industries/${slug}"`), `Measurement page path must be mapped for ${slug}`);
+  assert.ok(read('src/lib/attribution.ts').includes(`"/industries/${slug}"`), `Measurement page path must be mapped for ${slug}`);
 }
 assert.ok(sitemap.includes('"/industries/trades"'), 'Trades page missing from sitemap');
 assert.ok(redirects.includes('/industries/trades/ /industries/trades 301'), 'Trades page must resolve canonical trailing slash');
 assert.ok(llms.includes('/industries/trades'), 'Trades page missing from llms discovery');
-assert.ok(read('src/lib/measurement.ts').includes('"/industries/trades"'), 'Measurement page path must be mapped for trades');
+assert.ok(read('src/lib/attribution.ts').includes('"/industries/trades"'), 'Measurement page path must be mapped for trades');
 assert.ok(read('src/app/work/[slug]/page.tsx').includes('/industries/trades'), 'Trade case studies must link to the trades hub');
 assert.ok(sitemap.includes('item.modified ?? item.date'), 'Insight sitemap lastmod must use real editorial dates only');
 assert.ok(sitemap.includes('...(lastModified ? { lastModified } : {})'), 'Undated pages must not receive synthetic lastmod timestamps');
@@ -413,8 +413,8 @@ assert.ok(seoPillar.includes('SEO Agency London | SEO Services in West London'),
 assert.ok(seoPillar.includes('id="seo-london"') && seoPillar.includes('Northwood'), 'SEO pillar must state its North-West London base');
 assert.ok(seoPillar.includes('industries.map'), 'SEO pillar must link to industry pages');
 const paidPagePpc = read('src/app/services/paid-acquisition/page.tsx');
-assert.ok(paidPagePpc.includes('Google Ads Agency London | PPC Management') && paidPagePpc.includes('PPC agency in London'), 'Paid page must target Google Ads / PPC agency London');
-assert.ok(paidPagePpc.includes('344 recorded form leads at £6.06') && read('src/app/services/meta-ads/page.tsx').includes('<b>344</b>') && read('src/app/services/meta-ads/page.tsx').includes('<b>£6.06</b>'), 'Paid page figures must match the recorded Meta results');
+assert.ok(paidPagePpc.includes('Google Ads Agency London | PPC Management') && paidPagePpc.includes('Google Ads management for London service businesses'), 'Paid page must target Google Ads / PPC agency London');
+assert.ok(!paidPagePpc.includes('£6.06') && !paidPagePpc.includes('£8.37') && paidPagePpc.includes('campaign=new') && paidPagePpc.includes('campaign=existing') && read('src/app/services/meta-ads/page.tsx').includes('<b>344</b>') && read('src/app/services/meta-ads/page.tsx').includes('<b>£6.06</b>'), 'Keep Meta evidence separate from Google Ads, with two Google enquiry journeys');
 // Website plans live in src/data/pricing.ts (shared with the web design page).
 const pricingPage = read('src/app/pricing/page.tsx') + read('src/data/pricing.ts');
 for (const price of ['"£350"','"£40"','"£120"','"£400"','"£450"']) assert.ok(pricingPage.includes(price), `Pricing page must show ${price}`);

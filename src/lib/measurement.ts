@@ -1,3 +1,6 @@
+import { byId } from "./enquiry-options";
+import { cleanAttribution, referral, placement, safePath, safePageLocation, type Attribution } from "./attribution";
+export { safePath, safePageLocation };
 import { clearAnalyticsCookies, CONSENT_MAX_AGE, type CookieConsent } from "./consent";
 
 type ConsentListener = (state: { analytics: boolean }) => void;
@@ -22,43 +25,33 @@ const pending: DataEvent[] = [];
 const leadReceipts = new Set<string>();
 let expiryTimer: ReturnType<typeof setTimeout> | undefined;
 
-const primaryPaths = new Set(["/", "/about", "/contact", "/work", "/insights", "/services", "/pricing", "/privacy", "/terms", "/cookies",
-  "/industries/stone-worktops", "/industries/trades", "/industries/roofing", "/industries/kitchens-bathrooms", "/industries/construction", "/industries/flooring-stone-restoration",
-  "/services/web-conversion", "/services/seo", "/services/local-seo-london", "/services/technical-seo-london", "/services/paid-acquisition", "/services/meta-ads", "/services/social-media-management", "/services/conversion-rate-optimisation", "/services/growth-infrastructure",
-  "/work/bunyan-london",
-  "/work/classic-kitchens-bathrooms-crm",
-  "/work/sma-marble",
-  "/work/stone-pro-worktops",
-  "/work/mb-legacy-roofing",
-  "/work/exp-auto-parts",
-  "/work/marble-stone-polishing",
-  "/work/amici-executive-assistants",
-  "/work/km-capital-roofing",
-  "/work/tim-paints-tiles",
-  "/work/prestige-painters",
-  "/work/naranj-glasgow",
-  "/work/london-marble-stone",
-  "/work/floor-care-london",
-  "/insights/technical-seo-audit-checklist-london",
-  "/insights/why-google-is-not-indexing-my-website",
-  "/insights/canonical-tags-duplicate-urls",
-  "/insights/core-web-vitals-website-speed-seo",
-  "/insights/seo-that-generates-leads",
-  "/insights/landing-page-before-more-ad-spend",
-  "/insights/growth-stack-for-local-services"]);
-// Unknown paths are grouped instead of sending arbitrary text from a URL.
-export function safePath(path: string) {
-  if (primaryPaths.has(path)) return path;
-  return "/other";
+// Keep first observed consented entry only, for this tab and at most 30 minutes of inactivity.
+const contextKey="wd-entry-v1";
+let entry:Attribution|null=null, touched=0;
+function resetEntry() {
+  entry=null; touched=0;
+  try { window.sessionStorage.removeItem(contextKey); } catch { /* Unavailable storage is fine. */ }
 }
-export function safePageLocation(path: string, search: string) {
-  const url = new URL(safePath(path), "https://wdmarketing.co.uk");
-  const query = new URLSearchParams(search);
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_id"]) {
-    const value = query.get(key);
-    if (value && /^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(value) && !/\d{7}/.test(value)) url.searchParams.set(key, value);
+function captureEntry() {
+  if (!allowed() || !currentPath) return;
+  const now=Date.now();
+  if(!entry) try {
+    const prior=JSON.parse(window.sessionStorage.getItem(contextKey)||"null");
+    if(prior && prior.time<=now && now-prior.time<1800000 && prior.time>=Number(consent?.savedAt)) {
+      entry=cleanAttribution(prior.entry); touched=prior.time;
+    }
+  } catch { /* Keep a memory-only entry. */ }
+  if(!entry || now-touched>=1800000) {
+    const params=new URL(safePageLocation(currentPath,location.search)).searchParams;
+    entry=cleanAttribution({landing:currentPath,referral:referral(document.referrer),...Object.fromEntries(params)});
   }
-  return url.toString();
+  touched=now;
+  try { window.sessionStorage.setItem(contextKey,JSON.stringify({time:now,entry})); } catch { /* Memory-only. */ }
+}
+export function leadContext() {
+  if(!allowed()) return {};
+  captureEntry();
+  return entry ? {analyticsConsent:true,attribution:{...entry}} : {};
 }
 function allowed() {
   return measurementConfigured && !!consent?.analytics && Date.now() - consent.savedAt < CONSENT_MAX_AGE;
@@ -94,6 +87,8 @@ function ready() {
 function loadContainer() {
   if (started || !allowed()) return;
   started = true;
+  // Local review builds record a consented data layer without Google network traffic.
+  if (process.env.NEXT_PUBLIC_WD_REVIEW === "1") { queueMicrotask(ready); return; }
   window.wdMeasurementContext = fields;
   // The native GTM consent template registers this callback on Consent Initialization.
   // A missing template fails closed: no application events are released.
@@ -114,9 +109,10 @@ export function applyConsent(value: CookieConsent | null) {
   clearTimeout(expiryTimer);
   const enabled = allowed();
   setDisabled(!enabled);
-  if (!enabled) { pending.length = 0; lastPage = ""; clearAnalyticsCookies(); }
+  if (!enabled) { resetEntry(); previousLocation=""; pending.length = 0; lastPage = ""; clearAnalyticsCookies(); }
   listener?.({ analytics: enabled });
   if (enabled) {
+    captureEntry();
     loadContainer();
     if (bridgeReady) queueMicrotask(ready);
   }
@@ -133,19 +129,31 @@ export function trackPage(path: string) {
   if (path !== currentPath) {
     previousLocation = currentPath && allowed() ? "https://wdmarketing.co.uk" + safePath(currentPath) : "";
     currentPath = path;
+    captureEntry();
   }
   pageView();
 }
-export function trackFormStart() { return emit({ event: "wd_form_start", form_id: "project_brief" }); }
-export function trackFormStep(step: number) {
-  if ([1, 2, 3].includes(step)) emit({ event: "wd_form_step", form_id: "project_brief", step });
+function serviceId(value?:string) { return byId(value||null)?.id || "unselected"; }
+export function trackFormStart(service?:string) {
+  return emit({ event:"wd_form_start",form_id:"project_brief",service_id:serviceId(service) });
 }
-export function trackLead(receipt: string) {
+export function trackFormStep(step:number,service?:string) {
+  if ([1,2].includes(step)) emit({event:"wd_form_step",form_id:"project_brief",step,form_step_direction:step===2?"forward":"back",service_id:serviceId(service)});
+}
+export function trackFormError(reason:"validation"|"unavailable"|"timeout"|"verification"|"save_failed",step:number,field="",service?:string) {
+  const safeField=["service","budget","campaignStatus","name","email","website","message","phone","company"].includes(field)?field:"form";
+  emit({event:"wd_form_error",form_id:"project_brief",step,error_type:reason,field_name:safeField,service_id:serviceId(service)});
+}
+export function trackLead(receipt:string,service?:string) {
   if (!receipt || leadReceipts.has(receipt)) return;
-  // The receipt only deduplicates in memory; it never enters dataLayer or Google.
-  if (emit({ event: "wd_generate_lead", form_id: "project_brief", lead_method: "website_form" })) leadReceipts.add(receipt);
+  if (emit({event:"wd_generate_lead",form_id:"project_brief",lead_method:"website_form",service_id:serviceId(service),cta_position:placement(entry?.placement)})) leadReceipts.add(receipt);
 }
-export function trackContactClick(method: "email" | "phone" | "whatsapp") {
-  emit({ event: "wd_contact_click", contact_method: method });
+export function trackContactClick(method:"email"|"phone"|"whatsapp",position?:string) {
+  emit({event:"wd_contact_click",contact_method:method,cta_position:placement(position)});
 }
-export function trackContactCta() { emit({ event: "wd_contact_cta_click" }); }
+export function trackContactCta(service?:string|null,position?:string) {
+  if(!allowed())return;
+  captureEntry();
+  if(entry) {entry.ctaPage=safePath(currentPath);entry.placement=placement(position);captureEntry();}
+  emit({event:"wd_contact_cta_click",service_id:serviceId(service||""),cta_position:placement(position)});
+}

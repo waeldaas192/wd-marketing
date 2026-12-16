@@ -89,7 +89,7 @@ export default function LocalSeoLondonPage() {
               <h1 id="local-seo-title"><span>Local SEO London.</span>Be found where your customers are already looking.</h1>
               <p className={base.intro}>WD Marketing connects Google Business Profile, service-page relevance, website experience and enquiry tracking into one local search system built around the work you want to win.</p>
               <div className={base.actions}>
-                <a className={base.primaryButton} href="#local-seo-enquiry">Discuss my Local SEO project <Arrow /></a>
+                <a className={base.primaryButton} href="/contact?service=seo" data-cta-position="hero">Discuss my SEO priorities <Arrow /></a>
                 <a className={base.textLink} href="#local-seo-work">See selected work <Arrow diagonal /></a>
               </div>
               <p className={base.heroNote}>Founder-led. London focused. Search, website and conversion connected.</p>
@@ -262,7 +262,7 @@ export default function LocalSeoLondonPage() {
             <p>Send your website, the service you want to grow and the areas you genuinely serve. We will use that context to discuss the current search opportunity and what deserves investigation first.</p>
           </div>
           <div className={base.enquiryAction}>
-            <a className={base.primaryButton} href={emailHref}>Email my Local SEO project <Arrow diagonal /></a>
+            <Link className={base.primaryButton} href="/contact?service=seo">Discuss my SEO priorities <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Local SEO project <Arrow diagonal /></a>
             <p>Opens a structured draft in your email app.<br />No account passwords are needed at this stage.</p>
             <a className={base.emailLink} href={`mailto:${site.email}`}>{site.email}</a>
           </div>

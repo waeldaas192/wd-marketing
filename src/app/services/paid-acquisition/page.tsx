@@ -17,13 +17,13 @@ import styles from "./paid-acquisition.module.css";
 
 // URL stays /services/paid-acquisition: it is indexed and linked across the site.
 // This page targets "google ads agency london" and "ppc agency/management london".
-const description = "Founder-led Google Ads and PPC agency in London. Search campaigns managed for £400 a month, with ad spend paid directly to Google and every call and form tracked.";
+const description = "Google Ads management in London for UK service businesses. £400 a month plus ad spend. Review search terms, landing pages and enquiry tracking with Wael.";
 export const metadata = pageMetadata("Google Ads Agency London | PPC Management", description, "/services/paid-acquisition");
 
 const project = getProject("marble-stone-polishing");
 const plans = marketingPlans
   .filter(plan => plan.href === "/services/paid-acquisition" || plan.href === "/services/meta-ads")
-  .map(plan => plan.href === "/services/paid-acquisition" ? { ...plan, href: "#ppc-enquiry", cta: "Get a Google Ads review" } : { ...plan, cta: "See Meta Ads" });
+  .map(plan => plan.href === "/services/paid-acquisition" ? { ...plan, href: "/contact?service=google-ads", cta: "Request a Google Ads review" } : { ...plan, cta: "See Meta Ads" });
 
 const managed = [
   { title: "Search campaign structure", copy: "Campaigns and ad groups split by service and intent, so an emergency repair search and a research search do not share one advert or one budget.", output: "Campaign and ad-group plan" },
@@ -37,11 +37,14 @@ const managed = [
 const steps = [
   { title: "Account and economics review", copy: "We look at your current account or plan a new one, check the tracking, and agree what a qualified enquiry is worth to you." },
   { title: "Structure and build", copy: "Map services and searches to campaigns, adverts, landing pages and exclusions. Fix the tracking before any money is spent." },
-  { title: "Launch and verify", copy: "Publish with controlled settings, then test the journey end to end to confirm every call and form is recorded once." },
+  { title: "Launch and verify", copy: "Test form submissions and call tracking separately, then check for duplicates and missed events before increasing spend." },
   { title: "Manage and improve", copy: "Review search terms, costs and lead quality, cut wasted spend and move budget towards what brings real enquiries." },
 ];
 
 const questions = [
+  { question: "Who owns my Google Ads account?", answer: "Keep your business as the account administrator and pay Google directly. Invite me with appropriate access when we agree the scope. You never need to share a password." },
+  { question: "How do you assess call quality?", answer: "A tap indicates interest. To assess quality, we compare confirmed calls with your team’s notes on the job, postcode and whether you offered a quote." },
+  { question: "Does management cover a new website or CRM?", answer: "Search terms, adverts, campaign settings and conversion checks are part of management. A new page, a website build or a CRM integration gets a separate written scope." },
   { question: "How much does Google Ads management cost?", answer: "Google Ads management is £400 a month. Your ad spend is separate and paid directly to Google, so you can see exactly what the clicks cost. The scope is agreed in writing before we start." },
   { question: "What advertising budget do I need?", answer: "There is no responsible universal figure. We look at search demand, likely click costs, the areas you cover, your margins and how many jobs you can take before recommending a starting range." },
   { question: "Do you guarantee a number of leads?", answer: "No. We control the campaign work, targeting, adverts, landing pages and tracking. Demand, competition, Google's auction and your follow-up remain variable, so we report what happens rather than promise a number." },
@@ -67,19 +70,23 @@ export default function GoogleAdsPage() {
         <div className="container">
           <div className={seo.heroTopline}>
             <span>Google Ads / PPC management / London</span>
-            <span>£400 a month. Ad spend paid directly to Google.</span>
+            <span>Search campaigns for UK service businesses</span>
           </div>
           <div className={seo.heroGrid}>
             <div className={seo.heroCopy}>
-              <h1 id="ppc-title"><span>Google Ads agency London.</span>PPC management that pays for enquiries, not just clicks.</h1>
-              <p className={seo.intro}>WD Marketing is a founder-led PPC agency in London, based in Greenford. We set up and manage Google Ads for service businesses and trades, connecting each campaign to a matching landing page and tracking every call and form, so budget follows real enquiries.</p>
-              <div className={seo.actions}><a className={seo.primaryButton} href="#ppc-enquiry">Get a Google Ads review <Arrow /></a><a className={seo.textLink} href="#ppc-managed">What we manage <Arrow diagonal /></a></div>
-              <p className={seo.heroNote}>Google Ads management £400 a month · Ad spend paid directly to Google · You work with the founder directly.</p>
+              <h1 id="ppc-title">Google Ads management for London service businesses</h1>
+              <p className={seo.intro}>Which searches bring in jobs worth quoting? I’ll review what you pay for, where people land and how calls and forms are counted. You work directly with Wael.</p>
+              <div className={seo.actions} data-cta-position="hero"><Link className={seo.primaryButton} href="/contact?service=google-ads">Request a Google Ads review <Arrow /></Link><a className={seo.textLink} href="#ppc-managed">What we manage <Arrow diagonal /></a></div>
+              <p className={seo.heroNote}>{marketingPlans[0].price} per month for management. You pay Google separately for ad spend.</p>
             </div>
             {project ? <div className={seo.heroVisual}>
               <div className={styles.heroImage}><Image src={project.image} alt={project.imageAlt} fill priority sizes="(max-width: 760px) calc(100vw - 28px), 560px" /></div>
               <div className={seo.heroCaption}><span>{project.name}</span><p><Link href={`/work/${project.slug}`} className={styles.captionLink}>Google Ads landing pages and conversion tracking</Link></p></div>
             </div> : null}
+          </div>
+          <div className={styles.campaignLinks} data-cta-position="service">
+            <Link className={seo.textLink} href="/contact?service=google-ads&campaign=existing">I already run Google Ads <Arrow /></Link>
+            <Link className={seo.textLink} href="/contact?service=google-ads&campaign=new">I’m planning my first campaign <Arrow /></Link>
           </div>
           <nav className={seo.sectionNav} aria-label="On this page"><a href="#ppc-managed"><span>01</span> What we manage</a><a href="#ppc-pricing"><span>02</span> Price</a><a href="#ppc-proof"><span>03</span> Our work</a><a href="#ppc-faq"><span>04</span> Questions</a></nav>
         </div>
@@ -95,7 +102,7 @@ export default function GoogleAdsPage() {
       <section className={seo.approach} id="ppc-pricing" aria-labelledby="pricing-title">
         <div className="container">
           <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="PPC management price" title={<>One fixed monthly fee.<br /><span>Your ad spend stays yours.</span></>} intro="You pay Google directly for the clicks and WD Marketing a fixed fee for the management, so there is no hidden mark-up on your budget." /></div>
-          <div className={pricing.shell}><PricingPlans plans={plans} /></div>
+          <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
           <p className={styles.pricingNote}>Prices exclude ad spend, which you pay directly to Google or Meta. Landing pages and website changes are quoted separately if needed. <Link href="/pricing">See all prices</Link>.</p>
         </div>
       </section>
@@ -106,16 +113,22 @@ export default function GoogleAdsPage() {
             <div className={styles.featureImage}><Image src={project.gallery[1]?.src ?? project.image} alt={project.gallery[1]?.alt ?? project.imageAlt} fill sizes="(max-width: 760px) calc(100vw - 28px), 640px" /></div>
             <div className={seo.featuredCopy}>
               <p className={seo.projectMeta}>Google Ads setup · Stone restoration · London</p>
-              <h2 id="proof-title" className={styles.featureTitle}>Conversions counted once, after delivery.</h2>
+              <h2 id="proof-title" className={styles.featureTitle}>When does an enquiry count?</h2>
               <p className={seo.projectService}>{project.name}</p>
-              <p>For this London stone restoration company, the Google Ads conversion fires only after the server confirms the enquiry was delivered, with the reference sent as a transaction ID so nothing is counted twice. Phone, WhatsApp and email taps are tracked as separate actions, and the ad landing pages match the campaign&apos;s ad groups.</p>
+              <p>For this London stone restoration company, the tracking setup uses a server confirmation and a unique transaction ID to distinguish a saved enquiry from another click on the button. Phone, WhatsApp and email taps are tracked as separate actions, and the ad landing pages match the campaign&apos;s ad groups.</p>
               <p className={styles.small}>Lead and revenue figures will be published only once approved by the client.</p>
               <div className={seo.projectLinks}><Link className={seo.textLink} href={`/work/${project.slug}`}>Read the {project.name} case study <Arrow /></Link></div>
             </div>
           </article>
-          <aside className={seo.projectNote} aria-labelledby="meta-results-title">
-            <h3 id="meta-results-title">Recorded paid social results</h3>
-            <p>Alongside Google Ads, we run Meta lead ads. A London quartz worktops campaign produced 344 recorded form leads at £6.06 per lead, and Prime Stone Worktops 161 at £8.37. These are Meta-reported form leads, not confirmed sales, and not a forecast for another advertiser. <Link className={styles.inlineLink} href="/services/meta-ads#real-results">See the Meta Ads results</Link>.</p>
+          <aside className={seo.projectNote} aria-labelledby="review-example">
+            <h3 id="review-example">What I check in a review</h3>
+            <div>
+              <p><strong>Search intent.</strong> For example, a kitchen fitter wants local installation enquiries. Job vacancies and DIY instructions can eat into the same budget.</p>
+              <p><strong>Landing page.</strong> Does an installation ad lead to fitted kitchens, examples of local work and a way to ask for a quote?</p>
+              <p><strong>Measurement.</strong> Does an incomplete form count as a lead? I check what happens when the site rejects a submission.</p>
+              <p>I can review public pages from your URL. Search terms and conversion settings need account access later. Keep passwords out of the brief.</p>
+              <Link className={styles.inlineLink} href="/services/meta-ads">Explore Facebook and Instagram ads</Link>
+            </div>
           </aside>
         </div>
       </section> : null}
@@ -159,11 +172,11 @@ export default function GoogleAdsPage() {
         </div>
       </section>
 
-      <section className={seo.enquiry} id="ppc-enquiry" aria-labelledby="enquiry-title">
+      <section className={seo.enquiry} id="ppc-enquiry" data-cta-position="closing" aria-labelledby="enquiry-title">
         <div className={`container ${seo.enquiryGrid}`}>
           <div><p className={seo.eyebrow}>Get a Google Ads review</p><h2 id="enquiry-title">Tell us what you sell<br /><span>and where.</span></h2><p>Send your website, the services you want more enquiries for and the areas you cover. If you already run Google Ads, say so and we will start with what is in the account.</p></div>
           <div className={seo.enquiryAction}>
-            <Link className={seo.primaryButton} href="/contact">Start my Google Ads project <Arrow /></Link>
+            <Link className={seo.primaryButton} href="/contact?service=google-ads">Request a Google Ads review <Arrow /></Link>
             <a className={seo.emailLink} href={emailHref}>Or email {site.email}</a>
             <a className={seo.emailLink} href={`tel:${site.phone.e164}`}>Call {site.phone.display}</a>
           </div>

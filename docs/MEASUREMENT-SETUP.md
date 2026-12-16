@@ -59,7 +59,7 @@ These files are generated locally with `node scripts/build-gtm-import.cjs`. Thei
 
 1. **Templates → Tag Templates → New → top-right menu → Import**: select `docs/gtm/WD-Marketing-consent.tpl`. Save as **WD Marketing - consent**. The permissions below are included.
 2. **Tags → New**: select that template, name the tag **WD - Consent**, and choose **Consent Initialization – All Pages**. Advanced Settings → Tag firing options → **Once per page**. Consent settings → **No additional consent required**. Save. This is the only tag added manually.
-3. **Admin → Import Container**: choose `docs/gtm/WD-Marketing-GA4-import.json`, select the workspace and **Merge**. The clean-container preview should add **7 tags, 7 triggers and 10 variables**, and delete nothing. Inspect detailed changes. If WD-named items already exist, review the conflict; avoid keeping duplicates by automatic renaming. Confirm the import only when the preview matches the intended changes.
+3. **Admin → Import Container**: choose `docs/gtm/WD-Marketing-GA4-import.json`, select the workspace and **Merge**. The clean-container preview should add **8 tags, 8 triggers and 15 variables**, and delete nothing. Inspect detailed changes. If WD-named items already exist, review the conflict; avoid keeping duplicates by automatic renaming. Confirm the import only when the preview matches the intended changes.
 4. The workspace should now have **8 WD tags total**: one consent tag, one Google tag and six event tags. The import includes the actual Measurement ID; it does not include an account ID or impersonate another container. Two small Custom JavaScript variables return a literal `false` and `15552000` so configuration retains boolean/number types; they make no requests and read no visitor information.
 5. Use Preview and the checks in section 5 with a build that has measurement enabled. Keep Enhanced Measurement off in GA4. Publish the GTM workspace only after the checks pass; importing alone does not publish it or change the website deployment.
 
@@ -106,11 +106,12 @@ Create a separate GA4 Event tag for every row. Use the same Measurement ID. Set 
 | Website custom event | GA4 event name | Additional parameters | Meaning |
 | --- | --- | --- | --- |
 | `wd_page_view` | `page_view` | none | One current page view after consent, then one per pathname change |
-| `wd_form_start` | `form_start` | `form_id` | First field interaction during a consented brief |
-| `wd_form_step` | `form_step` | `form_id`, `step` | A validated step transition, including revisits |
-| `wd_generate_lead` | `generate_lead` | `form_id`, `lead_method` | Server confirmed the brief was saved |
-| `wd_contact_click` | `contact_click` | `contact_method` | Email/phone/WhatsApp link click if such a link exists |
-| `wd_contact_cta_click` | `contact_cta_click` | none | Internal link to the contact page |
+| `wd_form_start` | `form_start` | `form_id`, `service_id` | First field interaction during a consented brief |
+| `wd_form_step` | `form_step` | `form_id`, `step`, `service_id`, `form_step_direction` | A validated step transition, including revisits |
+| `wd_generate_lead` | `generate_lead` | `form_id`, `lead_method`, `service_id`, `cta_position` | Server confirmed the brief was saved |
+| `wd_contact_click` | `contact_click` | `contact_method`, `cta_position` | Email/phone/WhatsApp link click if such a link exists |
+| `wd_contact_cta_click` | `contact_cta_click` | `service_id`, `cta_position` | Internal link to the contact page |
+| `wd_form_error` | `form_error` | `form_id`, `service_id`, `step`, `error_type`, `field_name` | Fixed codes only. Never include submitted answers. |
 
 For deterministic initialization, set the Google tag as a setup tag for the event tags, keeping **Once per page** on that Google tag. Do not add another automatic page-view tag. Do not send arbitrary `Click URL`, form fields, enquiry references, full referrer or current raw Page URL. No lead value is assigned because a defensible value is not supplied. Define event-scoped custom dimensions only for parameters needed in reporting (`form_id`, `step`, `lead_method`, `contact_method`).
 
@@ -167,3 +168,9 @@ The included automated test uses isolated stubs and does not send enquiries or d
 - [GA4 recommended events](https://developers.google.com/analytics/devguides/collection/ga4/reference/events)
 - [ICO privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/)
 - [GOV.UK invoice details, including sole traders](https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include)
+
+## Phase one review build
+
+The import is a local candidate. The earlier live observations in this document do not validate the new variables or events. Inspect conflicts against the current container, keep consent initialisation, and verify that Enhanced Measurement cannot copy form or email link contents. A click, validation error or email draft must never become a lead.
+
+Only after analytics consent, `wd-entry-v1` keeps the first observed safe path, broad referral, filtered campaign keys and last contact link in session storage. The entry expires after 30 minutes of inactivity. Refusal clears it. The current enquiry service can change independently of the landing page. Local preview uses a simulated listener, a local database and no external email. Live GTM Preview, GA4 DebugView and a production migration require separate release approval.

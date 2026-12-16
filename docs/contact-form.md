@@ -4,6 +4,14 @@ The production contact endpoint now fails closed when either Turnstile key is mi
 
 The contact page keeps the existing Next.js static export. A small Cloudflare Worker handles the form and postcode APIs; D1 stores project enquiries. Build with `npm run build`. Sites receives `dist/server/index.js`, `dist/client` and the generated migrations. The static website, portfolio pages and `_redirects` remain in the asset bundle.
 
+## Phase one preview
+
+The public contact page remains canonical at `/contact`. A recognised `service` parameter selects a service, `campaign=new|existing` suggests a campaign status and `plan=monthly` selects a website plan. All can be changed. Unknown services open the general form. Client and server share the options and compatible budgets. Version 2 separates monthly media spend, website project budgets, website plans and shop quotes.
+
+Apply the additive `0002_lead_context.sql` migration before releasing the updated Worker to a live database. The preview only uses disposable local data. A rollback to the previous application must retain enquiry records and added columns. Preserve ids and email intents across retries.
+
+Use referral context only with analytics consent. Only the internal notification includes the filtered source. Keep the enquiry reference private. Record follow-up by reference using lead_stage (new, contacted, qualified, quoted, won, lost, spam, test, duplicate or out_of_scope), market confirmed by the business, quote_pence and won_pence. Existing records default to new, which does not establish quality. No stage, revenue, contact detail or brief is exported to analytics.
+
 ## Customer flow
 1. Choose a service, optionally select a budget (default “Not sure yet”) and describe the goal.
 2. Supply a name and email, with optional phone, business and website, then complete Turnstile and send. A storage-confirmed reference appears after successful submission.

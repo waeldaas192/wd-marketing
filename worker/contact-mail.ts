@@ -1,3 +1,4 @@
+import type { Attribution } from "../src/lib/attribution";
 import { contactEmails, type EmailKind } from "../src/lib/contact-emails";
 import type { Brief } from "../src/lib/contact-validation";
 import type { Env, Statement } from "./index";
@@ -6,8 +7,8 @@ export function mailEnabled(env: Env) {
   return env.CONTACT_EMAIL_ENABLED === "true" && Boolean(env.RESEND_API_KEY?.trim());
 }
 
-export function emailStatements(env: Env, id: string, reference: string, data: Brief, now: number): Statement[] {
-  const messages = contactEmails(data, reference);
+export function emailStatements(env: Env, id: string, reference: string, data: Brief, now: number, attribution: Attribution | null = null): Statement[] {
+  const messages = contactEmails(data, reference, attribution);
   return (["notification", "confirmation"] as EmailKind[]).map(kind => env.DB!.prepare(
     "INSERT INTO contact_email_outbox (id,enquiry_id,kind,payload,created_at,next_attempt_at) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING"
   ).bind(`wd-email-v1/${id}/${kind}`, id, kind, JSON.stringify(messages[kind]), now, now));

@@ -26,3 +26,13 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media(max-width: 900px) { .banner { grid-template-columns: 1fr; gap: 16px; } .banner .actions { width: auto; } }
 @media(max-width: 520px) { .banner { bottom: 12px; left: 12px; right: 12px; padding: 20px; } .dialog { padding: 20px; } .banner .settings { flex-basis: 100%; } .dialog .actions { flex-direction: column; } .category { gap: 16px; } }
+
+.banner { padding:16px 20px; gap:16px; }
+.banner p { margin:0; font-size:.9375rem; line-height:1.45; }
+.banner .actions { width:auto; gap:6px; }
+.banner .actions button { padding:10px 12px; }
+@media(max-width:520px){
+  .banner { padding:12px; gap:8px; bottom:8px; left:8px; right:8px; }
+  .banner .actions button { padding:8px; }
+  .banner .actions .settings { flex-basis:auto; }
+}

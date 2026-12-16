@@ -1,3 +1,5 @@
+import { cleanAttribution } from "../src/lib/attribution";
+import { budgetKind } from "../src/lib/enquiry-options";
 import { normalisePostcode, ukPostcodePattern, validateBrief, type Brief } from "../src/lib/contact-validation";
 import type { AddressOption } from "../src/lib/address-types";
 import { deliverContactEmails, emailStatements, mailEnabled } from "./contact-mail";
@@ -94,7 +96,10 @@ async function contact(request: Request, env: Env, transport: Transport) {
   if (!validation.valid) return json({ ok: false, error: "Check the highlighted fields.", errors: validation.errors }, 400);
   if (typeof input.requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.requestId)) throw new HttpError(400, "A valid request reference is required. Reload the form and try again.");
   const id = input.requestId.toLowerCase(), data = validation.data;
-  const hash = await hmac(env.CONTACT_FORM_SECRET!, JSON.stringify(data));
+  // Preserve replay signatures for legacy briefs. Attribution must not change idempotency.
+  const {campaignStatus, ...original} = data;
+  const hash = await hmac(env.CONTACT_FORM_SECRET!, JSON.stringify(campaignStatus ? data : original));
+  const attribution = input.analyticsConsent === true ? cleanAttribution(input.attribution) : null;
   const existing = await env.DB!.prepare("SELECT payload_hash,reference FROM contact_enquiries WHERE id=?").bind(id).first<Receipt>();
   if (existing) return receipt(existing, hash);
   await quota(env, "contact:email:" + data.email.toLowerCase(), 5, 600);
@@ -103,11 +108,11 @@ async function contact(request: Request, env: Env, transport: Transport) {
   const reference = "WD-" + id.replaceAll("-", "").slice(0, 20).toUpperCase();
   const keys: (keyof Brief)[] = ["service", "budget", "name", "email", "phone", "company", "website", "message", "country", "postcode", "addressLine1", "addressLine2", "city", "region"];
   const now = Math.floor(Date.now() / 1000);
-  const insert = env.DB!.prepare("INSERT INTO contact_enquiries (id,payload_hash,reference,created_at,service,budget,name,email,phone,company,website,message,country,postcode,address_line_1,address_line_2,city,region) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING")
-    .bind(id, hash, reference, now, ...keys.map(key => data[key]));
+  const insert = env.DB!.prepare("INSERT INTO contact_enquiries (id,payload_hash,reference,created_at,service,budget,name,email,phone,company,website,message,country,postcode,address_line_1,address_line_2,city,region,campaign_status,budget_kind,attribution) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING")
+    .bind(id, hash, reference, now, ...keys.map(key => data[key]), campaignStatus || null, budgetKind(data.service,data.budget), attribution ? JSON.stringify(attribution) : null);
   // D1 batch is transactional: the saved enquiry and both send intents commit
   // together. Disabled email never queues historical requests for later sending.
-  if (mailEnabled(env)) await env.DB!.batch([insert, ...emailStatements(env, id, reference, data, now)]);
+  if (mailEnabled(env)) await env.DB!.batch([insert, ...emailStatements(env, id, reference, data, now, attribution)]);
   else await insert.run();
   // Read after commit: neither a rejected write nor an idempotency race can return false success.
   const saved = await env.DB!.prepare("SELECT payload_hash,reference FROM contact_enquiries WHERE id=?").bind(id).first<Receipt>();

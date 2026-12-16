@@ -58,3 +58,28 @@
 :global(html[data-motion=paused]) .serviceOption .serviceIcon :global(svg) :is(path,rect,circle){animation:none!important}
 /* The form card stays white in both themes, so its step accent must not follow the dark-theme --accent (#a99cff fails AA on white). */
 .steps button[aria-current]{color:#4f46e5}.steps button[aria-current] span{background:#4f46e5}
+
+.form .steps{margin-bottom:14px}.form .progressTrack{margin-block:8px}.form .intro{margin-bottom:16px}
+.form .serviceGrid label{align-items:center;padding:12px;gap:10px;min-height:52px;font-weight:500;line-height:1.35}
+.form .serviceGrid input{appearance:auto;position:static;opacity:1;width:17px;height:17px;margin:0;flex:none;accent-color:#7638bb}
+.form .serviceGrid .other{display:flex;flex-wrap:wrap;justify-content:space-between}
+.other select{min-width:0;max-width:100%;font:inherit;border-radius:7px;padding:8px;color:inherit;background:#fff;border:1px solid #a7a0b4}
+.chosen,.offer,.reviewNote{margin:0 0 18px;padding:12px 15px;border-radius:12px;color:#3b235f;background:#f4effd;line-height:1.5}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chosen button{cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;min-height:40px}
+.reviewNote{font-size:.875rem;background:#fff3db;color:#613f0d}.offer{font-size:.96rem}
+.form .sendButton:not(.sending),.form .sendButton:not(.sending) .sendLabel{width:auto;max-width:100%;white-space:normal;overflow:visible;height:auto}
+.form .actions button{white-space:normal;line-height:1.35;min-width:0}
+.form .budgetChips label:focus-within,.form .serviceGrid label:focus-within{outline:3px solid #8042c3;outline-offset:3px}
+@media(max-width:600px){.form .actions{flex-wrap:wrap}.form .sendButton:not(.sending){width:100%}.form .progressTop{font-size:.8rem}.form .steps{gap:8px}}
+
+.form{color-scheme:light;--accent:#5741b4;--ink:#20232e;}
+.form .steps button:disabled{opacity:1;color:#575a69}
+.form .serviceGrid .other select{max-width:100%;min-width:0}
+@media(max-width:640px){
+  .form .steps{margin-bottom:9px}
+  .form .steps button{align-items:center;flex-direction:row;gap:6px}
+  .form .steps button span{width:23px;height:23px}
+  .form .reviewNote{font-size:.8125rem;padding:8px 10px;margin-bottom:12px}
+  .form .intro{line-height:1.4;margin-bottom:12px}
+}
