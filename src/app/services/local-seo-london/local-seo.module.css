@@ -20,8 +20,8 @@
 .split h2 span, .splitReverse h2 span, .londonGrid h2 span, .differentGrid h2 span { color: var(--muted); }
 .split > div > p:not(:first-child), .splitReverse > div > p:not(:first-child) { margin-top: 22px; color: var(--muted); }
 .businessSection .splitReverse > div > p:not(:first-child) { color: #c4c9d2; }
-.systemLine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 30px; padding: 18px 0; border-block: 1px solid var(--line); font-size: .8125rem; font-weight: 650; }
-.systemLine i { color: #5543b5; font-style: normal; }
+.mapsDeliverables { display: grid; gap: 12px; margin: 20px 0 26px; padding-inline-start: 1.25em; list-style: disc; color: var(--muted); }
+.mapsDeliverables strong { color: var(--text); }
 .smallPrint { font-size: .875rem; }
 .londonGrid, .differentGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(38px, 7vw, 90px); }
 .londonGrid > div:last-child p, .differentGrid > div:last-child > p { color: var(--muted); }
@@ -81,6 +81,4 @@
 }
 
 @media (max-width: 420px) {
-  .systemLine { gap: 7px; }
-  .systemLine span { flex: 0 0 auto; }
 }

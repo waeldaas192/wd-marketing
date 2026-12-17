@@ -147,9 +147,15 @@ export default function LocalSeoLondonPage() {
           <GeneratedImage asset={generatedImages.maps} />
           <div>
             <p className={base.eyebrow}>Google Maps &amp; Business Profile</p>
-            <h2 id="maps-title">Google Maps is not a<br /><span>separate marketing universe.</span></h2>
-            <p>Your profile, website, reputation and wider local presence should tell a consistent story about the real business. We do not treat Maps optimisation as a collection of isolated profile edits.</p>
-            <div className={styles.systemLine}><span>GBP</span><i>→</i><span>Website</span><i>→</i><span>Service relevance</span><i>→</i><span>Proof</span><i>→</i><span>Enquiry</span></div>
+            <h2 id="maps-title">What’s included in our <span>Local SEO service?</span></h2>
+            <p>For eligible businesses, we review how your Google Business Profile and website work together to help people find the right service and get in touch.</p>
+            <ul className={styles.mapsDeliverables}>
+              <li><strong>Profile review.</strong> A prioritised list of changes to your categories, services, business details, photos and website links.</li>
+              <li><strong>Service and area priorities.</strong> A shortlist based on the work you want and the places you genuinely serve.</li>
+              <li><strong>Website action plan.</strong> Recommendations for which existing service pages to improve and where your profile should send visitors.</li>
+              <li><strong>Enquiry measurement.</strong> A plan to review profile interactions, calls and website enquiries using the data your setup can provide.</li>
+            </ul>
+            <Link className={base.primaryButton} href="/contact?service=seo">Request a Local SEO review <Arrow /></Link>
             <p className={styles.smallPrint}>Distance is part of local search and cannot simply be “SEO'd away”. We therefore do not promise arbitrary Map Pack positions across every part of London.</p>
           </div>
         </div>
