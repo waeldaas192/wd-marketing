@@ -113,6 +113,9 @@ export default function WebDesignPage() {
               </div>
             </article>)}
           </div>
+          <p className={styles.pricingNote}>
+            See how the <Link href="/work/km-capital-roofing">K&amp;A Capital Roofing website redesign</Link> helps London homeowners find the right roofing service and request a survey.
+          </p>
           <details className={ui.extra}><summary>More websites and catalogues</summary>
             <nav aria-label="Other website projects">
               {portfolio.filter(item=>!featured.some(slug=>slug===item.slug)).map(item=><Link className={ui.read} href={"/work/"+item.slug} key={item.slug}>{item.name}</Link>)}

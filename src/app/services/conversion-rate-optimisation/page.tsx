@@ -87,6 +87,29 @@ export default function CroPage() {
 
       <section className={`${styles.section} ${styles.auditSection}`} id="audit" aria-labelledby="audit-title"><div className="container"><div className={styles.heading}><div><p>THE CRO AUDIT</p><h2 id="audit-title">We inspect the system around the conversion, not one isolated page element.</h2></div><p>The audit combines behavioural evidence, commercial intent and implementation reality. Start with our <Link href="/insights/landing-page-before-more-ad-spend">Google Ads landing page checklist</Link> to review message match, mobile forms and qualified enquiries.</p></div><div className={styles.auditGrid}>{auditAreas.map((item,index)=><article key={item.title}><span>0{index+1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div></div></section>
 
+      <section className={styles.section} id="audit-deliverables" aria-labelledby="audit-deliverables-title">
+        <div className="container">
+          <div className={styles.heading}>
+            <div><h2 id="audit-deliverables-title">What you get from a CRO audit</h2></div>
+            <p>A written review of the agreed pages and enquiry routes, with evidence and a plan your team can use.</p>
+          </div>
+          <div className={styles.auditGrid}>{[
+            {title: "A record of the issues", copy: "For each finding, see the page or step affected, the evidence behind it and what a visitor is trying to do."},
+            {title: "A prioritised list of fixes", copy: "See which changes to make first, what each fix involves and where the evidence supports testing before committing."},
+            {title: "A measurement plan", copy: "Agree how to track contact clicks, confirmed enquiries and, where CRM data is available, which enquiries qualify."},
+          ].map((item,index)=><article key={item.title}><span aria-hidden="true">0{index+1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}
+            <article>
+              <span aria-hidden="true">04</span>
+              <div>
+                <h3>Project example: K&amp;A Capital Roofing</h3>
+                <p>A homeowner can start on a roof repair or flat roof service page, then call or request a free survey. The form asks for the postcode and the type of work so the team has the basics for a follow-up.</p>
+                <Link className={styles.textLink} href="/work/km-capital-roofing">See the K&amp;A Capital Roofing project <Arrow /></Link>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.qualitySection} aria-labelledby="quality-title"><div className={`container ${styles.qualityGrid}`}><div><p>FROM CONVERSION TO LEAD QUALITY</p><h2 id="quality-title">A form submission is a signal. A qualified enquiry is a business outcome.</h2></div><div><p>Where CRM and sales-process data are available, we structure the journey so the website can be reviewed against what happens after the initial action.</p><div className={styles.pipeline} aria-label="Lead-quality journey"><span>Enquiry</span><i>→</i><span>Contacted</span><i>→</i><span>Qualified</span><i>→</i><span>Quote</span><i>→</i><span>Won / Lost</span></div><strong>This helps prevent the site from being optimised toward a high volume of low-value enquiries.</strong></div></div></section>
 
       <section className={styles.section} id="testing" aria-labelledby="testing-title"><div className="container"><div className={styles.heading}><div><p>TESTING THAT MATCHES THE EVIDENCE</p><h2 id="testing-title">Not every website should run the same CRO programme.</h2></div><p>Competitor pages often make A/B testing sound mandatory. We separate improvements that can be made with high confidence from experiments that genuinely need enough traffic and conversions to learn something useful.</p></div><div className={styles.trafficGrid}><article><span>Low traffic</span><h3>Improve first. Test selectively.</h3><p>For lower-volume lead-generation sites, we focus on tracking quality, user-journey review, message clarity, mobile usability, forms, calls and obvious friction. Changes are validated with the evidence the site can realistically produce.</p></article><article><span>High traffic</span><h3>Use controlled experiments where they can answer a real question.</h3><p>When traffic and conversion volume are sufficient, structured A/B testing can compare meaningful alternatives without changing multiple variables blindly or declaring a winner too early.</p></article></div><div className={styles.testList}>{testAreas.map((item,index)=><div key={item}><span>0{index+1}</span><strong>{item}</strong></div>)}</div></div></section>

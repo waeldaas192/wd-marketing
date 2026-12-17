@@ -815,7 +815,7 @@ export const insightContent:Record<string,InsightSection[]>={
         "Repair a broken form, mismatched promise or obscured button directly. For uncertain changes, write one hypothesis: for example, explaining survey requirements beside the form may reduce unsuitable enquiries. Define the primary outcome, guardrails, eligible audience and evaluation method before comparing versions.",
         "Low-volume sites may not support a useful A/B test in a practical period. Combine user-journey checks, sales feedback and a documented before-and-after review, while acknowledging its limitations. Where volume supports a controlled test, avoid declaring a winner from an early fluctuation."
       ],
-      links:[{label:"How the WD Marketing CRO process works",href:"/services/conversion-rate-optimisation#cro-process"}]
+      links:[{label:"How the WD Marketing CRO process works",href:"/services/conversion-rate-optimisation#cro-process"},{label:"What you get from a CRO audit",href:"/services/conversion-rate-optimisation#audit-deliverables"}]
     },
     {
       id:"scale-decision",title:"Make the next budget decision from the evidence",
