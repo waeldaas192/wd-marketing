@@ -163,6 +163,7 @@ export default function LocalSeoLondonPage() {
               <p>Competition changes by area. Proximity changes. The businesses around a search change. Customer intent can change too.</p>
               <p>We therefore prioritise locations based on genuine service coverage and business value rather than producing location pages simply because a borough exists.</p>
               <p>For a service-area business, that can mean developing strong service coverage around the areas that create the best opportunities first — then expanding when the evidence supports it.</p>
+              <p>For a broader review of your website and organic search priorities, explore our <Link href="/services/seo#seo-london">SEO services in West London</Link>.</p>
             </div>
           </div>
         </div>

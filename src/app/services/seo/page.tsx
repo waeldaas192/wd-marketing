@@ -90,7 +90,32 @@ export default function SeoPage() {
 
       <section className={styles.section} id="seo-deliverables" aria-labelledby="deliverables-title"><div className="container"><div className={styles.sharedHeading}><SectionHeading id="deliverables-title" kicker="SEO services, made practical" title={<>Know what the work<br /><span>is meant to achieve.</span></>} intro="A clear plan is useful only when someone can act on it. We agree the priorities, deliverables and responsibilities for your project." /></div><div className={styles.deliverables}>{deliverables.map((item, index) => <article key={item.title}><span className={styles.rowNumber}>0{index + 1}</span><h3>{item.title}</h3><div><p>{item.copy}</p><p className={styles.output}><span>Output</span>{item.output}</p></div></article>)}</div></div></section>
 
-      <section className={styles.scope} id="seo-london" aria-labelledby="london-title"><div className={`container ${styles.scopeGrid}`}><div><p className={styles.eyebrow}>SEO in West &amp; North-West London</p><h2 id="london-title">Based in Greenford.<br /><span>Working across London.</span></h2></div><div><p>WD Marketing is based in Greenford, West London. Most SEO work (audits, page changes, technical fixes and reporting) is delivered remotely, so we work with businesses across London and the wider UK. For West and North-West London businesses, we can arrange a call or meeting where it helps.</p><p>Areas we cover include:</p><ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul><p>Much of our search work is for specialist trade and service businesses, where one qualified quote request is worth far more than a page of traffic:</p><ul className={styles.areaList}>{industries.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul><Link className={styles.textLink} href="/services/local-seo-london">How we approach Local SEO in London <Arrow diagonal /></Link></div></div></section>
+      <section className={styles.scope} id="seo-london" aria-labelledby="london-title">
+        <div className={`container ${styles.scopeGrid}`}>
+          <div>
+            <p className={styles.eyebrow}>SEO in West &amp; North-West London</p>
+            <h2 id="london-title">Based in Greenford.<br /><span>Working across London.</span></h2>
+            <p>From Greenford, we help businesses across West London and the wider UK decide which services and locations to focus on first. We start with your website, the jobs you want more of and the search or enquiry data you already collect. Most work is delivered remotely, with a call or meeting where it helps.</p>
+            <h3>What you get from the initial SEO review</h3>
+            <ul>
+              <li>A baseline of how customers find your priority services and which pages they land on, using Search Console data where available.</li>
+              <li>A prioritised plan for the pages to improve, the technical issues to fix and the internal links to add.</li>
+              <li>A measurement plan for confirmed enquiries, with lead quality included where your sales records support it.</li>
+            </ul>
+            <Link className={styles.textLink} href="/contact?service=seo">Discuss an SEO review for your business <Arrow diagonal /></Link>
+          </div>
+          <div>
+            <h3>West London example: Stone Pro Worktops, Hayes</h3>
+            <p>For this Hayes worktop supplier and installer, we focused search visibility on material and service pages and a dedicated Hayes page. Customers can compare colours in the catalogue and request a fitted quote. We kept catalogue variants with limited search demand out of the index while leaving them available to browse.</p>
+            <Link className={styles.textLink} href="/work/stone-pro-worktops">Read the Stone Pro Worktops case study <Arrow diagonal /></Link>
+            <p>Areas we cover include:</p>
+            <ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul>
+            <p>Much of our search work is for specialist trades and service businesses:</p>
+            <ul className={styles.areaList}>{industries.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+            <Link className={styles.textLink} href="/services/local-seo-london">Explore Google Maps and Google Business Profile optimisation <Arrow diagonal /></Link>
+          </div>
+        </div>
+      </section>
 
       <section className={styles.approach} id="seo-approach" aria-labelledby="approach-title"><div className="container"><div className={styles.sharedHeading}><SectionHeading id="approach-title" kicker="Our approach" title={<>Start with a plan<br /><span>you can inspect.</span></>} intro="Your starting point shapes the work. We keep the plan practical, the responsibilities clear and the next decision grounded in evidence." /></div><ol className={styles.steps}>{steps.map((step, index) => <li key={step.title}><span className={styles.stepNumber}>0{index + 1}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol></div></section>
 
