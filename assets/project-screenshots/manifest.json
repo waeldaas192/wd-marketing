@@ -368,11 +368,38 @@
       ]
     }
   ],
-  "pending": [
+  "pending": [],
+  "directCaptures": [
     {
       "project": "stone-pro-worktops",
-      "url": "https://stoneproworktops.co.uk/",
-      "reason": "The live capture did not show a sufficiently complete, approved portfolio view. Existing reserved image slots retained pending the latest version."
+      "capturedOn": "2026-12-17",
+      "method": "Live browser viewport screenshots encoded directly as WebP.",
+      "outputs": [
+        {
+          "url": "https://www.stoneproworktops.co.uk/",
+          "path": "/images/projects/stone-pro/stone-pro-worktops-london-case-study.webp",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "url": "https://www.stoneproworktops.co.uk/",
+          "path": "/images/projects/stone-pro/stone-pro-worktops-website-desktop.webp",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "url": "https://www.stoneproworktops.co.uk/",
+          "path": "/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "url": "https://www.stoneproworktops.co.uk/worktop-colours/",
+          "path": "/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
     }
   ]
 }

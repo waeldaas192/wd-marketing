@@ -203,9 +203,9 @@ export const projects: Project[] = [
     },
     evidence: "Performance figures will be published only after verified live measurement is available.",
     gallery: [
-      { src: "/images/projects/stone-pro/stone-pro-worktops-website-desktop.webp", alt: "Stone Pro Worktops responsive website desktop design", width: 1800, height: 1125 },
-      { src: "/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp", alt: "Stone Pro Worktops mobile website experience", width: 1200, height: 1500 },
-      { src: "/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp", alt: "Stone Pro Worktops quartz and stone colour gallery interface", width: 1800, height: 1125 },
+      { src: "/images/projects/stone-pro/stone-pro-worktops-website-desktop.webp", alt: "Stone Pro Worktops homepage with a fitted kitchen, quote button and colour catalogue link", width: 1440, height: 900 },
+      { src: "/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp", alt: "Stone Pro Worktops mobile homepage with a free quote button", width: 390, height: 844 },
+      { src: "/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp", alt: "Stone Pro Worktops colour catalogue with search and filters for material, colour, pattern and supplier", width: 1440, height: 900 },
     ],
   },
   {

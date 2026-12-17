@@ -5,8 +5,8 @@ export const studio = {
     screen: "stone-pro/stone-pro-worktops-london-case-study",
     detail: "stone-pro/stone-pro-worktops-colour-gallery",
     phone: "stone-pro/stone-pro-worktops-mobile-experience",
-    alt: "Stone Pro's worktop website on a desktop and a phone",
-    detailAlt: "Stone Pro colour library with material filters and kitchen examples",
+    alt: "Stone Pro Worktops homepage with a fitted kitchen and free quote button",
+    detailAlt: "Stone Pro Worktops colour library with search and filters for material, colour, pattern and supplier",
     question: "Which stone will suit my kitchen?",
     answer: "Customers can compare colours in finished kitchens, narrow the range by material and ask for a quote on a particular finish.",
     action: "Colour library"
