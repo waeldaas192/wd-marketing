@@ -277,6 +277,24 @@ export default function TechnicalSeoLondonPage() {
         </div>
       </section>
 
+      <section className={base.section} id="technical-seo-migration-example" aria-labelledby="migration-example-title">
+        <div className="container">
+          <div className={base.sharedHeading}>
+            <SectionHeading
+              id="migration-example-title"
+              kicker="WordPress migration example"
+              title="How we mapped old URLs for MB Legacy Roofing"
+              intro="Moving the roofing site from WordPress meant giving existing links a useful destination while organising the new site around services, roof types and London areas."
+            />
+          </div>
+          <div className={base.sharedHeading}>
+            <p>We built a 47-route structure with page-level metadata and canonical URLs. The migration included 84 legacy redirect rules to connect old addresses to their intended pages.</p>
+            <p>After launch, the checks focus on whether each old URL redirects directly to the intended page, whether that page returns 200, and whether its canonical and sitemap entry agree. Search Console tracks organic performance separately.</p>
+            <Link className={base.textLink} href="/work/mb-legacy-roofing">Read the MB Legacy Roofing migration case study <Arrow diagonal /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className={base.section} id="technical-seo-work" aria-labelledby="work-title">
         <div className="container">
           <div className={base.sharedHeading}>
