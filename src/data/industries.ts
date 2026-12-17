@@ -121,7 +121,7 @@ export const roofingIndustry: IndustryPageData = {
   ],
   trades: [
     { label: "MB Legacy Roofing case study", href: "/work/mb-legacy-roofing" },
-    { label: "K&M Capital Roofing case study", href: "/work/km-capital-roofing" },
+    { label: "K&A Capital Roofing case study", href: "/work/km-capital-roofing" },
     { label: "All trades & contractors", href: "/industries/trades" },
     { label: "Local SEO London", href: "/services/local-seo-london" },
   ],
