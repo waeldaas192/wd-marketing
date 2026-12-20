@@ -79,10 +79,10 @@ export function HomeWork() {
 }
 
 export function HomeJourney() {
-  return <section id="services" className={styles.journey} aria-labelledby="journey-heading">
+  return <section id="journey" className={styles.journey} aria-labelledby="journey-heading">
     <div className={`container ${styles.journeyGrid}`}>
       <div className={styles.journeyCopy} {...reveal(0)}>
-        <h2 id="journey-heading" className={styles.display} data-display>How a stranger becomes an enquiry.</h2>
+        <h2 id="journey-heading" className={styles.display} data-display>From search to enquiry.</h2>
         <p>Choose a stage to see how search, ads and your website work together, and where an enquiry can get lost.</p>
         <ul className={styles.serviceList} aria-label="Services">
           <li><Link href="/services/seo">SEO and organic growth</Link></li>
@@ -104,7 +104,7 @@ export function HomeJourney() {
 export function HomeSectors() {
   return <section className={styles.sectors} aria-labelledby="sectors-heading">
     <div className={`container ${styles.sectorsGrid}`}>
-      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Sectors I already know.</h2>
+      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Industries I know.</h2>
       <dl className={styles.sectorList} {...reveal(1)}>
         <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Slab catalogues, colour galleries and template-to-fit quote journeys. Most of my work sits here, so you skip the part where an agency learns what quartz is.</dd></div>
         <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, flooring, painting and security: local search, call-first mobile pages and Google Maps visibility across the areas you cover.</dd></div>
@@ -123,7 +123,7 @@ export function HomeFounder() {
         <figcaption><strong>Wael Al-Daas</strong><span>Founder, WD Marketing, London</span></figcaption>
       </figure>
       <div className={styles.founderCopy} {...reveal(1)}>
-        <h2 id="founder-heading" className={styles.display} data-display>You deal with the person doing the work.</h2>
+        <h2 id="founder-heading" className={styles.display} data-display>Your direct contact is Wael.</h2>
         <p>I build the sites, set up the tracking and run the campaigns myself. The person who agrees the plan with you is the one who delivers it, so nothing gets lost between a design agency and an ads agency that never speak.</p>
         <ul className={styles.principles}>
           <li><strong>Strategy first</strong><span>Agree the commercial problem before choosing a channel.</span></li>
