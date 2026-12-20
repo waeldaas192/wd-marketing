@@ -160,3 +160,28 @@
 .megaAside a:last-child { margin-left: auto; }
 .megaLabel { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--subtle); margin-right: 4px; }
 @media (max-width: 1280px) { .megaAside a:last-child { margin-left: 0; } }
+
+/* The opening canvas includes its masthead on the homepage. */
+:global(html) .header[data-tone="daylight"] {position:absolute;width:100%;inset:0 0 auto;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;--accent:#93065a}
+.header[data-tone="daylight"] .inner{width:90.3%;max-width:none;min-height:0;height:8.33vw}
+.header[data-tone="daylight"] .brand{gap:.7vw}
+.header[data-tone="daylight"] .logo{width:4.52vw}
+.header[data-tone="daylight"] .brandName{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:1.67vw;letter-spacing:-.055em;color:#1a131c}
+:global(html) .header[data-tone="daylight"] .brandName strong{color:inherit}
+.header[data-tone="daylight"] .nav{gap:2.72vw}
+:global(html) .header[data-tone="daylight"] .link{font-size:max(15px,1.25vw);letter-spacing:-.025em;font-weight:500;color:#1a131c}
+:global(html) .header[data-tone="daylight"] .actions>.cta{display:inline-flex;align-items:center;padding:0 .6vw 0 1.58vw;gap:1.2vw;min-height:0;height:max(44px,4.02vw);font-size:max(14px,1.21vw);font-weight:500;line-height:1;letter-spacing:-.02em;white-space:nowrap;background:linear-gradient(115deg,#ad005a,#600664);border-radius:100vw;box-shadow:none}
+.header[data-tone="daylight"] .cta i{display:grid;place-items:center;background:white;color:#93065a;border-radius:50%;width:max(31px,2.82vw);aspect-ratio:1;transition:transform .48s}
+.header[data-tone="daylight"] .cta:hover i{transform:rotate(45deg)}
+.header[data-tone="daylight"] .cta:hover svg{transform:none}
+@media(max-width:1120px){.header[data-tone="daylight"] .inner{height:max(68px,8.33vw)}.header[data-tone="daylight"] .brandName{font-size:max(17px,1.8vw)}}
+@media(max-width:720px){
+ .header[data-tone="daylight"] .inner{height:19vw;gap:1vw}
+ .header[data-tone="daylight"] .brand{gap:1.7vw;min-width:0}
+ .header[data-tone="daylight"] .brandName{font-size:4.08vw;display:block}.header[data-tone="daylight"] .logo{width:11.55vw}
+ .header[data-tone="daylight"] .actions{gap:2vw}
+ :global(html) .header[data-tone="daylight"] .actions>.cta{font-size:max(12px,3.16vw);height:10.25vw;padding:0 1.45vw 0 3.3vw;gap:2vw}
+ .header[data-tone="daylight"] .cta i{width:7.1vw}.header[data-tone="daylight"] .cta svg{width:4.2vw;height:4.2vw}
+ .header[data-tone="daylight"] .menu{width:9vw;min-width:0;padding:0}
+}
+@media(max-width:365px){.header[data-tone="daylight"] .brandName{font-size:3.85vw}.header[data-tone="daylight"] .cta i{display:none}:global(html) .header[data-tone="daylight"] .actions>.cta{padding:0 3vw;height:36px}}

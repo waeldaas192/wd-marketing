@@ -36,3 +36,29 @@
 .cookieSettings:hover { text-decoration: underline; }
 .cookieSettings:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .address { margin-top: 4px; color: var(--muted); font-size: var(--type-small); font-style: normal; line-height: 1.6; }
+
+.signature {display:none}
+:global(body:has([data-home-page])) footer.footer {padding:0;background:#fffeff;border:none;overflow:clip}
+:global(body:has([data-home-page])) .standard{display:none}
+:global(body:has([data-home-page])) .signature{
+  position:relative;color:white;display:grid;grid-template-columns:54.5% 17.6% 1fr auto;
+  background:linear-gradient(111deg,#160d1a,#240e22 54%,#460b36);padding:4.4vw 5.25vw 2.2vw;
+  gap:2.6vw 0;border-radius:2.5vw 2.5vw 0 0;font-size:max(16px,1.25vw);line-height:1.35
+}
+.signature a,.signature button{color:white;font-weight:500;display:flex;align-items:center;width:fit-content;gap:.5em}
+.signature :is(a,button,summary):hover{color:#ffb6d7;text-underline-offset:.3em;text-decoration:underline}
+.signature nav,.direct{display:flex;align-items:flex-start;flex-direction:column;gap:.72vw}
+.signature nav span{font-size:max(12px,.91vw);color:#ebcfe7;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.6vw}
+.signature .direct a:first-child{font-size:2.94vw;letter-spacing:-.043em;margin-bottom:1vw;line-height:1.24}
+.signature .direct a:nth-child(2){font-size:max(19px,1.6vw)}.direct span{color:#e4cfe0}
+.signature .back{justify-content:center;border:1px solid #ffffff80;width:max(45px,4.36vw);height:max(45px,4.36vw);border-radius:50%;transform:rotate(-90deg)}
+.directory,.legalRow{grid-column:1/-1}
+.directory summary{cursor:pointer;width:fit-content;font-size:max(15px,1.12vw)}
+.directory nav{margin-block:1.4em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em}
+.directory p{color:#e4cfe0}.legalRow{display:flex;align-items:center;border-top:1px solid #ffffff40;padding-top:2.1vw;gap:2vw;font-size:max(13px,1.04vw)}
+.legalRow span{margin-right:auto}.signature .pref{background:none;border:0;color:white;padding:0;font-size:inherit}
+@media(max-width:720px){
+ :global(body:has([data-home-page])) .signature{padding:11vw 6vw 8vw;grid-template-columns:1fr 1fr auto;gap:8vw 0;border-radius:7vw 7vw 0 0}
+ .direct{grid-column:1/-1}.signature nav,.direct{gap:3vw}.signature .direct a:first-child{font-size:6.4vw}.signature .direct a:first-child svg{width:5vw}
+ .legalRow{flex-wrap:wrap;gap:3vw 4vw;padding-top:5vw}.legalRow span{width:100%}.directory nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
