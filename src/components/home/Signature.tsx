@@ -104,8 +104,8 @@ export function SignatureWork(){
         <div className="sg-description">
           <div className="sg-label">{item.label}</div>
           <h2 id="sg-project-name">{item.name}</h2><p>{item.story}</p>
-          <div className="sg-actions"><Link className="sg-textLink" href={"/work/"+item.slug}><i className="sg-round"><Arrow/></i><span>Full project</span></Link>
-          <Link className="sg-outline" href={"/contact?service="+item.service}>Discuss a similar project</Link></div>
+          <div className="sg-actions"><a className="sg-textLink" href={"/work/"+item.slug} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}><i className="sg-round"><Arrow/></i><span>Full project</span></a>
+          <a className="sg-outline" href={"/contact?service="+item.service} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}>Discuss a similar project</a></div>
         </div>
       </div>
     </dialog>
@@ -164,7 +164,7 @@ export function SignatureClose(){
         <div className="sg-choices" role="group" aria-label="Select one service">
           {choices.map(([id,name])=><button key={id} type="button" aria-pressed={service===id} onClick={()=>setService(id)}>{name}</button>)}
         </div>
-        <Link className="sg-cta" href={"/contact?service="+service}>Continue to the form <i><Arrow/></i></Link>
+        <a className="sg-cta" href={"/contact?service="+service} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}>Continue to the form <i><Arrow/></i></a>
       </div>
     </dialog>
   </section>;
