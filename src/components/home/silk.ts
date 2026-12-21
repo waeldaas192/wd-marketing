@@ -6,18 +6,13 @@
 const {sin,cos,PI,abs,sqrt,min,max,floor,round,exp}=Math,clamp=(x:number)=>min(1,max(0,x))
 type Station=number[]
 type Ribbon={frame:[number,number],track:Station[],m?:number}
-// Open fold: a glossy fold held to the right edge; on desktop a fine return threads the gap between the headline's
-// lines (y≈403 in the 1440×900 frame) and tapers out under "Be the". On phones the fold sits below "call.".
+// Use the horizontal frame at both sizes. The ribbon has its own space next to the heading.
 // Regenerate the silk-fold-*.webp posters whenever these change.
-const ribbon:{wide:Ribbon,narrow:Ribbon}={
+const ribbon:{wide:Ribbon}={
  wide:{frame:[1440,900],track:[
   [1640,250,-40,-20,64,.1],[1470,250,-10,15,70,.2],[1310,300,40,55,76,.5],[1200,410,90,110,70,.85],[1215,560,60,170,60,.6],
   [1325,630,-30,232,54,.3],[1415,545,-90,282,46,.1],[1365,440,-70,330,32,.4,.5],[1215,408,-90,356,16,.7,.18],
   [1040,404,-100,366,8,.5,.1],[820,403,-100,372,5,.3,.08],[620,403,-100,378,3.2,.45,.08],[470,403,-100,382,1.4,.6,.08],[400,403,-100,384,.2,.5,.08]
- ]},
- narrow:{frame:[390,810],m:.34,track:[
-  [480,372,-40,-10,38,.1],[385,385,20,30,40,.3],[295,418,80,80,38,.7],[252,478,60,140,32,.85],
-  [300,520,-20,200,28,.5],[362,490,-60,250,24,.2],[305,466,-40,300,18,.4],[190,474,-70,335,12,.7],[80,482,-80,355,7,.5],[0,488,-80,368,3.5,.4],[-60,490,-80,374,2,.3]
  ]}
 }
 
@@ -95,7 +90,7 @@ const TAU=.42 // s — matches the old 0.09-per-draw smoothing at 25 draws/s, no
 /** Draw the matching front and rear surfaces. Step down to a lighter mesh, then fall back to the posters, on slow or unsupported GPUs. */
 export function animateSilk(host:HTMLElement){
  const back=host.querySelector<HTMLElement>(".sg-back")!,front=host.querySelector<HTMLElement>(".sg-front")!
- const media=window.matchMedia("(max-width:720px)")
+ const area=host.parentElement??host
  let raf=0,clock=0,last=-1,px=0,dx=0,visible=true,closed=false,slow=0,density=FULL,scale=1
  const move=(e:PointerEvent)=>{if(e.pointerType==="mouse")px=clamp(e.clientX/window.innerWidth)*2-1}
  const reset=()=>{px=0}
@@ -106,13 +101,13 @@ export function animateSilk(host:HTMLElement){
   if(closed)return
   closed=true;cancelAnimationFrame(raf);observer.disconnect()
   document.removeEventListener("visibilitychange",resume)
-  host.removeEventListener("pointermove",move);host.removeEventListener("pointerleave",reset)
+  area.removeEventListener("pointermove",move);area.removeEventListener("pointerleave",reset)
   host.style.removeProperty("--sg-scroll")
   for(const parent of [front,back]){parent.classList.remove("sg-live");parent.querySelector("canvas")?.remove()}
  }
  let rear:ReturnType<typeof gpu>,above:ReturnType<typeof gpu>
  function render(t:number,phase:number){
-  const rect=host.getBoundingClientRect(),cfg=media.matches?ribbon.narrow:ribbon.wide,[w,h]=cfg.frame
+  const rect=host.getBoundingClientRect(),cfg=ribbon.wide,[w,h]=cfg.frame
   const shape=mesh(cfg.track,cfg.m??1,t,phase,density)
   rear.draw(shape,w,h,rect.width,scale);above.draw(shape,w,h,rect.width,scale)
  }
@@ -132,7 +127,7 @@ export function animateSilk(host:HTMLElement){
  }
  try{
   rear=gpu(back,false,stop);above=gpu(front,true,stop)
-  observer.observe(host);host.addEventListener("pointermove",move,{passive:true});host.addEventListener("pointerleave",reset)
+  observer.observe(host);area.addEventListener("pointermove",move,{passive:true});area.addEventListener("pointerleave",reset)
   document.addEventListener("visibilitychange",resume);schedule()
  }catch{stop()}
  return stop

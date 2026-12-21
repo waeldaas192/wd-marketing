@@ -17,7 +17,6 @@ function SilkLayer({front=false}:{front?: boolean}) {
   const layer=front?"front":"back";
   return <div aria-hidden="true" data-hero-stone="hero" className={front?"sg-art sg-front":"sg-art sg-back"}>
     <picture data-vein="">
-      <source media="(max-width:720px)" srcSet={`/images/signature/silk-fold-narrow-${layer}.webp`}/>
       <img src={`/images/signature/silk-fold-wide-${layer}.webp`} width="2160" height="1350" alt="" fetchPriority="high"/>
     </picture>
   </div>;
@@ -25,7 +24,7 @@ function SilkLayer({front=false}:{front?: boolean}) {
 
 export function SignatureHero() {
   const {paused,enabled,reduced}=useMotionPreference();
-  const host=useRef<HTMLElement>(null);
+  const host=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const section=host.current;
     if(!section||!enabled)return;
@@ -36,20 +35,24 @@ export function SignatureHero() {
     }).catch(()=>{/* Static responsive layers stay visible if graphics are unavailable. */});
     return ()=>{stopped=true;dispose?.()};
   },[enabled]);
-  return <section ref={host} className="sg-hero" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
-    <SilkLayer/>
-    <div className="sg-label sg-kicker"><Mark/>Digital marketing agency <span>London<b>, UK</b></span></div>
-    <h1 id="home-title" className="sg-headline" data-display>
-      <span className="sg-line">Be the<br className="sg-br"/> one</span>{" "}
-      <span className="sg-line sg-l2">they<br className="sg-br"/> call.</span>
-    </h1>
-    <SilkLayer front/>
-    <div className="sg-lead">
-      <p>Web design, SEO and paid advertising for UK service businesses that want more enquiries.</p>
-      <a className="sg-textLink" href="#work"><i className="sg-round sg-down"><Arrow/></i><span>Explore our work</span></a>
+  return <section className="sg-hero" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
+    <div ref={host} className="sg-sculpture" aria-hidden="true">
+      <SilkLayer/><SilkLayer front/>
+    </div>
+    <div className="sg-mast">
+      <div>
+        <div className="sg-kicker"><span/>Independent digital studio <b>London, UK</b></div>
+        <h1 id="home-title" className="sg-headline" data-display>
+          <span>Be the one</span>{" "}<span>they call<em>.</em></span>
+        </h1>
+      </div>
+      <div className="sg-lead">
+        <p>Web design, SEO and paid advertising for UK service businesses, led by <span>Wael Al-Daas.</span></p>
+        <a className="sg-textLink" href="#work"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
+      </div>
     </div>
     <div className="sg-controls">
-      <span className="sg-narrow">WD &nbsp; / &nbsp; LONDON</span>
+      <h2 id="work-heading"><span>Selected work</span></h2><i aria-hidden="true"/>
       <button type="button" className="sg-pause" aria-pressed={paused} title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"} aria-label={paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
         <Icon name={paused?"play":"pause"}/>
       </button>
@@ -58,10 +61,10 @@ export function SignatureHero() {
 }
 
 const projects=[
-  {key:"stone",slug:"stone-pro-worktops",type:"Websites",name:"Stone Pro Worktops",label:"Website / Product catalogue",photo:"stone-pro/stone-pro-worktops-website-desktop.webp",alt:"Stone Pro worktop catalogue and quotation request",story:"Choosing a worktop starts with colour and material. Visitors can browse the catalogue, compare options and request a quote for their kitchen.",service:"website"},
-  {key:"bunyan",slug:"bunyan-london",type:"Websites",name:"Bunyan London",label:"Website / Project enquiries",photo:"bunyan-london/bunyan-london-construction-website-mockup.webp",alt:"Bunyan London’s construction website on desktop and mobile",story:"A homeowner planning a build needs to know who covers their area and how to get a quote. Bunyan’s homepage puts the building services next to an enquiry form that asks about the project and postcode.",service:"website"},
-  {key:"classic",slug:"classic-kitchens-bathrooms-crm",type:"Systems",name:"Classic Kitchens & Bathrooms",label:"CRM / Sales pipeline · Demo data",photo:"classic-kitchens-bathrooms/classic-crm-pipeline.webp",alt:"Sales pipeline for kitchen projects with demonstration data",story:"A kitchen enquiry can involve several conversations before a quote. The team can see the stage of each enquiry and decide who needs a follow-up. The screen shows demonstration data.",service:"help"},
-  {key:"exp",slug:"exp-auto-parts",type:"E-commerce",name:"EXP Auto Parts",label:"E-commerce / Parts search",photo:"exp-auto-parts/exp-auto-parts-ecommerce-desktop.webp",alt:"EXP Auto Parts vehicle search",story:"Customers need a part that fits their car. The store starts with the vehicle, so shoppers can narrow the catalogue by make and model before exploring parts.",service:"ecommerce"}
+  {key:"stone",slug:"stone-pro-worktops",type:"Websites",name:"Stone Pro Worktops",label:"Web design & product catalogue",note:"From a stone sample to a kitchen quote.",photo:"stone-pro/stone-pro-worktops-website-desktop.webp",alt:"Stone Pro worktop catalogue and quotation request",story:"Choosing a worktop starts with colour and material. Visitors can browse the catalogue, compare options and request a quote for their kitchen.",service:"website"},
+  {key:"bunyan",slug:"bunyan-london",type:"Websites",name:"Bunyan London",label:"Web design & enquiries",note:"A first conversation about a London home.",photo:"bunyan-london/bunyan-london-construction-website-mockup.webp",alt:"Bunyan London’s construction website on desktop and mobile",story:"A homeowner planning a build needs to know who covers their area and how to get a quote. Bunyan’s homepage puts the building services next to an enquiry form that asks about the project and postcode.",service:"website"},
+  {key:"classic",slug:"classic-kitchens-bathrooms-crm",type:"Systems",name:"Classic Kitchens & Bathrooms",label:"Sales CRM · Demo data",note:"See which kitchen quotes need a follow-up.",photo:"classic-kitchens-bathrooms/classic-crm-pipeline.webp",alt:"Sales pipeline for kitchen projects with demonstration data",story:"A kitchen enquiry can involve several conversations before a quote. The team can see the stage of each enquiry and decide who needs a follow-up. The screen shows demonstration data.",service:"help"},
+  {key:"exp",slug:"exp-auto-parts",type:"E-commerce",name:"EXP Auto Parts",label:"E-commerce & parts search",note:"Find the right part by make and model.",photo:"exp-auto-parts/exp-auto-parts-ecommerce-desktop.webp",alt:"EXP Auto Parts vehicle search",story:"Customers need a part that fits their car. The store starts with the vehicle, so shoppers can narrow the catalogue by make and model before exploring parts.",service:"ecommerce"}
 ];
 const filters=["All work","Websites","Systems","E-commerce"];
 function ordinaryClick(e:MouseEvent){return !e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
@@ -71,27 +74,31 @@ export function SignatureWork(){
   const dialog=useRef<HTMLDialogElement>(null);
   const current=projects.filter(p=>filter===filters[0]||p.type===filter);
   return <section id="work" className="sg-work" data-cta-position="case_study" aria-labelledby="work-heading">
-    <div className="sg-workIntro" data-reveal="">
-      <div><h2 data-display id="work-heading"><span>Selected work.</span></h2>
-        <p>From choosing a worktop to following up a kitchen quote, see what each business needed its website or software to do.</p>
-      </div>
-      <div className="sg-filters" role="group" aria-label="Filter projects">{filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+    <div className="sg-filters" role="group" aria-label="Filter projects">
+      {filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}
     </div>
     <div className="sr-only" role="status">{current.length} {current.length===1?"project":"projects"}</div>
-    <div className={"sg-gallery"+(current.length===1?" sg-single":"")}>
-    {current.map((p,i)=><a key={p.slug} className="sg-card" href={"/work/"+p.slug} aria-haspopup="dialog" data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>{
+    <div className="sg-gallery" data-count={current.length}>
+    {current.map((p,i)=><a key={p.slug} className="sg-card" data-case={p.key} href={"/work/"+p.slug} aria-haspopup="dialog" data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>{
       if(!ordinaryClick(e)||!dialog.current?.showModal)return;
       e.preventDefault();select(p);dialog.current.showModal();dialog.current.scrollTop=0;
     }}>
       <span className="sg-image" data-project={p.key}>
-        <img alt="" className="sg-bg" loading="lazy" decoding="async" srcSet={"/images/studio/"+p.key+"-small.webp 600w, /images/studio/"+p.key+".webp 1440w"} sizes="(max-width: 720px) 90vw, 43vw" src={"/images/studio/"+p.key+".webp"} width="1440" height="956"/>
-        <img className="sg-preview" loading="lazy" src={"/images/projects/"+p.photo} alt=""/>
-        
+        <img alt="" className="sg-bg" loading={i===0?"eager":"lazy"} decoding="async" srcSet={"/images/studio/"+p.key+"-small.webp 600w, /images/studio/"+p.key+".webp 1440w"} sizes={i===0?"92vw":"(max-width: 760px) 90vw, 30vw"} src={"/images/studio/"+p.key+".webp"} width="1440" height="956"/>
+        {i===0 && <span className="sg-device">
+          <img className="sg-screen" src={"/images/projects/"+p.photo} alt="" decoding="async"/>
+          {p.key==="stone" && <img className="sg-handset" src="/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp" alt="" width="390" height="844"/>}
+        </span>}
       </span>
-      <span className="sg-meta"><span><b>{p.name}</b><small>{p.label}</small></span><i className="sg-round"><Arrow/></i></span>
+      <span className="sg-meta">
+        <span className="sg-caption"><small>{p.label}</small><b>{p.name}</b>
+          {i===0 && <span className="sg-caseNote">{p.note}</span>}
+        </span>
+        <span className="sg-openCase">{i===0 && <span>View project</span>}<Arrow/></span>
+      </span>
     </a>)}
     </div>
-    <div className="sg-all"><Link className="sg-textLink" href="/work"><i className="sg-round"><Arrow/></i><span>View all projects</span></Link></div>
+    <div className="sg-all"><Link className="sg-textLink" href="/work"><span>View all projects</span><Arrow/></Link></div>
     <dialog className="sg-dialog" ref={dialog} aria-labelledby="sg-project-name" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
       <div><button type="button" className="sg-close sg-round" onClick={()=>dialog.current?.close()} aria-label="Close project"><svg className="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         <img className="sg-detail" loading="lazy" alt={item.alt} src={"/images/projects/"+item.photo}/>
@@ -133,9 +140,10 @@ export function SignatureServices(){
   const [open,setOpen]=useState(0);
   return <section className="sg-services" id="services" aria-labelledby="sg-services-title">
     <div className="sg-intro" data-reveal="">
-      <h2 id="sg-services-title" data-display><span>What we do.</span></h2>
-      <p>Start with the part of your business that needs attention. I handle the website, search, ads and tracking myself.</p>
-      <a href="#about" className="sg-textLink"><i className="sg-round sg-down"><Arrow/></i><span>Meet Wael</span></a>
+      <span className="sg-sectionTag">Services</span>
+      <h2 id="sg-services-title" data-display><span>How I can help.</span></h2>
+      <p>You can start with one service. I’ll show you where customers find you, what they see and how they get in touch.</p>
+      <a href="#about" className="sg-textLink"><span>Meet Wael</span><i className="sg-down"><Arrow/></i></a>
     </div>
     <div className="sg-rows" data-reveal="">{rows.map((r,i)=>{
       const expanded=open===i;
@@ -172,7 +180,7 @@ export function SignatureClose(){
   },[]);
   return <section id="start-a-project" className="sg-end" data-cta-position="closing" aria-labelledby="sg-talk">
     <div className="sg-endArt" aria-hidden="true"><img src="/images/signature/silk-footer.webp" alt="" width="2160" height="1350" loading="lazy"/></div>
-    
+
     <h2 id="sg-talk" data-display data-reveal=""><span>Let’s talk.</span></h2>
     <p>Which jobs would you like more of?</p>
     <button type="button" aria-haspopup="dialog" aria-describedby="enquiry-next" className="sg-cta" onClick={()=>{setPosition("closing");setService("help");dialog.current?.showModal()}}>Start a project <i><Arrow/></i></button>

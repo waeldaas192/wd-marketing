@@ -57,5 +57,9 @@
 @media(max-width:520px){
   :global(body:has([data-home-page])) .banner .actions{gap:4px}
   :global(body:has([data-home-page])) .banner .actions button{padding-inline:6px}
+  :global(body:has([data-home-page])) .banner{padding-block:10px max(10px,env(safe-area-inset-bottom))}
+  :global(body:has([data-home-page])) .banner p{font-size:.875rem;line-height:1.36}
+  :global(body:has([data-home-page])) .banner .actions button{font-size:.8125rem}
   :global(body:has([data-home-page])) .banner .choice{flex:1 1 7rem}
+  :global(body:has([data-home-page])) .banner .settings{flex:0 1 auto}
 }
