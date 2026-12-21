@@ -96,7 +96,7 @@ async function heroClearance(page, width) {
         const bottom = Math.max(...[link,...link.children].map(el=>el.getBoundingClientRect().bottom));
         gaps.push(controls.getBoundingClientRect().top - bottom);
       }
-      return {width, min: Math.min(...gaps), max: Math.max(...gaps),
+      return {width:window.innerWidth, min: Math.min(...gaps), max: Math.max(...gaps),
         contained: controls.getBoundingClientRect().bottom <= hero.getBoundingClientRect().bottom};
     } finally {
       hero.style.setProperty('--sg-scroll', previous);
