@@ -219,17 +219,6 @@ async function axe(page,label) {
         } finally {
           await review.close();
         }
-        // Review the two public homepage captures in this draft.
-        if (process.env.GITHUB_HEAD_REF === 'design/wd-studio-work-20261221') {
-          const sharp = require('sharp');
-          for (const key of ['mast','page']) {
-            const source=sharp(path.join(out,'studio-'+width+'.jpg'));
-            const view=key==='mast' ? source.extract({left:0,top:0,width,height:width===390?1060:1230}) : source.resize({width:width===390?295:620});
-            const shot=await view.webp({quality:key==='mast'?91:77}).toBuffer();
-            const chunks=shot.toString('base64').match(/.{1,3600}/g);
-            chunks.forEach((piece,i)=>console.log('WDVIEW-'+width+'-'+key+'-'+i+'-'+chunks.length+' '+piece));
-          }
-        }
       }
       if (width===390 || width===1440) await axe(page,`home-${width}`);
     }
