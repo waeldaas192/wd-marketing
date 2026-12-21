@@ -13,11 +13,11 @@ function Mark() {
   return <svg className="sg-icon" aria-hidden="true" viewBox="0 0 20 14"><path strokeWidth="3.2" d="m2 2 5 10M9 5l3.5 7M13 2l5 10"/></svg>;
 }
 function SilkLayer({front=false}:{front?: boolean}) {
-  const i=front?1:0;
+  const layer=front?"front":"back";
   return <div aria-hidden="true" data-hero-stone="hero" className={front?"sg-art sg-front":"sg-art sg-back"}>
     <picture data-vein="">
-      <source media="(max-width:720px)" srcSet={`/images/signature/silk-3${i}.webp`}/>
-      <img src={`/images/signature/silk-0${i}.webp`} width="2160" height="1350" alt="" fetchPriority="high"/>
+      <source media="(max-width:720px)" srcSet={`/images/signature/silk-fold-narrow-${layer}.webp`}/>
+      <img src={`/images/signature/silk-fold-wide-${layer}.webp`} width="2160" height="1350" alt="" fetchPriority="high"/>
     </picture>
   </div>;
 }
@@ -38,21 +38,13 @@ export function SignatureHero() {
   return <section ref={host} className="sg-hero" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
     <SilkLayer/>
     <div className="sg-label sg-kicker"><Mark/>Digital marketing agency <span>London<b>, UK</b></span></div>
-    <h1 id="home-title" className="sg-art sg-title" aria-label="Be the one they call.">
-      <svg className="sg-wide" viewBox="0 0 1440 900" aria-hidden="true">
-        <text x="108" y="377" fontSize="199" letterSpacing="-13" textLength="894" lengthAdjust="spacingAndGlyphs">Be the one</text>{" "}
-        <text x="457" y="554" fontSize="201" letterSpacing="-13" textLength="352" lengthAdjust="spacingAndGlyphs">they</text>{" "}
-        <text className="sg-script" x="856" y="554" fontSize="218" letterSpacing="-13" textLength="343" lengthAdjust="spacingAndGlyphs">call.</text>
-      </svg>
-      <svg className="sg-narrow" viewBox="0 0 390 810" aria-hidden="true">
-        <text x="24" y="229" fontSize="100" letterSpacing="-6" textLength="269" lengthAdjust="spacingAndGlyphs">Be the</text>{" "}
-        <text x="22" y="311" fontSize="94" letterSpacing="-6" textLength="350" lengthAdjust="spacingAndGlyphs">one they</text>{" "}
-        <text className="sg-script" x="102" y="403" fontSize="120" letterSpacing="-6" textLength="180" lengthAdjust="spacingAndGlyphs">call.</text>
-      </svg>
+    <h1 id="home-title" className="sg-headline" data-display>
+      <span className="sg-line">Be the<br className="sg-br"/> one</span>{" "}
+      <span className="sg-line sg-l2">they<br className="sg-br"/> call.</span>
     </h1>
     <SilkLayer front/>
     <div className="sg-lead">
-      <p>Web design, SEO and paid advertising for UK<br className="sg-wide"/> service businesses that want more enquiries.</p>
+      <p>Web design, SEO and paid advertising for UK service businesses that want more enquiries.</p>
       <a className="sg-textLink" href="#work"><i className="sg-round sg-down"><Arrow/></i><span>Explore our work</span></a>
     </div>
     <div className="sg-controls">
