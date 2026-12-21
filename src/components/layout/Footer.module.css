@@ -80,3 +80,10 @@
   .legalRow{gap:4px 15px;font-size:.875rem}
   .directory nav{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+:global(body:has([data-home-page])) .signature{
+ background:var(--studio-dark);--wd-head:var(--font-body),Arial,sans-serif;
+}
+.signature>nav>span{font-weight:600;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#ffc0da}
+.signature .addressLink{font-size:clamp(1.25rem,2.2vw,2.25rem);letter-spacing:-.045em}
+@media(max-width:580px){.signature .addressLink{font-size:clamp(1.05rem,5.8vw,1.7rem)}}

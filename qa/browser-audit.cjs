@@ -189,6 +189,38 @@ async function axe(page,label) {
       await page.evaluate(async () => { for (let y=0;y<document.body.scrollHeight;y+=700) { window.scrollTo(0,y); await new Promise(r=>setTimeout(r,100)); } window.scrollTo(0,0); });
       report.viewports.push({label:`home-${width}`, ...await layout(page,`home-${width}`)});
       await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
+      if (width === 390 || width === 1440) {
+        const measurements = await page.evaluate(() => {
+          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const heading = box('.sg-headline');
+          const action = box('.sg-lead .sg-textLink');
+          const controls = box('.sg-controls');
+          const project = box('.sg-card:first-child');
+          const title = box('.sg-card:first-child .sg-meta');
+          const view = box('.sg-device');
+          const phone = box('.sg-handset');
+          return { width:innerWidth, projectTop:Math.round(project.top), clearance:Math.round(controls.top-action.bottom),
+            aligned:Math.abs(project.left-controls.left)<2 && Math.abs(heading.left-project.left)<9,
+            separate: title.bottom <= view.top || title.right <= view.left,
+            contained:phone.right<=project.right && phone.bottom<=project.bottom };
+        });
+        console.log('Work layout',JSON.stringify(measurements));
+        check(measurements.aligned && measurements.separate && measurements.contained, 'Featured project layout at '+width+'px');
+        check(measurements.clearance >= 24 && measurements.projectTop < 830, 'Opening composition at '+width+'px');
+        await page.screenshot({path:path.join(out,'studio-'+width+'.jpg'),type:'jpeg',quality:90,fullPage:true,clip:{x:0,y:0,width,height:width===390?1150:1240}});
+        // Draft-only review copies of the public homepage, removed after visual sign-off.
+        if (process.env.GITHUB_HEAD_REF === 'design/wd-studio-work-20261221') {
+          const sharp = require('sharp');
+          for (const [key,file,res] of [
+            ['mast','studio-'+width+'.jpg',Math.min(1220,width)],
+            ['page','home-'+width+'.png',width===390?295:620]
+          ]) {
+            const shot=await sharp(path.join(out,file)).resize({width:res}).webp({quality:key==='mast'?88:70}).toBuffer();
+            const chunks=shot.toString('base64').match(/.{1,3600}/g);
+            chunks.forEach((piece,i)=>console.log('WDVIEW-'+width+'-'+key+'-'+i+'-'+chunks.length+' '+piece));
+          }
+        }
+      }
       if (width===390 || width===1440) await axe(page,`home-${width}`);
     }
     for (const width of [709,710,720]) {
@@ -393,7 +425,6 @@ async function axe(page,label) {
       await page.screenshot({path:path.join(out,`${label}.png`),fullPage:true});
       report.interactions.push(`${label}: Local SEO route, images loaded, accessible structure, no horizontal overflow`);
     }
-
 
     for (const [width,label] of [[390,'meta-ads-mobile'],[1440,'meta-ads-desktop']]) {
       await page.setViewportSize({width,height:width===390?844:1000});

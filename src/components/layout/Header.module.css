@@ -79,7 +79,6 @@
 @keyframes linkRise { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .link:hover,.link:active,.cta:hover,.cta:active,.motion:hover,.motion:active,.menu:hover,.menu:active,.serviceCard:hover,.serviceCard:active { transform: none; } .menuGlyph i { transition: none; } }\n:global(html[data-motion="paused"]) .link,:global(html[data-motion="paused"]) .cta,:global(html[data-motion="paused"]) .motion,:global(html[data-motion="paused"]) .menu,:global(html[data-motion="paused"]) .serviceCard,:global(html[data-motion="paused"]) .menuGlyph i { transition: none; }
 
-
 /* Dark colour-scheme layer for the shared navigation. */
 :global(html[data-color-scheme="dark"]) .header {
   background: #0f131de8;
@@ -223,3 +222,32 @@
 :global(html[data-color-scheme=dark]) .mobileLinks details[open] summary :global(.wd-disclosure-mark){
   color:#21101c;background:#ffc1e2;border-color:#ffc1e2;
 }
+
+/* Match the mark and navigation to the page margins. */
+:global(html) .header[data-tone="daylight"] .inner{
+ height:var(--studio-nav,84px);border-bottom:1px solid #21161a29
+}
+.header[data-tone="daylight"] .brandName{
+ font-family:var(--font-body),Arial,sans-serif;font-weight:700;letter-spacing:-.046em;
+ font-size:clamp(18px,1.58vw,26px)
+}
+.header[data-tone="daylight"] .logo{width:clamp(43px,3.8vw,64px)}
+:global(html) .header[data-tone="daylight"] .link{font-size:clamp(15px,1.15vw,18px)}
+:global(html) .header[data-tone="daylight"] .actions>.cta{
+ background:#241b21;padding:0 7px 0 20px;gap:15px;height:clamp(46px,3.62vw,56px);
+ font-size:clamp(15px,1.13vw,18px);color:white;transition:background .3s
+}
+.header[data-tone="daylight"] .cta i{width:clamp(32px,2.58vw,42px);color:#241b21;background:#faf9f6}
+:global(html) .header[data-tone="daylight"] .actions>.cta:hover{background:#8a1249}
+@media(max-width:760px){
+ .header[data-tone="daylight"] .logo{width:clamp(36px,10.7vw,52px)}
+ .header[data-tone="daylight"] .brandName{font-size:clamp(14px,4.05vw,20px)}
+ :global(html) .header[data-tone="daylight"] .actions>.cta{padding:0 7px 0 14px;gap:8px;height:44px;font-size:clamp(13px,3.4vw,16px)}
+ .header[data-tone="daylight"] .cta i{width:28px}
+ .header[data-tone="daylight"] .cta svg{width:16px;height:16px}
+}
+@media(max-width:400px){
+ .header[data-tone="daylight"] .cta i{display:none}
+ :global(html) .header[data-tone="daylight"] .actions>.cta{padding:0 13px}
+}
+@media(max-width:354px){.header[data-tone="daylight"] .brandName strong{display:none}.header[data-tone="daylight"] .brandName{font-size:13px}}

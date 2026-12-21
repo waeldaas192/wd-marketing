@@ -82,8 +82,8 @@ export function HomeJourney() {
   return <section id="journey" className={styles.journey} aria-labelledby="journey-heading">
     <div className={`container ${styles.journeyGrid}`}>
       <div className={styles.journeyCopy} {...reveal(0)}>
-        <h2 id="journey-heading" className={styles.display} data-display><span>From search to enquiry.</span></h2>
-        <p>Imagine a homeowner looking for a quartz worktop. Follow their search through to a quote, then see how you could trace the job back to the original enquiry.</p>
+        <h2 id="journey-heading" className={styles.display} data-display><span>How a search becomes a job.</span></h2>
+        <p>A homeowner types “white quartz worktops” into Google. Follow the steps from that search to a quote, then see how the supplier can trace a booked job back to the ad.</p>
         <Link className={styles.underline} href="/work/stone-pro-worktops">Explore the Stone Pro website <ArrowIcon direction="up-right"/></Link>
       </div>
       <div id="process" className={styles.engine} {...reveal(1)}><GrowthEngine/></div>
@@ -93,14 +93,15 @@ export function HomeJourney() {
 
 export function HomeSectors() {
   return <section className={styles.sectors} aria-labelledby="sectors-heading">
-    <div className={`container ${styles.sectorsGrid}`}>
-      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}><span>Who I work with.</span></h2>
-      <dl className={styles.sectorList} {...reveal(1)}>
-        <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Choosing a slab is visual. A colour gallery lets customers shortlist finishes before they send dimensions for a quote.</dd></div>
-        <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, and <Link href="/industries/flooring-stone-restoration">floor restoration</Link> all rely on local trust. Show nearby work and make the first call easy on a phone.</dd></div>
-        <div><dt><Link href="/work/exp-auto-parts">Parts and ecommerce</Link></dt><dd>For EXP Auto Parts, the first question is which car you drive. The catalogue helps buyers narrow the options by make and model.</dd></div>
-      </dl>
-    </div>
+    <h2 id="sectors-heading">Industries</h2>
+    <nav aria-label="Industry experience">
+      <Link href="/industries/stone-worktops">Stone &amp; worktops</Link>
+      <Link href="/industries/construction">Construction</Link>
+      <Link href="/industries/kitchens-bathrooms">Kitchens &amp; bathrooms</Link>
+      <Link href="/industries/roofing">Roofing</Link>
+      <Link href="/industries/flooring-stone-restoration">Floor restoration</Link>
+      <Link href="/industries/trades">Local trades</Link>
+    </nav>
   </section>;
 }
 
@@ -113,9 +114,9 @@ export function HomeFounder() {
         <figcaption><strong>Wael Al-Daas</strong><span>Founder, WD Marketing, London</span></figcaption>
       </figure>
       <div className={styles.founderCopy} {...reveal(1)}>
-        <h2 id="founder-heading" className={styles.display} data-display><span>Work directly with Wael.</span></h2>
-        <p>When we review a campaign, I want to know what happened after the phone rang. Did the customer need a service you offer? Did the job reach the quoting stage? Those answers shape what I change next.</p>
-        <p>I’m based in Greenford, West London. You speak to me from the first conversation through to launch and reporting.</p>
+        <h2 id="founder-heading" className={styles.display} data-display><span>One person from brief to launch.</span></h2>
+        <p>I’m Wael Al-Daas. From my studio in West London, I design your website, manage your campaigns and review the enquiries with you.</p>
+        <p>Which calls led to a quote? Which quotes turned into work? That’s how we decide where to spend your next pound.</p>
         <Link href="/about" className={styles.underline}>More about how I work <ArrowIcon/></Link>
       </div>
     </div>
@@ -131,7 +132,7 @@ export function HomeFAQ() {
   return <section id="faq" className={styles.faq} aria-labelledby="faq-heading" data-faq-section>
     <div className={`container ${styles.faqGrid}`}>
       <div className={styles.faqAside} {...reveal(0)}>
-        <h2 id="faq-heading" className={styles.display} data-display><span>Project questions.</span></h2>
+        <h2 id="faq-heading" className={styles.display} data-display><span>Before we start.</span></h2>
         <Link href="/pricing" className={styles.underline}>Compare services and prices <ArrowIcon/></Link><p>Have a different question? <Link href="/contact">Ask it in the enquiry form.</Link></p>
 
       </div>
