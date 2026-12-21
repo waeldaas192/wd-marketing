@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { toggleMotionPreference, useMotionPreference } from "@/lib/motion-preferences";
 import { Icon } from "@/components/ui/Icons";
+import { LibraryIcon } from "@/components/ui/LibraryIcon";
 import "./signature.css";
 
 function Arrow() {
@@ -71,32 +72,33 @@ export function SignatureWork(){
   const current=projects.filter(p=>filter===filters[0]||p.type===filter);
   return <section id="work" className="sg-work" data-cta-position="case_study" aria-labelledby="work-heading">
     <div className="sg-workIntro" data-reveal="">
-      <div><div className="sg-label"><Mark/>Portfolio</div>
-      <h2 data-display id="work-heading"><span>Selected <em>work.</em></span></h2></div>
+      <div><h2 data-display id="work-heading"><span>Selected work.</span></h2>
+        <p>From choosing a worktop to following up a kitchen quote, see what each business needed its website or software to do.</p>
+      </div>
       <div className="sg-filters" role="group" aria-label="Filter projects">{filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
     </div>
     <div className="sr-only" role="status">{current.length} {current.length===1?"project":"projects"}</div>
     <div className={"sg-gallery"+(current.length===1?" sg-single":"")}>
-    {current.map((p,i)=><a key={p.slug} className="sg-card" href={"/work/"+p.slug} aria-haspopup="dialog" aria-label={"View "+p.name+" project"} data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>{
+    {current.map((p,i)=><a key={p.slug} className="sg-card" href={"/work/"+p.slug} aria-haspopup="dialog" data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>{
       if(!ordinaryClick(e)||!dialog.current?.showModal)return;
       e.preventDefault();select(p);dialog.current.showModal();dialog.current.scrollTop=0;
     }}>
       <span className="sg-image" data-project={p.key}>
-        <img alt="" className="sg-bg" loading="lazy" src={"/images/studio/"+p.key+".webp"} width="1440" height="956"/>
-        <img className="sg-preview" loading="lazy" src={"/images/projects/"+p.photo} alt={p.alt}/>
-        <span className="sg-counter">0{projects.indexOf(p)+1} / 04</span>
+        <img alt="" className="sg-bg" loading="lazy" decoding="async" srcSet={"/images/studio/"+p.key+"-small.webp 600w, /images/studio/"+p.key+".webp 1440w"} sizes="(max-width: 720px) 90vw, 43vw" src={"/images/studio/"+p.key+".webp"} width="1440" height="956"/>
+        <img className="sg-preview" loading="lazy" src={"/images/projects/"+p.photo} alt=""/>
+        
       </span>
       <span className="sg-meta"><span><b>{p.name}</b><small>{p.label}</small></span><i className="sg-round"><Arrow/></i></span>
     </a>)}
     </div>
     <div className="sg-all"><Link className="sg-textLink" href="/work"><i className="sg-round"><Arrow/></i><span>View all projects</span></Link></div>
     <dialog className="sg-dialog" ref={dialog} aria-labelledby="sg-project-name" onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
-      <div><button type="button" className="sg-close sg-round" onClick={()=>dialog.current?.close()} aria-label="Close project">×</button>
+      <div><button type="button" className="sg-close sg-round" onClick={()=>dialog.current?.close()} aria-label="Close project"><svg className="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         <img className="sg-detail" loading="lazy" alt={item.alt} src={"/images/projects/"+item.photo}/>
         <div className="sg-description">
           <div className="sg-label">{item.label}</div>
           <h2 id="sg-project-name">{item.name}</h2><p>{item.story}</p>
-          <div className="sg-actions"><a className="sg-textLink" href={"/work/"+item.slug} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}><i className="sg-round"><Arrow/></i><span>Full project</span></a>
+          <div className="sg-actions"><a className="sg-textLink" href={"/work/"+item.slug} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}><i className="sg-round"><Arrow/></i><span>View case study</span></a>
           <a className="sg-outline" href={"/contact?service="+item.service} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}>Discuss a similar project</a></div>
         </div>
       </div>
@@ -104,28 +106,54 @@ export function SignatureWork(){
   </section>;
 }
 
-const rows=[
-  {name:"Web design & development",copy:"From a local service website to a searchable product catalogue, we design the path from a first visit to a quote request or a purchase.",links:[["Web design from £350","web-conversion"],["Online shops","ecommerce-web-design"]],icon:<><rect x="2" y="5" width="32" height="26" rx="4"/><path d="M2 13h32M13 13v18M7 9h1"/></>},
-  {name:"Search engine optimisation",copy:"We check how Google sees your site, identify the services and locations customers search for, then improve the pages most likely to bring in relevant enquiries.",links:[["Explore SEO","seo"],["Local SEO","local-seo-london"]],icon:<><circle cx="14" cy="14" r="12"/><path d="m23 23 10 10M8 16l5-5 3 4 5-6"/></>},
-  {name:"Google & Meta Ads",copy:"Reach people searching for a service on Google and show your work to potential customers on Facebook and Instagram. We connect campaigns to enquiry tracking so you can review lead quality.",links:[["Google Ads","paid-acquisition"],["Meta Ads","meta-ads"]],icon:<><circle cx="16" cy="20" r="14"/><circle cx="16" cy="20" r="7"/><path d="M16 20 33 3M24 3h9v9"/></>},
-  {name:"Tracking & CRM",copy:"See which campaigns lead to calls, forms and sales. We connect your analytics and enquiry records so you can trace a job back to the first visit.",links:[["Tracking & CRM","growth-infrastructure"]],icon:<><rect x="3" y="19" width="6" height="13" rx="2"/><rect x="15" y="11" width="6" height="21" rx="2"/><rect x="27" y="3" width="6" height="29" rx="2"/></>}
-];
+const rows = [
+  {
+    name: "Web design & development", icon: "panels-top-left",
+    copy: "Give customers a way to choose a product, check your work and request a quote. For Stone Pro, that meant starting with the colour of the worktop.",
+    links: [["Web design from £350","web-conversion"],["Online shops","ecommerce-web-design"],["Conversion optimisation","conversion-rate-optimisation"]]
+  },
+  {
+    name: "Search engine optimisation", icon: "search",
+    copy: "A homeowner searching for marble floor restoration in London needs to see the finish you can achieve. I build pages around the service, the area and evidence from your jobs.",
+    links: [["Organic search","seo"],["Local SEO","local-seo-london"],["Technical SEO","technical-seo-london"]]
+  },
+  {
+    name: "Google & Meta Ads", icon: "megaphone",
+    copy: "I match each ad to a service and a landing page, then review the calls and forms with you. We look at which enquiries were in your area and worth quoting for.",
+    links: [["Google Ads","paid-acquisition"],["Meta Ads","meta-ads"]]
+  },
+  {
+    name: "Tracking & CRM", icon: "workflow",
+    copy: "Follow a lead from the first form submission to a quote and a decision. Your team can see which customer needs a call, what was agreed and which campaign brought them in.",
+    links: [["Tracking and CRM","growth-infrastructure"]]
+  }
+] as const;
+
 export function SignatureServices(){
   const [open,setOpen]=useState(0);
   return <section className="sg-services" id="services" aria-labelledby="sg-services-title">
-    <div className="sg-intro" data-reveal=""><div className="sg-label"><Mark/>Services</div>
-      <h2 id="sg-services-title" data-display><span>What we <em>do.</em></span></h2>
-      <p>Work directly with Wael, from the first conversation to launch and reporting.</p>
-      <a href="#about" className="sg-textLink"><i className="sg-round"><Arrow/></i><span>Meet Wael</span></a>
+    <div className="sg-intro" data-reveal="">
+      <h2 id="sg-services-title" data-display><span>What we do.</span></h2>
+      <p>Start with the part of your business that needs attention. I handle the website, search, ads and tracking myself.</p>
+      <a href="#about" className="sg-textLink"><i className="sg-round sg-down"><Arrow/></i><span>Meet Wael</span></a>
     </div>
-    <div className="sg-rows" data-reveal="">{rows.map((r,i)=><div className="sg-row" key={r.name}>
-      <h3><button type="button" id={"sg-trigger"+i} aria-controls={"sg-panel"+i} aria-expanded={open===i} onClick={()=>setOpen(i===open?-1:i)}>
-        <svg className="sg-icon" aria-hidden="true" viewBox="0 0 36 36">{r.icon}</svg><span>{r.name}</span><span className="sg-plus" aria-hidden="true"/>
-      </button></h3>
-      <div className={"sg-panel"+(open===i?" sg-open":"")} role="region" aria-labelledby={"sg-trigger"+i} id={"sg-panel"+i} inert={open!==i}>
-        <div><p>{r.copy}</p>{r.links.map(([label,path])=><Link key={path} href={"/services/"+path}>{label}<Arrow/></Link>)}</div>
-      </div>
-    </div>)}</div>
+    <div className="sg-rows" data-reveal="">{rows.map((r,i)=>{
+      const expanded=open===i;
+      return <div className="sg-row" key={r.name}>
+        <h3>
+          <button type="button" id={"sg-trigger"+i} aria-controls={"sg-panel"+i} aria-expanded={expanded}
+            onClick={()=>setOpen(previous=>previous===i?-1:i)}>
+            <LibraryIcon name={r.icon}/><span>{r.name}</span><i className="wd-disclosure-mark" aria-hidden="true"/>
+          </button>
+        </h3>
+        <div className="sg-panel" role="region" aria-labelledby={"sg-trigger"+i} id={"sg-panel"+i} inert={!expanded} aria-hidden={!expanded}>
+          <div><div className="sg-panelBody"><p>{r.copy}</p>
+            <div className="sg-panelLinks">{r.links.map(([label,path])=>
+              <Link key={path} href={"/services/"+path}>{label}<Arrow/></Link>)}</div>
+          </div></div>
+        </div>
+      </div>;
+    })}</div>
   </section>;
 }
 
@@ -144,19 +172,22 @@ export function SignatureClose(){
   },[]);
   return <section id="start-a-project" className="sg-end" data-cta-position="closing" aria-labelledby="sg-talk">
     <div className="sg-endArt" aria-hidden="true"><img src="/images/signature/silk-footer.webp" alt="" width="2160" height="1350" loading="lazy"/></div>
-    <div className="sg-label"><Mark/>New projects</div>
-    <h2 id="sg-talk" data-display data-reveal=""><span>Let’s <em>talk.</em></span></h2>
-    <button type="button" className="sg-cta" onClick={()=>{setPosition("closing");setService("help");dialog.current?.showModal()}}>Start a project <i><Arrow/></i></button>
+    
+    <h2 id="sg-talk" data-display data-reveal=""><span>Let’s talk.</span></h2>
+    <p>Which jobs would you like more of?</p>
+    <button type="button" aria-haspopup="dialog" aria-describedby="enquiry-next" className="sg-cta" onClick={()=>{setPosition("closing");setService("help");dialog.current?.showModal()}}>Start a project <i><Arrow/></i></button>
+    <small id="enquiry-next">Choose a service and send a short brief. Wael replies directly.</small>
     <dialog className="sg-dialog sg-brief" ref={dialog} aria-labelledby="sg-brief-title" data-cta-position={position} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
       <div className="sg-description">
-        <button className="sg-close sg-round" type="button" aria-label="Close brief" onClick={()=>dialog.current?.close()}>×</button>
+        <button className="sg-close sg-round" type="button" aria-label="Close brief" onClick={()=>dialog.current?.close()}><svg className="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         <div className="sg-label"><Mark/>Project enquiry</div>
-        <h2 id="sg-brief-title">What do you <em>need?</em></h2>
-        <p>Choose a starting point. Wael will review your brief and reply directly.</p>
+        <h2 id="sg-brief-title">What do you need?</h2>
+        <p>Choose the service you’re interested in. You can change it on the next page.</p>
         <div className="sg-choices" role="group" aria-label="Select one service">
           {choices.map(([id,name])=><button key={id} type="button" aria-pressed={service===id} onClick={()=>setService(id)}>{name}</button>)}
         </div>
         <a className="sg-cta" href={"/contact?service="+service} onClick={e=>{if(ordinaryClick(e))dialog.current?.close()}}>Continue to the form <i><Arrow/></i></a>
+        <small>No payment or booking is made here.</small>
       </div>
     </dialog>
   </section>;

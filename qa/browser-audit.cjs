@@ -9,6 +9,40 @@ const out = path.resolve('qa-results');
 fs.mkdirSync(out, { recursive: true });
 const report = { generatedAt: new Date().toISOString(), viewports: [], accessibility: [], routes: [], interactions: [], focusTrace: [], failures: [], notes: ['Automated checks are not complete WCAG conformance.', 'Root-text enlargement is not browser zoom.', 'Viewport emulation is not testing on physical phones.', 'Below-fold images are explicitly requested for complete screenshot/asset checks; production lazy loading is unchanged.', 'No Lighthouse or field Core Web Vitals score is claimed.'] };
 const check = (condition, message) => { if (!condition) report.failures.push(message); };
+async function checkSign(control, expanded, label) {
+  const bars = await control.locator('.wd-disclosure-mark').evaluate(el => {
+    const bar = side => getComputedStyle(el, side);
+    return { horizontal: bar('::before').content !== 'none' && bar('::before').opacity === '1',
+      vertical: bar('::after').content !== 'none' && bar('::after').opacity === '1' };
+  });
+  check(bars.horizontal && bars.vertical === !expanded, label + ' should display ' + (expanded ? 'minus' : 'plus'));
+}
+async function checkDisclosures(page, width) {
+  const first = page.locator('#sg-trigger0'), second = page.locator('#sg-trigger1');
+  const panel = page.locator('#sg-panel1');
+  await checkSign(first, true, 'First service');
+  await checkSign(second, false, 'Second service');
+  await second.click();
+  check(await first.getAttribute('aria-expanded') === 'false' && await second.getAttribute('aria-expanded') === 'true', 'Services must keep one entry open at a time');
+  check(await panel.evaluate(el => !el.inert && el.getBoundingClientRect().height > 0), 'Expanded service content must be available');
+  await checkSign(second, true, 'Selected service');
+  await page.locator('#services').screenshot({path:path.join(out,'services-open-'+width+'.png')});
+  await second.click();
+  check(await panel.evaluate(el => el.inert && el.getBoundingClientRect().height < 1), 'Collapsed service links must be out of reach');
+  await checkSign(second, false, 'Closed service');
+  await first.click();
+  for (const selector of ['#faq details', 'footer details.wd-disclosure']) {
+    const row = page.locator(selector).last(), summary = row.locator('summary');
+    const before = await row.evaluate(el => el.open);
+    await summary.click();
+    check(await row.evaluate(el => el.open) !== before, selector + ' did not toggle');
+    await checkSign(summary, !before, selector);
+    await summary.click();
+    await checkSign(summary, before, selector);
+  }
+  await page.locator('footer').screenshot({path:path.join(out,'footer-'+width+'.png')});
+  report.interactions.push('Service content and plus/minus controls in services, FAQ and footer at '+width+'px');
+}
 async function ready(page, route='/') {
   // Next.js can prefetch links after navigation. Network silence is not UI readiness.
   const response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -101,6 +135,8 @@ async function axe(page,label) {
       await el.screenshot({path:path.join(out,`${id}-1440.png`)});
     }
     await page.evaluate(() => window.scrollTo(0,0));
+    await checkDisclosures(page, 1440);
+    await page.evaluate(() => window.scrollTo(0,0));
     const trigger=page.getByRole('button',{name:'Services',exact:true});
     await trigger.focus(); await page.keyboard.press('Enter');
     check(await page.locator('#services-menu').isVisible(), 'Desktop services disclosure did not open');
@@ -161,10 +197,18 @@ async function axe(page,label) {
     report.interactions.push('Pause persistence, resume, offscreen suspension and system reduced motion');
 
     await page.setViewportSize({width:390,height:844}); await ready(page);
+    await checkDisclosures(page, 390);
+    await page.evaluate(() => window.scrollTo(0,0));
     await page.getByRole('button',{name:'Open menu',exact:true}).click();
     const dialog=page.locator('#mobile-navigation');
     await page.waitForFunction(()=>document.querySelector('#mobile-navigation')?.open === true);
     check(await dialog.evaluate(el=>el.open),'Mobile dialog did not open');
+    const closeMenu = dialog.getByRole('button',{name:'Close menu',exact:true});
+    check(await closeMenu.evaluate(el => getComputedStyle(el).outlineStyle === 'none' && getComputedStyle(el).boxShadow === 'none'), 'Pointer activation left a focus frame on Close');
+    await page.screenshot({path:path.join(out,'menu-pointer-390.png')});
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    check(await closeMenu.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'), 'Keyboard focus must remain visible on Close');
     await controlWeight(page.locator('#mobile-navigation[open] nav[aria-label="Mobile navigation links"] > a[href="/work"]'), 'Mobile navigation');
     for (const key of ['Tab','Shift+Tab']) {
       for(let i=0;i<10;i++) {
@@ -175,7 +219,10 @@ async function axe(page,label) {
       }
     }
     await axe(page,'mobile-menu-open'); await page.screenshot({path:path.join(out,'mobile-menu.png')});
-    await dialog.locator('summary',{hasText:'Services'}).click();
+    const mobileServices = dialog.locator('summary',{hasText:'Services'});
+    await checkSign(mobileServices, false, 'Mobile services');
+    await mobileServices.click();
+    await checkSign(mobileServices, true, 'Mobile services');
     await controlWeight(page.locator('#mobile-navigation[open] details[open] a[href]'), 'Mobile service navigation');
     await dialog.locator('summary',{hasText:'Industries'}).click();
     const industryHubCount=(fs.readFileSync(path.join(__dirname,'..','src','data','industryLinks.ts'),'utf8').match(/href: "\/industries\//g)||[]).length;

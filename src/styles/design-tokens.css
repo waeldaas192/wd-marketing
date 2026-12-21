@@ -56,3 +56,25 @@ html[data-color-scheme="dark"] {
   color-scheme: dark;
 }
 html[data-color-scheme="light"] { color-scheme: light; }
+
+/* WD Signature. The copy, gallery and footer use one set of page edges. */
+:root {
+  --wd-edge:max(clamp(20px,5.25vw,92px), calc((100% - 1440px) / 2));
+  --wd-space:clamp(64px,7.5vw,120px);
+  --wd-column:clamp(32px,5vw,84px);
+  --wd-gutter:clamp(22px,2.5vw,40px);
+  --wd-columns:minmax(0, 4.6fr) minmax(0, 7.4fr);
+  --wd-head:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --wd-title:clamp(2.35rem,4.45vw,4.65rem);
+  --wd-copy:clamp(1.05rem,1.32vw,1.3rem);
+  --wd-ink:#1a131c;
+  --wd-berry:#93065a;
+  --wd-muted:#5c535e;
+  --wd-rule:#ded9de;
+  --wd-paper:#f7f6f5;
+  --wd-open:cubic-bezier(.22,.78,.22,1);
+}
+@media(max-width:900px){
+  :root{--wd-columns:minmax(0,1fr);--wd-column:36px;--wd-title:clamp(2.4rem,7vw,3.5rem)}
+}
+@media(max-width:600px){:root{--wd-edge:clamp(20px,6.15vw,30px)}}

@@ -13,7 +13,7 @@ import { HeroStone } from "./HeroStone";
 import styles from "./Home.module.css";
 
 /* Scroll reveal hooks for the shared PageMotion controller (content stays visible without JavaScript). */
-const reveal = (order = 0, media = false) => ({ "data-reveal": "", "data-reveal-order": order, "data-reveal-travel": "lg", ...(media ? { "data-reveal-media": "true" } : {}) });
+const reveal = (order = 0, media = false) => ({ "data-reveal": "", "data-reveal-order": order, "data-reveal-travel": "sm", ...(media ? { "data-reveal-media": "true" } : {}) });
 
 export function HomeHero() {
   return <section className={styles.hero} aria-labelledby="home-title" data-home-hero data-cta-position="hero">
@@ -82,19 +82,9 @@ export function HomeJourney() {
   return <section id="journey" className={styles.journey} aria-labelledby="journey-heading">
     <div className={`container ${styles.journeyGrid}`}>
       <div className={styles.journeyCopy} {...reveal(0)}>
-        <h2 id="journey-heading" className={styles.display} data-display>From search to enquiry.</h2>
-        <p>Choose a stage to see how search, ads and your website work together, and where an enquiry can get lost.</p>
-        <ul className={styles.serviceList} aria-label="Services">
-          <li><Link href="/services/seo">SEO and organic growth</Link></li>
-          <li><Link href="/services/local-seo-london">Local SEO London</Link></li>
-          <li><Link href="/services/technical-seo-london">Technical SEO</Link></li>
-          <li><Link href="/services/paid-acquisition">Google Ads</Link></li>
-          <li><Link href="/services/meta-ads">Meta Ads</Link></li>
-          <li><Link href="/services/web-conversion">Web design and build</Link></li>
-          <li><Link href="/services/ecommerce-web-design">Ecommerce website design</Link></li>
-          <li><Link href="/services/conversion-rate-optimisation">Conversion optimisation</Link></li>
-          <li><Link href="/services/growth-infrastructure">Tracking, CRM and automation</Link></li>
-        </ul>
+        <h2 id="journey-heading" className={styles.display} data-display><span>From search to enquiry.</span></h2>
+        <p>Imagine a homeowner looking for a quartz worktop. Follow their search through to a quote, then see how you could trace the job back to the original enquiry.</p>
+        <Link className={styles.underline} href="/work/stone-pro-worktops">Explore the Stone Pro website <ArrowIcon direction="up-right"/></Link>
       </div>
       <div id="process" className={styles.engine} {...reveal(1)}><GrowthEngine/></div>
     </div>
@@ -104,11 +94,11 @@ export function HomeJourney() {
 export function HomeSectors() {
   return <section className={styles.sectors} aria-labelledby="sectors-heading">
     <div className={`container ${styles.sectorsGrid}`}>
-      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}>Industries I know.</h2>
+      <h2 id="sectors-heading" className={styles.display} data-display {...reveal(0)}><span>Who I work with.</span></h2>
       <dl className={styles.sectorList} {...reveal(1)}>
-        <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Slab catalogues, colour galleries and template-to-fit quote journeys. Most of my work sits here, so you skip the part where an agency learns what quartz is.</dd></div>
-        <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, flooring, painting and security: local search, call-first mobile pages and Google Maps visibility across the areas you cover.</dd></div>
-        <div><dt>Parts and ecommerce</dt><dd>Large catalogues with vehicle compatibility, product data at scale, and checkout tracking that ties revenue to the campaign behind it.</dd></div>
+        <div><dt><Link href="/industries/stone-worktops">Stone and worktops</Link></dt><dd>Choosing a slab is visual. A colour gallery lets customers shortlist finishes before they send dimensions for a quote.</dd></div>
+        <div><dt><Link href="/industries/trades">Home services and contractors</Link></dt><dd><Link href="/industries/roofing">Roofing</Link>, <Link href="/industries/construction">building</Link>, <Link href="/industries/kitchens-bathrooms">kitchens and bathrooms</Link>, and <Link href="/industries/flooring-stone-restoration">floor restoration</Link> all rely on local trust. Show nearby work and make the first call easy on a phone.</dd></div>
+        <div><dt><Link href="/work/exp-auto-parts">Parts and ecommerce</Link></dt><dd>For EXP Auto Parts, the first question is which car you drive. The catalogue helps buyers narrow the options by make and model.</dd></div>
       </dl>
     </div>
   </section>;
@@ -123,13 +113,9 @@ export function HomeFounder() {
         <figcaption><strong>Wael Al-Daas</strong><span>Founder, WD Marketing, London</span></figcaption>
       </figure>
       <div className={styles.founderCopy} {...reveal(1)}>
-        <h2 id="founder-heading" className={styles.display} data-display>Your direct contact is Wael.</h2>
-        <p>I build the sites, set up the tracking and run the campaigns myself. The person who agrees the plan with you is the one who delivers it, so nothing gets lost between a design agency and an ads agency that never speak.</p>
-        <ul className={styles.principles}>
-          <li><strong>Strategy first</strong><span>Agree the commercial problem before choosing a channel.</span></li>
-          <li><strong>One connected build</strong><span>Site, search, ads and tracking planned as one system.</span></li>
-          <li><strong>Evidence over theatre</strong><span>Decisions based on enquiries and revenue, not vanity metrics.</span></li>
-        </ul>
+        <h2 id="founder-heading" className={styles.display} data-display><span>Work directly with Wael.</span></h2>
+        <p>When we review a campaign, I want to know what happened after the phone rang. Did the customer need a service you offer? Did the job reach the quoting stage? Those answers shape what I change next.</p>
+        <p>I’m based in Greenford, West London. You speak to me from the first conversation through to launch and reporting.</p>
         <Link href="/about" className={styles.underline}>More about how I work <ArrowIcon/></Link>
       </div>
     </div>
@@ -145,18 +131,19 @@ export function HomeFAQ() {
   return <section id="faq" className={styles.faq} aria-labelledby="faq-heading" data-faq-section>
     <div className={`container ${styles.faqGrid}`}>
       <div className={styles.faqAside} {...reveal(0)}>
-        <h2 id="faq-heading" className={styles.display} data-display>Before you get in touch.</h2>
-        <Link href="/pricing" className={styles.underline}>Compare services and prices <ArrowIcon/></Link><p>Something else on your mind? <Link href="/contact">Ask it in the enquiry form.</Link></p>
-        <nav aria-labelledby="insights-label" className={styles.insightLinks}>
-          <span id="insights-label">Recent insights</span>
-          {recentInsights.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title}</Link>)}
-          <Link href="/insights" className={styles.underline}>All insights <ArrowIcon/></Link>
-        </nav>
+        <h2 id="faq-heading" className={styles.display} data-display><span>Project questions.</span></h2>
+        <Link href="/pricing" className={styles.underline}>Compare services and prices <ArrowIcon/></Link><p>Have a different question? <Link href="/contact">Ask it in the enquiry form.</Link></p>
+
       </div>
-      <div className={styles.accordion} {...reveal(1)}>{items.map((item, index) => <details key={item.id} open={index === 0}>
-        <summary><span>{item.question}</span><i aria-hidden="true"/></summary>
-        <p>{item.answer}</p>
+      <div className={styles.accordion} {...reveal(1)}>{items.map((item, index) => <details className="wd-disclosure" key={item.id} open={index === 0}>
+        <summary><span>{item.question}</span><i className="wd-disclosure-mark" aria-hidden="true"/></summary>
+        <div className="wd-drawer"><p>{item.answer}</p></div>
       </details>)}</div>
+      <nav aria-labelledby="insights-label" className={styles.insightLinks}>
+        <span id="insights-label">Pricing guides</span>
+        {recentInsights.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title}<ArrowIcon direction="up-right"/></Link>)}
+        <Link href="/insights" className={styles.underline}>All insights <ArrowIcon/></Link>
+      </nav>
     </div>
   </section>;
 }

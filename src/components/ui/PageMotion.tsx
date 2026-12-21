@@ -14,6 +14,7 @@ export function PageMotion() {
     if (!root || !enabled || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
 
     const active = new Map<HTMLElement, Animation>();
+    const home = pathname === "/";
     const coarse = window.matchMedia("(pointer: coarse)").matches;
 
     const routeAnimation = root.animate([
@@ -62,20 +63,20 @@ export function PageMotion() {
         // Optional homepage variants: "lg" travels further; media (images, never text) may also fade in.
         const large = element.dataset.revealTravel === "lg";
         const media = element.dataset.revealMedia === "true";
-        const travel = coarse ? (large ? 18 : 8) : (large ? 40 : 16);
+        const travel = home ? (coarse ? 8 : 16) : coarse ? (large ? 18 : 8) : (large ? 40 : 16);
         const animation = element.animate([
           {
             transform: coarse
               ? `translate3d(0,${travel}px,0)`
               : `translate3d(0,${travel}px,0) scale(${media ? .97 : .994})`,
-            ...(media ? { opacity: 0 } : {}),
+            ...(media ? { opacity: home ? .88 : 0 } : {}),
           },
           { transform: "translate3d(0,0,0) scale(1)", ...(media ? { opacity: 1 } : {}) },
         ], {
           id: "wd-section-reveal",
-          duration: coarse ? (large ? 520 : 340) : (large ? 820 : 560),
-          delay: (coarse ? 40 : 90) * order,
-          easing: "cubic-bezier(.2,1.08,.32,1)",
+          duration: home ? (coarse ? 360 : 520) : coarse ? (large ? 520 : 340) : (large ? 820 : 560),
+          delay: (home ? 45 : coarse ? 40 : 90) * order,
+          easing: home ? "cubic-bezier(.2,.75,.2,1)" : "cubic-bezier(.2,1.08,.32,1)",
           fill: "both",
         });
 
@@ -84,7 +85,7 @@ export function PageMotion() {
           .then(() => finish(element))
           .catch(() => { /* cancelled on focus, pause, route change or tab hiding */ });
       }
-    }, { rootMargin: "0px 0px -28px 0px", threshold: 0 });
+    }, { rootMargin: home ? "0px 0px 40px 0px" : "0px 0px -28px 0px", threshold: 0 });
 
     for (const element of root.querySelectorAll<HTMLElement>("[data-reveal]")) {
       // Avoid stacked transforms when a parent and child are both marked.
