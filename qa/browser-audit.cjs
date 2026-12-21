@@ -352,5 +352,17 @@ async function axe(page,label) {
     check(valid.status()===503,'Unconfigured contact endpoint must not claim successful delivery');
     report.interactions.push('Contact preview config / truthful unconfigured-delivery gate');
   } catch(error) { report.failures.push(error.stack || error.message); }
-  finally { await browser.close(); fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)); console.log(JSON.stringify({viewports:report.viewports.length,routes:report.routes.length,accessibilityScans:report.accessibility.length,failures:report.failures},null,2)); if(report.failures.length) process.exitCode=1; }
+  finally { await browser.close();
+    // Temporary visual evidence for the Phase 2 draft. Only public homepage screenshots.
+    if (process.env.GITHUB_HEAD_REF === 'design/wd-home-phase-two-20261221') {
+      const sharp = require('sharp');
+      for (const [label,width] of [['home-390',288],['home-1440',560],['menu-pointer-390',320]]) {
+        const file = path.join(out, label+'.png');
+        if (!fs.existsSync(file)) continue;
+        const preview = await sharp(file).resize({width}).webp({quality:66}).toBuffer();
+        const parts = preview.toString('base64').match(/.{1,4096}/g);
+        for (const part of parts) console.log('WD review '+label+' '+part);
+      }
+    }
+    fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)); console.log(JSON.stringify({viewports:report.viewports.length,routes:report.routes.length,accessibilityScans:report.accessibility.length,failures:report.failures},null,2)); if(report.failures.length) process.exitCode=1; }
 })();
