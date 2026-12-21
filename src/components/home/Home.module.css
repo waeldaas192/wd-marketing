@@ -120,7 +120,7 @@
 
 /* Work */
 .work { background: var(--paper); color: var(--ink); padding-block: clamp(80px, 9vw, 136px); }
-.work :global(.container), .journey :global(.container) { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
+.work :global(.container) { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .head .display { max-width: 12ch; }
 .head p { margin: 0; max-width: 44ch; color: var(--ink-muted); font-size: 1.0625rem; line-height: 1.65; }
@@ -169,7 +169,7 @@
   text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#93065a55;text-underline-offset:5px;
 }
 :is(.journey,.founder,.faq) .underline:hover{text-decoration-color:currentColor}
-.engine{min-width:0;scroll-margin-top:12px}
+.engine{width:100%;min-width:0;scroll-margin-top:12px}
 .sectorList,.accordion{margin:0;border-top:1px solid var(--wd-rule)}
 .sectorList>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--wd-gutter);padding-block:32px;border-bottom:1px solid var(--wd-rule)}
 .sectorList dt{font:500 clamp(1.3rem,1.65vw,1.7rem)/1.23 var(--wd-head);letter-spacing:-.035em;text-wrap:balance}

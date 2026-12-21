@@ -179,6 +179,18 @@ async function axe(page,label) {
     report.interactions.push('Five growth stages, independent playback action, service links, pressed states and arrow/Home/End keys');
 
     await page.emulateMedia({reducedMotion:'no-preference'});
+    // Test the real transition as well as the instant reduced-motion path.
+    const animatedRow = page.locator('#sg-trigger2');
+    await animatedRow.click();
+    await page.waitForFunction(() => {
+      const panel = document.getElementById('sg-panel2');
+      return !panel.inert && panel.getBoundingClientRect().height > 0 && !panel.getAnimations({subtree:true}).length;
+    });
+    await checkSign(animatedRow, true, 'Animated service');
+    await animatedRow.click();
+    await page.waitForFunction(() => document.getElementById('sg-panel2').getBoundingClientRect().height < 1);
+    await checkSign(animatedRow, false, 'Animated service after closing');
+    report.interactions.push('Service panel opens and closes fully with motion enabled');
     await page.getByRole('button',{name:'Pause motion',exact:true}).click();
     check(await page.evaluate(()=>document.documentElement.dataset.motion==='paused'),'Motion pause control failed');
     check(await page.locator('[data-hero-stone="hero"] [data-vein]').first().evaluate(el=>getComputedStyle(el).animationName==='none'),'Decorative hero motion not stopped when paused');

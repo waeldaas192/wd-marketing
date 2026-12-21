@@ -196,14 +196,15 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
 .sg-brief .sg-description{padding-top:max(64px,var(--pad))}
 .sg-brief small{max-width:none;font-size:.88rem}
 @media (max-width:1000px){.sg-workIntro{flex-direction:column;align-items:flex-start;gap:20px}.sg-filters{justify-content:flex-start}}
-@media (max-width:900px){.sg-intro p{max-width:54ch}.sg-endArt{left:9%}}
+@media (max-width:900px){.sg-intro p{max-width:54ch}.sg-endArt{mask-image:linear-gradient(to right,transparent 46%,#000 72%)}}
 @media (max-width:720px){
   .sg-workIntro{margin-bottom:24px}.sg-workIntro p{margin-top:16px}.sg-filters{gap:0 16px;width:100%;font-size:.93rem;justify-content:space-between}
   .sg-gallery{grid-template-columns:minmax(0,1fr);row-gap:38px}
   .sg-row button{min-height:78px;gap:13px;padding:19px 0;font-size:clamp(1.16rem,4.75vw,1.48rem)}
   .sg-rows{--gap:13px;--icon:24px}.sg-panelBody{margin-right:4px;padding-bottom:18px}
   .sg-panelLinks{gap:0 18px}.sg-panel a{font-size:.97rem}
-  .sg-end{padding-bottom:47vw}.sg-endArt{width:136%;height:85vw;left:-36%;top:auto;bottom:-34vw;transform:none}
+  .sg-end{padding-bottom:47vw}.sg-endArt{height:85vw;top:auto;bottom:-34vw;transform:none;mask-image:linear-gradient(to bottom,transparent,#000 12%)}
+  .sg-endArt img{object-fit:cover;object-position:right center}
   .sg-end small{max-width:31ch}.sg-actions{gap:16px}.sg-choices button{font-size:.94rem;padding:14px 11px;gap:6px}
   .sg-close{right:12px;top:12px}.sg-brief .sg-description{padding-top:60px}.sg-brief .sg-cta{--h:52px}
 }
