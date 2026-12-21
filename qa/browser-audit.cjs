@@ -52,6 +52,34 @@ async function checkDisclosures(page, width) {
   await page.locator('footer').screenshot({path:path.join(out,'footer-'+width+'.png')});
   report.interactions.push('Service content and plus/minus controls in services, FAQ and footer at '+width+'px');
 }
+async function checkProjectFlow(page, width) {
+  const portfolio = page.locator('#work');
+  const filters = portfolio.getByRole('group',{name:'Filter projects'});
+  const filter = filters.getByRole('button',{name:'Systems',exact:true});
+  await filter.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await filter.click();
+  const project = portfolio.locator('.sg-card');
+  check(await project.count()===1 && (await project.first().textContent()).includes('Classic Kitchens'), 'Systems filter must show the CRM project');
+  await project.first().click();
+  const study = portfolio.getByRole('dialog');
+  check(await study.isVisible() && (await study.getByRole('heading').textContent()).includes('Classic Kitchens'), 'Project dialog and selected case must match');
+  await page.keyboard.press('Escape');
+  await study.waitFor({state:'hidden'});
+  await filters.getByRole('button',{name:'All work',exact:true}).click();
+  check(await project.count()===4, 'All work must restore the four selected projects');
+
+  const start = page.locator('#start-a-project > button');
+  await start.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await start.click();
+  const brief = page.locator('.sg-brief[open]');
+  await brief.getByRole('button',{name:'Google Ads',exact:true}).click();
+  const destination = await brief.getByRole('link',{name:'Continue to the form'}).getAttribute('href');
+  check(destination === '/contact?service=google-ads', 'Brief must carry the selected service to the contact form');
+  await page.screenshot({path:path.join(out,'brief-'+width+'.png')});
+  await brief.getByRole('button',{name:'Close brief'}).click();
+  check(await start.evaluate(el=>document.activeElement===el), 'Close brief should restore the trigger focus');
+  report.interactions.push('Project filtering, matched dialog, briefing selection and focus return at '+width+'px');
+}
 async function ready(page, route='/') {
   // Next.js can prefetch links after navigation. Network silence is not UI readiness.
   const response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -145,6 +173,7 @@ async function axe(page,label) {
     }
     await page.evaluate(() => window.scrollTo(0,0));
     await checkDisclosures(page, 1440);
+    await checkProjectFlow(page, 1440);
     await page.evaluate(() => window.scrollTo(0,0));
     const trigger=page.getByRole('button',{name:'Services',exact:true});
     await trigger.focus(); await page.keyboard.press('Enter');
@@ -219,6 +248,7 @@ async function axe(page,label) {
 
     await page.setViewportSize({width:390,height:844}); await ready(page);
     await checkDisclosures(page, 390);
+    await checkProjectFlow(page, 390);
     await page.evaluate(() => window.scrollTo(0,0));
     await page.getByRole('button',{name:'Open menu',exact:true}).click();
     const dialog=page.locator('#mobile-navigation');
@@ -361,17 +391,5 @@ async function axe(page,label) {
     check(valid.status()===503,'Unconfigured contact endpoint must not claim successful delivery');
     report.interactions.push('Contact preview config / truthful unconfigured-delivery gate');
   } catch(error) { report.failures.push(error.stack || error.message); }
-  finally { await browser.close();
-    // Temporary visual evidence for the Phase 2 draft. Only public homepage screenshots.
-    if (process.env.GITHUB_HEAD_REF === 'design/wd-home-phase-two-20261221') {
-      const sharp = require('sharp');
-      for (const [label,width] of [['home-390',288],['home-1440',560],['menu-pointer-390',320]]) {
-        const file = path.join(out, label+'.png');
-        if (!fs.existsSync(file)) continue;
-        const preview = await sharp(file).resize({width}).webp({quality:66}).toBuffer();
-        const parts = preview.toString('base64').match(/.{1,4096}/g);
-        for (const part of parts) console.log('WD review '+label+' '+part);
-      }
-    }
-    fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)); console.log(JSON.stringify({viewports:report.viewports.length,routes:report.routes.length,accessibilityScans:report.accessibility.length,failures:report.failures},null,2)); if(report.failures.length) process.exitCode=1; }
+  finally { await browser.close(); fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)); console.log(JSON.stringify({viewports:report.viewports.length,routes:report.routes.length,accessibilityScans:report.accessibility.length,failures:report.failures},null,2)); if(report.failures.length) process.exitCode=1; }
 })();

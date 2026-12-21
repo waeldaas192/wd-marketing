@@ -89,3 +89,13 @@
 :global([data-home-page]) .detailLink{color:var(--wd-berry);min-height:44px}
 :global([data-home-page]) .number{border-color:var(--wd-rule);color:var(--wd-berry);box-shadow:none}
 :global([data-home-page]) .stageButton[aria-pressed=true] .number{color:white;background:var(--wd-berry);border-color:var(--wd-berry)}
+@container engine (max-width:26.25rem) {
+  :global([data-home-page]) .top{gap:6px;margin-bottom:14px;font-size:.875rem}
+  :global([data-home-page]) .play{padding:0;gap:6px;min-width:44px}
+  :global([data-home-page]) .stageButton[aria-pressed=true]::after{
+    width:7px;height:7px;bottom:calc(50% - 3.5px);right:8px;background:var(--wd-berry);border-radius:50%
+  }
+}
+@container engine (max-width:15.5rem) {
+  :global([data-home-page]) .play span{display:none}
+}

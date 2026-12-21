@@ -217,3 +217,9 @@
 }
 @media(max-width:370px){.header[data-tone="daylight"] .cta i{display:none}}
 @media(forced-colors:active){.dialogBar .dialogClose:focus-visible,.menu:focus-visible{outline-color:Highlight}}
+:global(html[data-color-scheme=dark]) .mobileLinks details:not([open]) summary :global(.wd-disclosure-mark){
+  color:#f6eaf3;border-color:#796878;
+}
+:global(html[data-color-scheme=dark]) .mobileLinks details[open] summary :global(.wd-disclosure-mark){
+  color:#21101c;background:#ffc1e2;border-color:#ffc1e2;
+}
