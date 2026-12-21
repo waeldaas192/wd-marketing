@@ -384,12 +384,37 @@ async function axe(page,label) {
       ['/insights/landing-page-before-more-ad-spend','landing-page-guide'],
       ['/insights/growth-stack-for-local-services','local-growth-guide'],
       ['/services/conversion-rate-optimisation','cro-service'],
+      ['/services/web-conversion','web-design'],
+      ['/pricing','pricing'],
     ]) {
       for (const [width,label] of [[375,`${stem}-mobile`],[1440,`${stem}-desktop`]]) {
         await page.setViewportSize({width,height:width===375?844:1000});
         await ready(page,route);
         await imagesReady(page,label);
         check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
+        if (stem === 'web-design') {
+          const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>
+            links.map(link => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? -1));
+          check(targets.length === 5 && targets.every((y, i) => y >= 0 && (!i || y > targets[i - 1])), label + ': section links must follow page order');
+          const note = page.locator('#web-pricing a[href="/insights/website-cost-uk"]');
+          const clearance = await note.evaluate(link => {
+            const plans = document.querySelector('#web-pricing [data-cta-position="pricing"]');
+            return plans.getBoundingClientRect().top - link.closest('p').getBoundingClientRect().bottom;
+          });
+          check(clearance >= 16, label + ': cost guide must clear the pricing cards');
+          const faq = page.locator('#web-faq details').first();
+          await faq.locator('summary').press('Enter');
+          check(await faq.evaluate(el => el.open), label + ': pricing answer opens by keyboard');
+          await faq.locator('summary').press('Enter');
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
+        if (stem === 'pricing') {
+          const nav = page.locator('main nav[aria-label="Pricing sections"]');
+          check(await nav.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': pricing navigation must fit');
+          for (const guide of ['website-cost-uk', 'wordpress-vs-custom-coded-websites', 'google-ads-vs-meta-ads-uk']) {
+            check(await page.locator('main a[href="/insights/' + guide + '"]').isVisible(), label + ': missing guide ' + guide);
+          }
+        }
         await axe(page,label);
         await page.screenshot({path:path.join(out,`${label}.png`),fullPage:true});
         report.interactions.push(`${label}: refreshed content, responsive layout and accessibility verified`);
