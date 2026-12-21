@@ -115,7 +115,6 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
 .sg-brief small{max-width:none;font-size:.88rem}
 @media (max-width:900px){.sg-intro p{max-width:54ch}.sg-endArt{mask-image:linear-gradient(to right,transparent 46%,#000 72%)}}
 @media (max-width:720px){
-
   .sg-row button{min-height:78px;gap:13px;padding:19px 0;font-size:clamp(1.16rem,4.75vw,1.48rem)}
   .sg-rows{--gap:13px;--icon:24px}.sg-panelBody{margin-right:4px;padding-bottom:18px}
   .sg-panelLinks{gap:0 18px}.sg-panel a{font-size:.97rem}
@@ -140,8 +139,8 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
  padding:calc(var(--studio-nav) + clamp(42px,4.4vw,76px)) var(--wd-edge) 16px;
 }
 .sg-sculpture{
- position:absolute;pointer-events:none;right:0;top:calc(var(--studio-nav) - min(4.4vw,70px) + 9px);
- aspect-ratio:1.6;width:min(40vw,638px);z-index:-1;
+ position:absolute;pointer-events:none;right:0;top:calc(var(--studio-nav) - min(4.9vw,78px) + 4px);
+ aspect-ratio:1.6;width:min(43.5vw,674px);z-index:-1;
 }
 .sg-art{transform:translateY(min(var(--sg-scroll,0px),6px))}
 .sg-mast{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end}
@@ -154,12 +153,13 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
 .sg-kicker b:before{content:"/";opacity:.6}
 .sg-headline{
  font:700 min(9.85vw,144px)/.962 var(--wd-head);margin:clamp(21px,1.85vw,36px) 0 0 -.045em;
- color:var(--sg-ink);letter-spacing:-.07em;font-kerning:normal;
+ color:var(--sg-ink);letter-spacing:-.055em;font-kerning:normal;
 }
 .sg-headline>span{display:block;white-space:nowrap;font-weight:500}
 .sg-headline em{font-style:normal;color:var(--sg-berry)}
 .sg-lead{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(92px,11.4vw,186px)}
-.sg-lead p{font-size:clamp(1.075rem,1.61vw,1.64rem);max-width:35ch;margin:0;line-height:1.37;letter-spacing:-.028em;text-wrap:pretty}
+.sg-lead p{font-size:clamp(1.075rem,1.61vw,1.64rem);max-width:35ch;margin:0;line-height:1.37;letter-spacing:-.024em;text-wrap:balance}
+.sg-lead p span{white-space:nowrap}
 .sg-lead .sg-textLink{margin-top:clamp(12px,1.4vw,24px)}
 .sg-down{display:grid;place-items:center;color:var(--sg-berry);transition:transform .36s var(--wd-open)}
 .sg-textLink:hover .sg-down{transform:translateY(4px)}
@@ -213,9 +213,9 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
 .sg-handset{position:absolute;width:22.7%;bottom:-8%;right:-4.5%;border-width:clamp(2px,.32vw,6px);border-radius:15% / 7%;box-shadow:1px 0 0 #bab6b2,0 11px 21px #0a060557}
 .sg-card:first-child .sg-meta{grid-column:1;grid-row:1;display:block;margin:0;min-width:0}
 .sg-card:first-child small{color:inherit;font-size:clamp(.8rem,1.02vw,1.05rem);font-weight:500;letter-spacing:.018em;margin:0 0 clamp(18px,2vw,32px)}
-.sg-card:first-child b{font-size:clamp(2.1rem,4.65vw,4.75rem);line-height:1.02;letter-spacing:-.052em}
+.sg-card:first-child b{font-size:clamp(2.1rem,4.65vw,4.75rem);line-height:1.02;letter-spacing:-.047em}
 .sg-card:first-child[data-case=classic] b{font-size:clamp(1.8rem,3.88vw,4.05rem)}
-.sg-caseNote{margin-top:clamp(14px,1.6vw,26px);font-size:clamp(1rem,1.43vw,1.4rem);letter-spacing:-.022em;line-height:1.35;max-width:24ch;text-wrap:pretty}
+.sg-caseNote{margin-top:clamp(14px,1.6vw,26px);font-size:clamp(1rem,1.43vw,1.4rem);letter-spacing:-.022em;line-height:1.35;max-width:24ch;text-wrap:balance}
 .sg-card:first-child .sg-openCase{margin-top:clamp(18px,2.5vw,40px);border-bottom:1px solid #ffffffbf}
 .sg-gallery[data-count="2"] .sg-card:nth-child(2){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--wd-gutter)}
 .sg-gallery[data-count="2"] .sg-card:nth-child(2) .sg-image{aspect-ratio:1.78}
@@ -242,7 +242,7 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
  .sg-mast{display:block}
  .sg-kicker,.sg-kicker b{font-size:clamp(11px,2.87vw,13px);letter-spacing:.065em;gap:10px}
  .sg-kicker span{width:clamp(18px,5.2vw,34px)}
- .sg-headline{font-size:16.15vw;line-height:.986;letter-spacing:-.068em;margin-top:22px}
+ .sg-headline{font-size:16.15vw;line-height:.986;letter-spacing:-.054em;margin-top:22px}
  .sg-sculpture{width:66vw;top:calc(var(--studio-nav) + 60px + 9vw);mask-image:linear-gradient(to right,transparent 54%,#000 74%)}
  .sg-lead{margin-top:clamp(24px,5.4vw,34px)}
  .sg-lead p{font-size:clamp(1.08rem,4.5vw,1.36rem);max-width:36ch;letter-spacing:-.024em}

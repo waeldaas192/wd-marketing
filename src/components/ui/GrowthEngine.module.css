@@ -102,5 +102,7 @@
 
 :global([data-home-page]) .engine{border-radius:var(--studio-radius);background:#f3f1ed;border:0}
 :global([data-home-page]) .number{border-radius:50%;background:var(--studio-paper)}
-:global([data-home-page]) .stageButton[aria-pressed=true] .number{background:var(--wd-berry);color:#fff}
+:global([data-home-page]) .detailIndex,
+:global([data-home-page]) .play,
+:global([data-home-page]) .top{color:var(--wd-muted)}
 :global([data-home-page]) .detailHeading{font-family:var(--wd-head)}

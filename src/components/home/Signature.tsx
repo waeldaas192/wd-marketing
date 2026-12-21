@@ -47,7 +47,7 @@ export function SignatureHero() {
         </h1>
       </div>
       <div className="sg-lead">
-        <p>Web design, SEO and paid advertising for UK service businesses. Work directly with Wael Al-Daas.</p>
+        <p>Web design, SEO and paid advertising for UK service businesses, led by <span>Wael Al-Daas.</span></p>
         <a className="sg-textLink" href="#work"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
       </div>
     </div>

@@ -171,6 +171,7 @@ async function layout(page, label, scale=1) {
 async function axe(page,label) {
   const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
   const violations = result.violations.map(v => ({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n => ({target:n.target,summary:n.failureSummary}))}));
+  if (violations.length) console.log('Accessibility details', label, JSON.stringify(violations));
   report.accessibility.push({label,violations,incomplete:result.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
   check(violations.length === 0, `${label}: accessibility violations ${violations.map(v=>v.id).join(', ')}`);
 }
@@ -207,15 +208,24 @@ async function axe(page,label) {
         console.log('Work layout',JSON.stringify(measurements));
         check(measurements.aligned && measurements.separate && measurements.contained, 'Featured project layout at '+width+'px');
         check(measurements.clearance >= 24 && measurements.projectTop < 830, 'Opening composition at '+width+'px');
-        await page.screenshot({path:path.join(out,'studio-'+width+'.jpg'),type:'jpeg',quality:90,fullPage:true,clip:{x:0,y:0,width,height:width===390?1150:1240}});
-        // Draft-only review copies of the public homepage, removed after visual sign-off.
+        // Review the returning visitor's layout separately from the first-visit banner tests.
+        const review = await browser.newPage({viewport:{width,height:900}, reducedMotion:'reduce'});
+        try {
+          await ready(review);
+          await review.getByRole('button',{name:'Reject optional',exact:true}).click();
+          await review.getByRole('region',{name:'Cookie choices'}).waitFor({state:'hidden'});
+          await imagesReady(review,'work-review-'+width);
+          await review.screenshot({path:path.join(out,'studio-'+width+'.jpg'),type:'jpeg',quality:92,fullPage:true});
+        } finally {
+          await review.close();
+        }
+        // Review the two public homepage captures in this draft.
         if (process.env.GITHUB_HEAD_REF === 'design/wd-studio-work-20261221') {
           const sharp = require('sharp');
-          for (const [key,file,res] of [
-            ['mast','studio-'+width+'.jpg',Math.min(1220,width)],
-            ['page','home-'+width+'.png',width===390?295:620]
-          ]) {
-            const shot=await sharp(path.join(out,file)).resize({width:res}).webp({quality:key==='mast'?88:70}).toBuffer();
+          for (const key of ['mast','page']) {
+            const source=sharp(path.join(out,'studio-'+width+'.jpg'));
+            const view=key==='mast' ? source.extract({left:0,top:0,width,height:width===390?1060:1230}) : source.resize({width:width===390?295:620});
+            const shot=await view.webp({quality:key==='mast'?91:77}).toBuffer();
             const chunks=shot.toString('base64').match(/.{1,3600}/g);
             chunks.forEach((piece,i)=>console.log('WDVIEW-'+width+'-'+key+'-'+i+'-'+chunks.length+' '+piece));
           }
@@ -425,6 +435,7 @@ async function axe(page,label) {
       await page.screenshot({path:path.join(out,`${label}.png`),fullPage:true});
       report.interactions.push(`${label}: Local SEO route, images loaded, accessible structure, no horizontal overflow`);
     }
+
 
     for (const [width,label] of [[390,'meta-ads-mobile'],[1440,'meta-ads-desktop']]) {
       await page.setViewportSize({width,height:width===390?844:1000});
