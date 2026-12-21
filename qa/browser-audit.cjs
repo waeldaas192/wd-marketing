@@ -80,6 +80,33 @@ async function checkProjectFlow(page, width) {
   check(await start.evaluate(el=>document.activeElement===el), 'Close brief should restore the trigger focus');
   report.interactions.push('Project filtering, matched dialog, briefing selection and focus return at '+width+'px');
 }
+async function heroClearance(page, width) {
+  // Reproduce the ribbon's scroll displacement even on CI machines without WebGL.
+  const result = await page.evaluate(() => {
+    const hero = document.querySelector('.sg-hero');
+    const link = hero.querySelector('.sg-lead .sg-textLink');
+    const controls = hero.querySelector('.sg-controls');
+    const previous = hero.style.getPropertyValue('--sg-scroll');
+    const gaps = [];
+    try {
+      for (const progress of [0, .25, .5, .75, 1]) {
+        const offset = hero.offsetHeight * progress;
+        window.scrollTo({top:offset,behavior:'instant'});
+        hero.style.setProperty('--sg-scroll', offset * .08 + 'px');
+        const bottom = Math.max(...[link,...link.children].map(el=>el.getBoundingClientRect().bottom));
+        gaps.push(controls.getBoundingClientRect().top - bottom);
+      }
+      return {width, min: Math.min(...gaps), max: Math.max(...gaps),
+        contained: controls.getBoundingClientRect().bottom <= hero.getBoundingClientRect().bottom};
+    } finally {
+      hero.style.setProperty('--sg-scroll', previous);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
+  check(result.min >= 23.5 && result.max-result.min <= 1 && result.contained,
+    'Hero action and divider must stay separated during scroll '+JSON.stringify(result));
+  console.log('Hero divider gap at '+width+'px = '+result.min.toFixed(1)+' to '+result.max.toFixed(1)+'px');
+}
 async function ready(page, route='/') {
   // Next.js can prefetch links after navigation. Network silence is not UI readiness.
   const response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -158,11 +185,18 @@ async function axe(page,label) {
       await page.setViewportSize({width,height:900});
       await ready(page);
       await imagesReady(page,`home-${width}`);
+      if (width<=720) await heroClearance(page,width);
       await page.evaluate(async () => { for (let y=0;y<document.body.scrollHeight;y+=700) { window.scrollTo(0,y); await new Promise(r=>setTimeout(r,100)); } window.scrollTo(0,0); });
       report.viewports.push({label:`home-${width}`, ...await layout(page,`home-${width}`)});
       await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
       if (width===390 || width===1440) await axe(page,`home-${width}`);
     }
+    for (const width of [709,710,720]) {
+      await page.setViewportSize({width,height:900});
+      await heroClearance(page,width);
+    }
+    await page.locator('.sg-hero').screenshot({path:path.join(out,'hero-720.png')});
+    report.interactions.push('Mobile hero action and divider at five scroll offsets across nine widths');
     await page.setViewportSize({width:1440,height:1000}); await ready(page); await imagesReady(page,'desktop-sections');
     await controlWeight(page.locator('header nav[aria-label="Primary navigation"] > a[href="/work"]'), 'Desktop navigation');
     await controlWeight(page.getByRole('banner').getByRole('link',{name:'Start a project',exact:true}), 'Desktop primary CTA');

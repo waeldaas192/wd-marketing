@@ -22,9 +22,9 @@
 .sg-art{height:207.6923vw}
 .sg-kicker{left:var(--sg-edge);top:28.8vw;font-size:2.62vw;gap:2vw;letter-spacing:.076em}
 .sg-label span:before{content:"/";background:none;width:auto;height:auto;font-weight:400;margin-right:2.1vw}.sg-label small{display:none}
-.sg-lead{top:135.2vw;left:6.41vw;right:6.41vw}.sg-lead p{font-size:4.87vw;line-height:1.33;letter-spacing:-.027em}
-.sg-lead .sg-textLink{margin-top:8vw}.sg-textLink{font-size:4.35vw}.sg-round{width:12.3vw}
-.sg-controls{left:var(--sg-edge);right:var(--sg-edge);bottom:4.2vw;padding-top:4.6vw;gap:2.25vw;border-top:1px solid var(--sg-line);font-size:3.6vw}
+.sg-lead p{letter-spacing:-.027em}
+.sg-textLink{font-size:4.35vw}.sg-round{width:12.3vw}
+.sg-controls{padding-top:4.6vw;gap:2.25vw;border-top:1px solid var(--sg-line);font-size:3.6vw}
 .sg-controls .sg-narrow{margin-right:auto;letter-spacing:.09em;color:var(--sg-mute);font-size:2.7vw;font-weight:500}.sg-pause{width:10.1vw}
 }
 
@@ -36,7 +36,7 @@
 }
 :where(.sg-hero,.sg-end,.sg-work,.sg-services) {font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.25;letter-spacing:normal;color:var(--sg-ink);color-scheme:light}
 .sg-hero {position:relative;isolation:isolate;height:62.5vw;min-height:540px;overflow:clip;background:radial-gradient(ellipse 33vw 33vw at 76% 45%,#f8e3f1,transparent),radial-gradient(ellipse 26vw 26vw at 23% 60%,#f1eaff,transparent),var(--sg-white)}
-.sg-art {position:absolute;inset:0 0 auto;pointer-events:none;height:62.5vw;width:100%;transform:translateY(var(--sg-scroll,0px))}
+.sg-art {position:absolute;inset:0 0 auto;pointer-events:none;height:62.5vw;width:100%;transform:translateY(var(--sg-drift))}
 .sg-art img{object-fit:contain}
 .sg-art picture,.sg-art img,.sg-art canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sg-front {z-index:2}.sg-live picture{visibility:hidden}
@@ -65,10 +65,9 @@ html:has(.sg-dialog[open]){overflow:hidden}
 }
 @media(max-width:720px){
  [data-home-page]{--sg-edge:6.15vw}
- .sg-hero{height:207.6923vw;min-height:0;background:radial-gradient(ellipse 55vw 55vw at 77% 37%,#f9e1ef,transparent),radial-gradient(ellipse 40vw 40vw at 19% 51%,#efe8ff,transparent),var(--sg-white)}
+ .sg-hero{height:auto;min-height:0;background:radial-gradient(ellipse 55vw 55vw at 77% 37%,#f9e1ef,transparent),radial-gradient(ellipse 40vw 40vw at 19% 51%,#efe8ff,transparent),var(--sg-white)}
  .sg-art{height:207.6923vw}.sg-wide,br.sg-wide,.sg-label b{display:none}.sg-narrow{display:block}
  .sg-kicker{font-size:clamp(10px,2.62vw,15px)}
- .sg-controls{right:var(--sg-edge)}
  .sg-actions{gap:16px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -85,24 +84,31 @@ html[data-motion=paused] :is(.sg-hero,.sg-work,.sg-services,.sg-end) *{animation
    so vertical placement is solved from the font size: the gap between the lines stays centred on the ribbon's return
    (y = 403.5u) whatever the cap does. The H1 element is weight 700 like the other display headings; its lines are 500.
    The whole composition moves with the ribbon on scroll, so the measured clearances hold while scrolling. */
-.sg-hero{--u:calc(100vw/1440);--f:min(calc(170*var(--u)),144px)}
+.sg-hero{--sg-drift:var(--sg-scroll,0px);--u:calc(100vw/1440);--f:min(calc(170*var(--u)),144px)}
 .sg-hero .sg-kicker{left:calc(121*var(--u));top:calc(150*var(--u));white-space:nowrap}
 .sg-headline{position:absolute;z-index:1;margin:0;left:calc(108*var(--u));top:calc(403.5*var(--u) - 1.026*var(--f));font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:var(--f);line-height:1.02;letter-spacing:-.052em;word-spacing:.02em;color:var(--sg-ink);font-kerning:normal}
 .sg-line{display:block;white-space:nowrap;font-weight:500}.sg-l2{margin-left:1.341em}.sg-br{display:none}
 .sg-hero .sg-lead{left:calc(114*var(--u) + 1.341*var(--f));top:calc(403.5*var(--u) + 1.286*var(--f));width:calc(560*var(--u))}
 .sg-hero .sg-lead p{margin:0;font-size:max(16px,calc(24*var(--u)));letter-spacing:-.03em;line-height:1.32}
 .sg-hero .sg-lead .sg-textLink{margin-top:calc(30*var(--u))}
-.sg-hero .sg-kicker,.sg-headline,.sg-hero .sg-lead{transform:translate3d(0,var(--sg-scroll,0px),0)}
+.sg-hero .sg-kicker,.sg-headline,.sg-hero .sg-lead{transform:translate3d(0,var(--sg-drift),0)}
 @media(min-width:721px) and (max-width:980px){
  .sg-hero .sg-kicker{top:calc(150*var(--u))}
  .sg-hero .sg-lead{width:calc(640*var(--u))}.sg-hero .sg-lead p{font-size:15px}
 }
 @media(max-width:720px){
- .sg-hero{--u:calc(100vw/390);--f:min(calc(88*var(--u)),144px)}
+ /* Only the ribbon and headline float. The action and divider share the normal flow. */
+ .sg-hero{
+   --u:calc(100vw/390);--f:min(calc(88*var(--u)),144px);
+   --sg-drift:min(var(--sg-scroll,0px),3vw);
+   display:flex;flex-direction:column;gap:clamp(24px,6.15vw,40px);
+   padding:calc(574*var(--u)) var(--sg-edge) clamp(16px,4.2vw,30px);
+ }
  .sg-hero .sg-kicker{left:calc(24*var(--u));top:calc(112*var(--u))}
  .sg-headline{left:calc(24*var(--u));top:calc(178*var(--u));line-height:.98;letter-spacing:-.05em}
  .sg-line,.sg-br{display:inline}.sg-l2{margin-left:0}
- .sg-hero .sg-lead{left:calc(24*var(--u));right:calc(24*var(--u));width:auto;top:calc(574*var(--u))}
+ .sg-hero .sg-lead,.sg-hero .sg-controls{position:relative;inset:auto;transform:none}
+ .sg-hero .sg-lead{display:flex;flex-direction:column;align-items:flex-start;width:auto}
  .sg-hero .sg-lead p{font-size:calc(19*var(--u));line-height:1.33}
  .sg-hero .sg-lead .sg-textLink{margin-top:calc(30*var(--u))}
 }
