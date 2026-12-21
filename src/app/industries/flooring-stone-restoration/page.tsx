@@ -4,25 +4,33 @@ import { floorStoneRestorationIndustry } from "@/data/industries";
 
 const copy: IndustryLandingCopy = {
   pathname: "/industries/flooring-stone-restoration",
-  description: "Websites, local SEO and Google Ads for marble restoration, stone polishing and floor grinding companies in London and the UK. Calls and WhatsApp tracked.",
+  description: "We build websites and manage SEO and Google Ads for floor and stone restoration companies. See three London projects and how we track survey requests.",
   schemaName: "Marketing for Floor and Stone Restoration Companies",
   serviceType: "SEO, Web Design and Google Ads for Floor and Stone Restoration Companies",
   eyebrow: "Industries / Floor & stone restoration",
-  challengeTitle: "Restoration work is won on proof and speed.",
-  challengeIntro: "Customers send a photo of a damaged floor to two or three companies. The ones they found first, who show real results and reply quickly, get the job.",
-  approachKicker: "How it works for restoration companies",
-  approachTitle: "SEO, websites and Google Ads for floor and stone restoration.",
-  approachIntro: "The four pieces of work that decide whether a restoration company appears, gets trusted and gets the call.",
-  workTitle: "Real restoration businesses we run.",
-  tradesKicker: "Go deeper",
-  tradesTitle: "See the restoration work in detail.",
-  tradesIntro: "Full case studies and related pages.",
-  faqTitle: "Questions restoration companies ask first.",
-  ctaTitle: "Get more of the restoration jobs you want.",
-  ctaCopy: "Tell us which surfaces and treatments you want more of and the areas you cover. We will look at your current visibility before recommending anything.",
+  challengeTitle: "Which enquiries are worth a site visit?",
+  challengeIntro: "A homeowner with a chipped step and a facilities manager with a worn lobby need different information before they call.",
+  approachKicker: "Marketing for restoration contractors",
+  approachTitle: "How we market a specialist floor service.",
+  approachIntro: "We start with the work your team wants to quote for and review how a prospective customer finds it, checks your experience and requests an assessment.",
+  workTitle: "Three London restoration websites.",
+  tradesKicker: "Practical guides",
+  tradesTitle: "Check the route to a survey.",
+  tradesIntro: "Review the landing page, search visibility and follow-up process before expanding a campaign.",
+  faqTitle: "Choosing a restoration marketing agency.",
+  ctaTitle: "Which surveys would you like to book?",
+  ctaCopy: "Tell us which jobs you want, where your crews travel and the page customers see today. We’ll check how easily a suitable customer can request a survey.",
+  focus: {
+    href: "/contact?service=seo",
+    action: "Review my local SEO",
+    project: "See FloorCare London",
+    workIntro: "FloorCare London helps people identify their floor. London Marble Stone needed to retain existing URLs. Marble & Stone Polishing needed a reliable record of quote requests.",
+    servicesTitle: "Services for restoration companies.",
+    servicesIntro: "Choose the support you need, from planning a rebuild to reviewing the leads a campaign produces.",
+  },
 };
 
-export const metadata = pageMetadata("Marketing for Stone & Floor Restoration Firms", copy.description, copy.pathname);
+export const metadata = pageMetadata("SEO & Ads for Floor and Stone Restoration Firms", copy.description, copy.pathname);
 
 export default function FloorStoneRestorationPage() {
   return <IndustryLanding industry={floorStoneRestorationIndustry} copy={copy}/>;

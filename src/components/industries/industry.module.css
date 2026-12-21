@@ -57,3 +57,15 @@
   .heroActions { flex-direction: column; align-items: flex-start; gap: 8px; }
   .heroActions > a:first-child { width: 100%; justify-content: space-between; }
 }
+
+@media (min-width: 1100px) {
+  .projectGrid[data-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+/* Keep spend and lead counts readable inside narrow campaign cards. */
+.campaign { container-type: inline-size; }
+@container (max-width: 405px) {
+  .metrics { grid-template-columns: 1fr; gap: 6px; }
+  .metrics > div { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 12px; container-type: normal; }
+  .metrics dd { font-size: clamp(1rem, 6cqi, 1.35rem); }
+}
