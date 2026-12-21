@@ -40,6 +40,7 @@ export function Header() {
   const panelRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const [pointerOpen, setPointerOpen] = useState(false);
   const restoreMobileFocus = useRef(true);
   const active = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
@@ -122,8 +123,8 @@ export function Header() {
             }}>Services <Icon name="chevron" className={styles.chevron}/></button>
             <div ref={panelRef} id="services-menu" className={styles.mega} hidden={!megaOpen}>
               <div className={`container ${styles.megaInner}`}>
-                <div className={styles.megaIntro}><p className="eyebrow">Capabilities</p><p className={styles.megaTitle}>Where are you losing enquiries?</p><p>Start with the stage that is leaking most, or connect search, ads, website and tracking as one system.</p></div>
-                <div className={styles.serviceGrid}>{services.map((item,index) => <Link key={item.href} href={item.href} className={styles.serviceCard} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}><span>0{index+1}</span><strong>{item.label} <ArrowIcon/></strong><p>{item.copy}</p></Link>)}</div>
+                <div className={styles.megaIntro}><p className="eyebrow">Capabilities</p><p className={styles.megaTitle}>Where do you need help?</p><p>Choose a service, or tell Wael where customers tend to drop out.</p></div>
+                <div className={styles.serviceGrid}>{services.map((item,index) => <Link key={item.href} href={item.href} className={styles.serviceCard} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}><span>{String(index+1).padStart(2,"0")}</span><strong>{item.label} <ArrowIcon/></strong><p>{item.copy}</p></Link>)}</div>
                 <div className={styles.megaAside}><span className={styles.megaLabel}>Industries</span>{industries.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}<Link href="/contact" onClick={closeForNavigation}>Discuss your project <ArrowIcon/></Link></div>
               </div>
             </div>
@@ -133,10 +134,11 @@ export function Header() {
         <div className={styles.actions}>{pathname!=="/" && <><ThemeSwitcher/><button type="button" className={styles.motion} aria-label={paused?"Resume motion":"Pause motion"} aria-pressed={paused} title={reduced?"Reduced motion follows your device settings":paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}><Icon name={paused?"play":"pause"}/></button></>}{pathname==="/" ? <a href="#start-a-project" className={styles.cta} aria-haspopup="dialog" onClick={event=>{
           if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
           event.preventDefault();closeForNavigation();window.dispatchEvent(new Event("wd-brief"));
-        }}>Start a project <i><ArrowIcon direction="up-right"/></i></a> : <Link href="/contact" className={styles.cta+" liquid-cta"} onClick={closeForNavigation}>Start a project <ArrowIcon/></Link>}<button ref={mobileTrigger} type="button" className={`${styles.menu} ${mobileOpen ? styles.menuOpen : ""}`} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { restoreMobileFocus.current = true; setMegaOpen(false); setMobileOpen(value => !value); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
+        }}>Start a project <i><ArrowIcon direction="up-right"/></i></a> : <Link href="/contact" className={styles.cta+" liquid-cta"} onClick={closeForNavigation}>Start a project <ArrowIcon/></Link>}<button ref={mobileTrigger} type="button" className={`${styles.menu} ${mobileOpen ? styles.menuOpen : ""}`} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={event => { setPointerOpen(event.detail > 0); restoreMobileFocus.current = true; setMegaOpen(false); setMobileOpen(value => !value); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
       </div>
     </header>
-    <dialog ref={dialogRef} id="mobile-navigation" aria-label="Mobile navigation" className={styles.dialog} onKeyDown={event => {
+    <dialog ref={dialogRef} id="mobile-navigation" aria-label="Mobile navigation" className={styles.dialog} data-pointer-open={pointerOpen} onKeyDown={event => {
+      if(pointerOpen) setPointerOpen(false);
       if (event.key !== "Tab") return;
       const dialog = event.currentTarget;
       const controls = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')).filter(element => {
@@ -158,11 +160,12 @@ export function Header() {
       setMobileOpen(false);
       if (restoreMobileFocus.current && mobileTrigger.current?.getClientRects().length) mobileTrigger.current.focus();
     }}>
-      <div className={styles.dialogBar}><strong>WD Marketing</strong><button type="button" className={`${styles.menu} ${styles.menuOpen} ${styles.dialogClose}`} aria-label="Close menu" onClick={() => { restoreMobileFocus.current = true; setMobileOpen(false); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
+      <div className={styles.dialogBar}><strong><Image src={assets.brand.logo.src} alt="" width={44} height={22}/>WD Marketing</strong><button type="button" className={`${styles.menu} ${styles.menuOpen} ${styles.dialogClose}`} aria-label="Close menu" onClick={() => { restoreMobileFocus.current = true; setMobileOpen(false); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
       <nav className={styles.mobileLinks} aria-label="Mobile navigation links">
         <Link href="/work" onClick={closeForNavigation} aria-current={active("/work") ? "page" : undefined}>Work</Link>
-        <details><summary>Services <Icon name="chevron" className={styles.chevron}/></summary><div>{services.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></details>
-        <details><summary>Industries <Icon name="chevron" className={styles.chevron}/></summary><div>{industries.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></details>
+        <details className="wd-disclosure"><summary>Services <i className="wd-disclosure-mark" aria-hidden="true"/></summary><div className="wd-drawer"><div>{services.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></div></details>
+        <details className="wd-disclosure"><summary>Industries <i className="wd-disclosure-mark" aria-hidden="true"/></summary><div className="wd-drawer"><div>{industries.map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label} <ArrowIcon/></Link>)}</div></div></details>
+        <Link href="/pricing" onClick={closeForNavigation}>Pricing</Link>
         {links.slice(1).map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}
         <Link href="/contact" onClick={closeForNavigation} className={`${styles.cta} liquid-cta`}>Start a project <ArrowIcon/></Link>
       </nav>

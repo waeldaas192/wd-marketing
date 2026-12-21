@@ -132,3 +132,41 @@ html[data-color-scheme="dark"] .button-ghost { background: var(--surface); }
 html[data-ui-ready="true"] body { transition: background-color 180ms ease, color 180ms ease; }
 @media (prefers-reduced-motion: reduce) { html[data-ui-ready="true"] body { transition: none; } }
 html[data-motion="paused"] body { transition: none; }
+
+/* Shared state indicator. One bar stays fixed while the other folds away. */
+.wd-disclosure-mark {
+  position:relative; flex:none; display:grid; place-items:center;
+  width:38px; height:38px; border:1px solid var(--wd-rule); border-radius:50%;
+  color:var(--wd-ink); transition:background-color .24s,color .24s,border-color .24s;
+}
+.wd-disclosure-mark::before,.wd-disclosure-mark::after {
+  content:""; position:absolute; width:15px; height:2px; background:currentColor;
+  border-radius:2px; transform-origin:center;
+}
+.wd-disclosure-mark::after {
+  transform:rotate(90deg); transition:transform .32s var(--wd-open),opacity .18s;
+}
+:is([aria-expanded=true],.wd-disclosure[open]>summary) > .wd-disclosure-mark {
+  background:var(--wd-berry); border-color:var(--wd-berry); color:white;
+}
+:is([aria-expanded=true],.wd-disclosure[open]>summary) > .wd-disclosure-mark::after {
+  transform:rotate(0); opacity:0;
+}
+.wd-disclosure > summary {list-style:none}
+.wd-disclosure > summary::-webkit-details-marker{display:none}
+.wd-drawer{min-height:0;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  @supports selector(details::details-content) {
+    html[data-motion="running"] .wd-disclosure::details-content{
+      display:grid;grid-template-rows:0fr;opacity:0;
+      transition:grid-template-rows .36s var(--wd-open),opacity .2s,content-visibility .36s allow-discrete;
+    }
+    html[data-motion="running"] .wd-disclosure[open]::details-content{grid-template-rows:1fr;opacity:1}
+  }
+}
+html:has([data-home-page]){scroll-padding-top:20px}
+html[data-motion=paused]{scroll-behavior:auto}
+html[data-motion=paused] .wd-disclosure-mark,
+html[data-motion=paused] .wd-disclosure-mark::after{transition:none}
+@media(prefers-reduced-motion:reduce){.wd-disclosure-mark,.wd-disclosure-mark::after{transition:none}}
+@media(forced-colors:active){.wd-disclosure-mark::before,.wd-disclosure-mark::after{background:ButtonText;forced-color-adjust:none}}

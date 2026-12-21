@@ -185,3 +185,41 @@
  .header[data-tone="daylight"] .menu{width:9vw;min-width:0;padding:0}
 }
 @media(max-width:365px){.header[data-tone="daylight"] .brandName{font-size:3.85vw}.header[data-tone="daylight"] .cta i{display:none}:global(html) .header[data-tone="daylight"] .actions>.cta{padding:0 3vw;height:36px}}
+
+/* Use a brand ring for keyboard travel, no tap or auto-focus rectangle on the close control. */
+.dialog,.menu{-webkit-tap-highlight-color:transparent}
+.dialog{--accent:var(--wd-berry);scroll-padding-top:86px}
+.dialogBar{position:sticky;top:0;background:inherit}
+.dialogBar strong{display:inline-flex;align-items:center;gap:9px;font:700 1.15rem/1 var(--wd-head);letter-spacing:-.048em}
+.dialogBar strong img{height:auto}
+.dialogBar .dialogClose{border-radius:50%;background:#f6f2f5;box-shadow:none;outline:none}
+.dialogBar .dialogClose:focus-visible,.menu:focus-visible{outline:2px solid var(--wd-berry);outline-offset:3px}
+.dialog[data-pointer-open=true] .dialogBar .dialogClose:focus{outline:none;box-shadow:none}
+.dialog .mobileLinks details>div{padding:0;display:block}
+.dialog .mobileLinks .cta{background:linear-gradient(115deg,#a60655,#620961);font-size:1.1rem;letter-spacing:-.02em;min-height:54px;border:0;border-radius:48px}
+.dialog .mobileLinks>a:not(.cta),.dialog .mobileLinks summary{padding:17px 0;font-family:var(--wd-head);letter-spacing:-.035em}
+.dialog .mobileLinks details[open] summary{color:var(--wd-berry)}
+.dialog .mobileLinks details a{padding:11px 0;min-height:48px}
+.dialog .mobileLinks details a:hover{color:var(--wd-berry)}
+.dialog .mobileLinks summary :global(.wd-disclosure-mark){width:34px;height:34px}
+.header[data-tone="daylight"] .inner{width:calc(100% - var(--wd-edge) * 2)}
+:global(html) .header[data-tone="daylight"] .actions>.cta{min-height:44px}
+.header[data-tone="daylight"] .menu{min-width:44px;min-height:44px}
+.header[data-tone="daylight"] .link::after{background:var(--wd-berry)}
+:global(html[data-color-scheme=dark]) .dialog{--accent:#ffb6dd}
+:global(html[data-color-scheme=dark]) .dialog .mobileLinks details[open] summary{color:#ffb6dd}
+:global(html[data-color-scheme=dark]) .dialogBar .dialogClose:focus-visible{outline-color:#ffb6dd}
+:global(html[data-color-scheme=dark]) .dialogBar img{filter:brightness(0) invert(1)}
+@media(max-width:720px){
+ .header[data-tone="daylight"] .inner{min-height:68px}
+ .header[data-tone="daylight"] .actions{gap:4px}
+ .header[data-tone="daylight"] .menu{width:44px;margin-right:-8px}
+}
+@media(max-width:370px){.header[data-tone="daylight"] .cta i{display:none}}
+@media(forced-colors:active){.dialogBar .dialogClose:focus-visible,.menu:focus-visible{outline-color:Highlight}}
+:global(html[data-color-scheme=dark]) .mobileLinks details:not([open]) summary :global(.wd-disclosure-mark){
+  color:#f6eaf3;border-color:#796878;
+}
+:global(html[data-color-scheme=dark]) .mobileLinks details[open] summary :global(.wd-disclosure-mark){
+  color:#21101c;background:#ffc1e2;border-color:#ffc1e2;
+}

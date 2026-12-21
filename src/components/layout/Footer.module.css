@@ -41,24 +41,42 @@
 :global(body:has([data-home-page])) footer.footer {padding:0;background:#fffeff;border:none;overflow:clip}
 :global(body:has([data-home-page])) .standard{display:none}
 :global(body:has([data-home-page])) .signature{
-  position:relative;color:white;display:grid;grid-template-columns:54.5% 17.6% 1fr auto;
-  background:linear-gradient(111deg,#160d1a,#240e22 54%,#460b36);padding:4.4vw 5.25vw 2.2vw;
-  gap:2.6vw 0;border-radius:2.5vw 2.5vw 0 0;font-size:max(16px,1.25vw);line-height:1.35
+  color:#fff;display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 1fr auto;
+  background:radial-gradient(ellipse at 95% 100%,#42112f 0%,transparent 60%),#1b101d;
+  padding:clamp(56px,6.3vw,104px) var(--wd-edge) 24px;
+  gap:clamp(36px,4vw,70px) var(--wd-gutter);font-size:1.04rem;line-height:1.4;
 }
-.signature a,.signature button{color:white;font-weight:500;display:flex;align-items:center;width:fit-content;gap:.5em}
-.signature :is(a,button,summary):hover{color:#ffb6d7;text-underline-offset:.3em;text-decoration:underline}
-.signature nav,.direct{display:flex;align-items:flex-start;flex-direction:column;gap:.72vw}
-.signature nav span{font-size:max(12px,.91vw);color:#ebcfe7;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.6vw}
-.signature .direct a:first-child{font-size:2.94vw;letter-spacing:-.043em;margin-bottom:1vw;line-height:1.24}
-.signature .direct a:nth-child(2){font-size:max(19px,1.6vw)}.direct span{color:#e4cfe0}
-.signature .back{justify-content:center;border:1px solid #ffffff80;width:max(45px,4.36vw);height:max(45px,4.36vw);border-radius:50%;transform:rotate(-90deg)}
+.signature a,.signature button{display:inline-flex;align-items:center;gap:.5em;min-height:44px;width:fit-content;max-width:100%;color:white;font-weight:500;transition:color .2s}
+.signature :is(a,button,summary):hover{color:#ffc3e6}
+.signature>nav,.direct{display:flex;align-items:flex-start;flex-direction:column;min-width:0}
+.signature>nav>span{font-size:.83rem;color:#dec5d7;letter-spacing:.035em;margin-bottom:12px}
+.signature .wordmark{font:700 1.38rem/1 var(--wd-head);letter-spacing:-.05em;margin-bottom:20px;gap:10px}
+.wordmark img{height:auto;filter:brightness(0) invert(1)}
+.signature .addressLink{letter-spacing:-.038em;font-size:clamp(1.2rem,2.06vw,2.14rem);line-height:1.2;overflow-wrap:anywhere}
+.direct a[href^="tel"]{font-size:clamp(1.15rem,1.5vw,1.5rem);margin:6px 0 14px;letter-spacing:-.018em}
+.direct>span{color:#e4d3e1;font-size:.98rem;line-height:1.65}
+.signature .back{justify-content:center;border:1px solid #ffffff60;width:52px;height:52px;border-radius:50%;transform:rotate(-90deg)}
+.signature .back:hover{background:#ffffff12}
 .directory,.legalRow{grid-column:1/-1}
-.directory summary{cursor:pointer;width:fit-content;font-size:max(15px,1.12vw)}
-.directory nav{margin-block:1.4em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em}
-.directory p{color:#e4cfe0}.legalRow{display:flex;align-items:center;border-top:1px solid #ffffff40;padding-top:2.1vw;gap:2vw;font-size:max(13px,1.04vw)}
-.legalRow span{margin-right:auto}.signature .pref{background:none;border:0;color:white;padding:0;font-size:inherit}
-@media(max-width:720px){
- :global(body:has([data-home-page])) .signature{padding:11vw 6vw 8vw;grid-template-columns:1fr 1fr auto;gap:8vw 0;border-radius:7vw 7vw 0 0}
- .direct{grid-column:1/-1}.signature nav,.direct{gap:3vw}.signature .direct a:first-child{font-size:6.4vw}.signature .direct a:first-child svg{width:5vw}
- .legalRow{flex-wrap:wrap;gap:3vw 4vw;padding-top:5vw}.legalRow span{width:100%}.directory nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.directory{border-block:1px solid #ffffff40}
+.directory summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:18px 0;font-weight:500}
+.directory summary :global(.wd-disclosure-mark){color:#fff;border-color:#ffffff66;background:transparent}
+.directory nav{padding:0 0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px}
+.directory nav a{font-size:1rem;color:#f6eaf3;overflow-wrap:anywhere}
+.legalRow{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;font-size:.925rem;margin-top:-16px;color:#e4d3e1}
+.legalRow span{margin-right:auto}.signature .pref{background:none;border:0;padding:0;font-size:inherit}
+@media(max-width:960px){
+  :global(body:has([data-home-page])) .signature{grid-template-columns:1fr 1fr auto}
+  .direct{grid-column:1/3}.signature .addressLink{font-size:clamp(1.08rem,4.9vw,2.1rem)}
+  .signature .back{grid-column:3;grid-row:1;width:46px;height:46px}
+  .signature>nav:nth-of-type(2){grid-column:2/4}
+  .directory nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legalRow{gap:4px 18px}.legalRow>span{flex-basis:100%;margin-bottom:6px}
+}
+@media(max-width:580px){
+  :global(body:has([data-home-page])) .signature{gap:32px 16px}
+  .direct{grid-column:1/-1;grid-row:1}.wordmark{padding-right:54px}.signature .addressLink{font-size:clamp(1.12rem,6vw,1.7rem)}
+  .signature .wordmark{font-size:1.14rem}.wordmark img{width:42px}
+  .legalRow{gap:4px 15px;font-size:.875rem}
+  .directory nav{grid-template-columns:minmax(0,1fr);gap:0}
 }

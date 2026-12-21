@@ -7,11 +7,11 @@ import { ArrowIcon, Icon } from "./Icons";
 import styles from "./GrowthEngine.module.css";
 
 const stages = [
-  { title: "Search", heading: "Be found for the right reason.", copy: "Connect technical SEO, useful content and local search to the problems your customers are trying to solve.", href: "/services/seo", link: "Explore organic growth", icon: "search" },
-  { title: "Traffic", heading: "Bring intent, not just visits.", copy: "Connect relevant search and paid campaigns to a clear offer, so the next click has a reason to become an enquiry.", href: "/services/paid-acquisition", link: "Explore paid acquisition", icon: "traffic" },
-  { title: "Experience", heading: "Make the next step feel obvious.", copy: "Fast pages, useful proof and clear calls to action help visitors understand your offer on every screen.", href: "/services/web-conversion", link: "Explore web and conversion", icon: "experience" },
-  { title: "Enquiry", heading: "Turn interest into a conversation.", copy: "Remove unnecessary form friction and connect enquiries to a follow-up process that your team can actually use.", href: "/services/web-conversion", link: "Explore conversion design", icon: "enquiry" },
-  { title: "Revenue", heading: "Measure what happens after the click.", copy: "Connect lead quality, CRM outcomes and acquisition costs before deciding where to invest next.", href: "/services/growth-infrastructure", link: "Explore growth infrastructure", icon: "revenue" },
+  { title: "Search", heading: "A homeowner searches for white quartz.", copy: "A page about white quartz worktops shows the finishes available and where the supplier can fit them.", href: "/services/seo", link: "See how SEO works", icon: "search" },
+  { title: "Traffic", heading: "The ad leads to the right collection.", copy: "A search for white quartz should take the customer straight to white quartz, saving a second search through the full catalogue.", href: "/services/paid-acquisition", link: "Explore Google Ads", icon: "traffic" },
+  { title: "Experience", heading: "Two finishes make the shortlist.", copy: "Clear photos help the customer compare the veining. Each colour has a direct route to a quote.", href: "/services/web-conversion", link: "Explore web design", icon: "experience" },
+  { title: "Enquiry", heading: "The fitter gets a useful brief.", copy: "The customer can share the finish, kitchen dimensions and postcode so the supplier knows what to price.", href: "/services/conversion-rate-optimisation", link: "Improve enquiry forms", icon: "enquiry" },
+  { title: "Revenue", heading: "Which enquiries became jobs?", copy: "Recording the outcome of each quote in a CRM lets the supplier compare booked work with the cost of each campaign.", href: "/services/growth-infrastructure", link: "Explore tracking and CRM", icon: "revenue" }
 ] as const;
 type IconName = (typeof stages)[number]["icon"];
 function StageIcon({ name }: { name: IconName }) {
@@ -216,8 +216,8 @@ export function GrowthEngine() {
   const start = points[0], end = points[points.length-1];
   const path = start && end ? `M ${start.x} ${start.y} L ${end.x} ${end.y}` : '';
   return <figure ref={figure} className={styles.engine} aria-label="WD growth system overview" data-growth-engine data-transfer-ms={TRANSFER_MS} data-dwell-ms={READ_MS} data-settle-ms={SETTLE_MS} data-selected={selected} data-phase={travelling?'travelling':auto?'reading':'paused'} data-animate={sceneEnabled?'on':'off'} onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={event=>{if(!(event.target as HTMLElement).closest('[data-journey-control]'))setFocused(true); if(detail.current?.contains(event.target as Node)){slideAnimations.current.forEach(animation=>animation.finish());}}} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}>
-    <div className={styles.top}><strong>WD / Growth system</strong><button data-journey-control type="button" className={styles.play} aria-label={playing?'Pause journey':'Play journey'} onClick={()=>{setFocused(false);setPlaying(value=>!value);}}><span>{playing?'Pause journey':'Play journey'}</span><Icon name={playing?'pause':'play'}/></button></div>
-    <div className={styles.intro}><p>From being discovered<br/><span>to being chosen.</span></p></div>
+    <div className={styles.top}><strong>Sample journey</strong><button data-journey-control type="button" className={styles.play} aria-label={playing?'Pause journey':'Play journey'} onClick={()=>{setFocused(false);setPlaying(value=>!value);}}><span>{playing?'Pause journey':'Play journey'}</span><Icon name={playing?'pause':'play'}/></button></div>
+    
     <div ref={rail} className={styles.rail}>
       <svg className={styles.connections} aria-hidden="true" focusable="false"><path d={path}/></svg>
       <svg className={styles.liquid} aria-hidden="true" focusable="false" data-liquid-layer data-active={travelling}>
@@ -250,6 +250,6 @@ export function GrowthEngine() {
         </div>
       </div>)}</div></div>
     </div>
-    <figcaption className={styles.caption}>A connected customer journey — not a live analytics report or a promise of results.</figcaption>
+    <figcaption className={styles.caption}>Illustrative example. Choose any stage to explore it.</figcaption>
   </figure>;
 }

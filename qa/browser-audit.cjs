@@ -9,6 +9,104 @@ const out = path.resolve('qa-results');
 fs.mkdirSync(out, { recursive: true });
 const report = { generatedAt: new Date().toISOString(), viewports: [], accessibility: [], routes: [], interactions: [], focusTrace: [], failures: [], notes: ['Automated checks are not complete WCAG conformance.', 'Root-text enlargement is not browser zoom.', 'Viewport emulation is not testing on physical phones.', 'Below-fold images are explicitly requested for complete screenshot/asset checks; production lazy loading is unchanged.', 'No Lighthouse or field Core Web Vitals score is claimed.'] };
 const check = (condition, message) => { if (!condition) report.failures.push(message); };
+async function checkSign(control, expanded, label) {
+  const bars = await control.locator('.wd-disclosure-mark').evaluate(el => {
+    const bar = side => getComputedStyle(el, side);
+    return { horizontal: bar('::before').content !== 'none' && bar('::before').opacity === '1',
+      vertical: bar('::after').content !== 'none' && bar('::after').opacity === '1' };
+  });
+  check(bars.horizontal && bars.vertical === !expanded, label + ' should display ' + (expanded ? 'minus' : 'plus'));
+}
+async function checkDisclosures(page, width) {
+  const first = page.locator('#sg-trigger0'), second = page.locator('#sg-trigger1');
+  const panel = page.locator('#sg-panel1');
+  await checkSign(first, true, 'First service');
+  await checkSign(second, false, 'Second service');
+  await second.click();
+  check(await first.getAttribute('aria-expanded') === 'false' && await second.getAttribute('aria-expanded') === 'true', 'Services must keep one entry open at a time');
+  check(await panel.evaluate(el => !el.inert && el.getBoundingClientRect().height > 0), 'Expanded service content must be available');
+  await checkSign(second, true, 'Selected service');
+  await page.locator('#services').screenshot({path:path.join(out,'services-open-'+width+'.png')});
+  await second.click();
+  check(await panel.evaluate(el => el.inert && el.getBoundingClientRect().height < 1), 'Collapsed service links must be out of reach');
+  await checkSign(second, false, 'Closed service');
+  await first.click();
+  for (const selector of ['#faq details', 'footer details.wd-disclosure']) {
+    if (selector.startsWith('footer')) {
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const bounds = await page.evaluate(() => {
+        const banner = document.querySelector('section[aria-label="Cookie choices"]');
+        return { footer:document.querySelector('footer').getBoundingClientRect().bottom,
+          limit:banner ? banner.getBoundingClientRect().top : window.innerHeight };
+      });
+      check(bounds.footer <= bounds.limit + 1, 'Cookie choices overlap the end of the footer at '+width+'px');
+    }
+    const row = page.locator(selector).last(), summary = row.locator('summary');
+    const before = await row.evaluate(el => el.open);
+    await summary.click();
+    check(await row.evaluate(el => el.open) !== before, selector + ' did not toggle');
+    await checkSign(summary, !before, selector);
+    await summary.click();
+    await checkSign(summary, before, selector);
+  }
+  await page.locator('footer').screenshot({path:path.join(out,'footer-'+width+'.png')});
+  report.interactions.push('Service content and plus/minus controls in services, FAQ and footer at '+width+'px');
+}
+async function checkProjectFlow(page, width) {
+  const portfolio = page.locator('#work');
+  const filters = portfolio.getByRole('group',{name:'Filter projects'});
+  const filter = filters.getByRole('button',{name:'Systems',exact:true});
+  await filter.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await filter.click();
+  const project = portfolio.locator('.sg-card');
+  check(await project.count()===1 && (await project.first().textContent()).includes('Classic Kitchens'), 'Systems filter must show the CRM project');
+  await project.first().click();
+  const study = portfolio.getByRole('dialog');
+  check(await study.isVisible() && (await study.getByRole('heading').textContent()).includes('Classic Kitchens'), 'Project dialog and selected case must match');
+  await page.keyboard.press('Escape');
+  await study.waitFor({state:'hidden'});
+  await filters.getByRole('button',{name:'All work',exact:true}).click();
+  check(await project.count()===4, 'All work must restore the four selected projects');
+
+  const start = page.locator('#start-a-project > button');
+  await start.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await start.click();
+  const brief = page.locator('.sg-brief[open]');
+  await brief.getByRole('button',{name:'Google Ads',exact:true}).click();
+  const destination = await brief.getByRole('link',{name:'Continue to the form'}).getAttribute('href');
+  check(destination === '/contact?service=google-ads', 'Brief must carry the selected service to the contact form');
+  await page.screenshot({path:path.join(out,'brief-'+width+'.png')});
+  await brief.getByRole('button',{name:'Close brief'}).click();
+  check(await start.evaluate(el=>document.activeElement===el), 'Close brief should restore the trigger focus');
+  report.interactions.push('Project filtering, matched dialog, briefing selection and focus return at '+width+'px');
+}
+async function heroClearance(page, width) {
+  // Reproduce the ribbon's scroll displacement even on CI machines without WebGL.
+  const result = await page.evaluate(() => {
+    const hero = document.querySelector('.sg-hero');
+    const link = hero.querySelector('.sg-lead .sg-textLink');
+    const controls = hero.querySelector('.sg-controls');
+    const previous = hero.style.getPropertyValue('--sg-scroll');
+    const gaps = [];
+    try {
+      for (const progress of [0, .25, .5, .75, 1]) {
+        const offset = hero.offsetHeight * progress;
+        window.scrollTo({top:offset,behavior:'instant'});
+        hero.style.setProperty('--sg-scroll', offset * .08 + 'px');
+        const bottom = Math.max(...[link,...link.children].map(el=>el.getBoundingClientRect().bottom));
+        gaps.push(controls.getBoundingClientRect().top - bottom);
+      }
+      return {width:window.innerWidth, min: Math.min(...gaps), max: Math.max(...gaps),
+        contained: controls.getBoundingClientRect().bottom <= hero.getBoundingClientRect().bottom};
+    } finally {
+      hero.style.setProperty('--sg-scroll', previous);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
+  check(result.min >= 23.5 && result.max-result.min <= 1 && result.contained,
+    'Hero action and divider must stay separated during scroll '+JSON.stringify(result));
+  console.log('Hero divider gap at '+width+'px = '+result.min.toFixed(1)+' to '+result.max.toFixed(1)+'px');
+}
 async function ready(page, route='/') {
   // Next.js can prefetch links after navigation. Network silence is not UI readiness.
   const response = await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -87,11 +185,18 @@ async function axe(page,label) {
       await page.setViewportSize({width,height:900});
       await ready(page);
       await imagesReady(page,`home-${width}`);
+      if (width<=720) await heroClearance(page,width);
       await page.evaluate(async () => { for (let y=0;y<document.body.scrollHeight;y+=700) { window.scrollTo(0,y); await new Promise(r=>setTimeout(r,100)); } window.scrollTo(0,0); });
       report.viewports.push({label:`home-${width}`, ...await layout(page,`home-${width}`)});
       await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
       if (width===390 || width===1440) await axe(page,`home-${width}`);
     }
+    for (const width of [709,710,720]) {
+      await page.setViewportSize({width,height:900});
+      await heroClearance(page,width);
+    }
+    await page.locator('.sg-hero').screenshot({path:path.join(out,'hero-720.png')});
+    report.interactions.push('Mobile hero action and divider at five scroll offsets across nine widths');
     await page.setViewportSize({width:1440,height:1000}); await ready(page); await imagesReady(page,'desktop-sections');
     await controlWeight(page.locator('header nav[aria-label="Primary navigation"] > a[href="/work"]'), 'Desktop navigation');
     await controlWeight(page.getByRole('banner').getByRole('link',{name:'Start a project',exact:true}), 'Desktop primary CTA');
@@ -100,6 +205,9 @@ async function axe(page,label) {
       const el = page.locator(`#${id}`); await el.scrollIntoViewIfNeeded();
       await el.screenshot({path:path.join(out,`${id}-1440.png`)});
     }
+    await page.evaluate(() => window.scrollTo(0,0));
+    await checkDisclosures(page, 1440);
+    await checkProjectFlow(page, 1440);
     await page.evaluate(() => window.scrollTo(0,0));
     const trigger=page.getByRole('button',{name:'Services',exact:true});
     await trigger.focus(); await page.keyboard.press('Enter');
@@ -143,6 +251,18 @@ async function axe(page,label) {
     report.interactions.push('Five growth stages, independent playback action, service links, pressed states and arrow/Home/End keys');
 
     await page.emulateMedia({reducedMotion:'no-preference'});
+    // Test the real transition as well as the instant reduced-motion path.
+    const animatedRow = page.locator('#sg-trigger2');
+    await animatedRow.click();
+    await page.waitForFunction(() => {
+      const panel = document.getElementById('sg-panel2');
+      return !panel.inert && panel.getBoundingClientRect().height > 0 && !panel.getAnimations({subtree:true}).length;
+    });
+    await checkSign(animatedRow, true, 'Animated service');
+    await animatedRow.click();
+    await page.waitForFunction(() => document.getElementById('sg-panel2').getBoundingClientRect().height < 1);
+    await checkSign(animatedRow, false, 'Animated service after closing');
+    report.interactions.push('Service panel opens and closes fully with motion enabled');
     await page.getByRole('button',{name:'Pause motion',exact:true}).click();
     check(await page.evaluate(()=>document.documentElement.dataset.motion==='paused'),'Motion pause control failed');
     check(await page.locator('[data-hero-stone="hero"] [data-vein]').first().evaluate(el=>getComputedStyle(el).animationName==='none'),'Decorative hero motion not stopped when paused');
@@ -161,10 +281,19 @@ async function axe(page,label) {
     report.interactions.push('Pause persistence, resume, offscreen suspension and system reduced motion');
 
     await page.setViewportSize({width:390,height:844}); await ready(page);
+    await checkDisclosures(page, 390);
+    await checkProjectFlow(page, 390);
+    await page.evaluate(() => window.scrollTo(0,0));
     await page.getByRole('button',{name:'Open menu',exact:true}).click();
     const dialog=page.locator('#mobile-navigation');
     await page.waitForFunction(()=>document.querySelector('#mobile-navigation')?.open === true);
     check(await dialog.evaluate(el=>el.open),'Mobile dialog did not open');
+    const closeMenu = dialog.getByRole('button',{name:'Close menu',exact:true});
+    check(await closeMenu.evaluate(el => getComputedStyle(el).outlineStyle === 'none' && getComputedStyle(el).boxShadow === 'none'), 'Pointer activation left a focus frame on Close');
+    await page.screenshot({path:path.join(out,'menu-pointer-390.png')});
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    check(await closeMenu.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'), 'Keyboard focus must remain visible on Close');
     await controlWeight(page.locator('#mobile-navigation[open] nav[aria-label="Mobile navigation links"] > a[href="/work"]'), 'Mobile navigation');
     for (const key of ['Tab','Shift+Tab']) {
       for(let i=0;i<10;i++) {
@@ -175,7 +304,10 @@ async function axe(page,label) {
       }
     }
     await axe(page,'mobile-menu-open'); await page.screenshot({path:path.join(out,'mobile-menu.png')});
-    await dialog.locator('summary',{hasText:'Services'}).click();
+    const mobileServices = dialog.locator('summary',{hasText:'Services'});
+    await checkSign(mobileServices, false, 'Mobile services');
+    await mobileServices.click();
+    await checkSign(mobileServices, true, 'Mobile services');
     await controlWeight(page.locator('#mobile-navigation[open] details[open] a[href]'), 'Mobile service navigation');
     await dialog.locator('summary',{hasText:'Industries'}).click();
     const industryHubCount=(fs.readFileSync(path.join(__dirname,'..','src','data','industryLinks.ts'),'utf8').match(/href: "\/industries\//g)||[]).length;
