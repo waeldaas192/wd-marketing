@@ -32,6 +32,15 @@ async function checkDisclosures(page, width) {
   await checkSign(second, false, 'Closed service');
   await first.click();
   for (const selector of ['#faq details', 'footer details.wd-disclosure']) {
+    if (selector.startsWith('footer')) {
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const bounds = await page.evaluate(() => {
+        const banner = document.querySelector('section[aria-label="Cookie choices"]');
+        return { footer:document.querySelector('footer').getBoundingClientRect().bottom,
+          limit:banner ? banner.getBoundingClientRect().top : window.innerHeight };
+      });
+      check(bounds.footer <= bounds.limit + 1, 'Cookie choices overlap the end of the footer at '+width+'px');
+    }
     const row = page.locator(selector).last(), summary = row.locator('summary');
     const before = await row.evaluate(el => el.open);
     await summary.click();

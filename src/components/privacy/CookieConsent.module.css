@@ -36,3 +36,26 @@
   .banner .actions button { padding:8px; }
   .banner .actions .settings { flex-basis:auto; }
 }
+
+/* Reserve the banner's actual height after the homepage footer, even with enlarged text. */
+:global(body:has([data-home-page])) .banner {
+  position:sticky;
+  inset:auto 0 0;
+  width:100%;
+  max-width:none;
+  padding:14px var(--wd-edge) max(14px,env(safe-area-inset-bottom));
+  border:0;
+  border-top:1px solid var(--wd-rule);
+  border-radius:0;
+  box-shadow:0 -5px 32px #270f2b0c;
+  color:var(--wd-ink);
+}
+:global(body:has([data-home-page])) .banner :is(.settings,a) {color:var(--wd-berry)}
+:global(body:has([data-home-page])) .banner .choice {border-radius:24px;border-color:#968b94}
+:global(body:has([data-home-page])) .banner .choice:hover {background:#f8f0f5}
+:global(body:has([data-home-page])) .banner :focus-visible {outline-color:var(--wd-berry)}
+@media(max-width:520px){
+  :global(body:has([data-home-page])) .banner .actions{gap:4px}
+  :global(body:has([data-home-page])) .banner .actions button{padding-inline:6px}
+  :global(body:has([data-home-page])) .banner .choice{flex:1 1 7rem}
+}
