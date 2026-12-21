@@ -127,8 +127,10 @@ export default function WebDesignPage() {
 
       <section className={seo.approach} id="web-pricing" aria-labelledby="pricing-title">
         <div className="container">
-          <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>One payment or<br /><span>ongoing support?</span></>} intro="A builder’s £350 website could include a homepage, services, recent projects, areas covered and a quote request page. If you need regular edits after launch, compare the monthly plans below." /></div>
-          <p className={styles.pricingNote}><Link href="/insights/website-cost-uk">Compare first-year website costs</Link> for a one-off build and both monthly plans.</p>
+          <div className={seo.sharedHeading}>
+            <SectionHeading id="pricing-title" kicker="Web design prices" title={<>One payment or<br /><span>ongoing support?</span></>} intro="A builder’s £350 website could include a homepage, services, recent projects, areas covered and a quote request page. If you need regular edits after launch, compare the monthly plans below." />
+            <p className={styles.pricingNote}><Link href="/insights/website-cost-uk">Compare first-year website costs</Link> for a one-off build and both monthly plans.</p>
+          </div>
           <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
           <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link>.</p>
         </div>

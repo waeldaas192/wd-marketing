@@ -33,8 +33,8 @@ export default function PricingPage() {
     <div className="container">
       <nav className={styles.jump} aria-label="Pricing sections">
         <a href="#websites">Websites</a>
-        <a href="#marketing">Ads &amp; social media</a>
-        <a href="#questions">Questions</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#questions">FAQs</a>
       </nav>
     </div>
 

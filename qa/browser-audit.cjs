@@ -396,6 +396,12 @@ async function axe(page,label) {
           const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>
             links.map(link => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? -1));
           check(targets.length === 5 && targets.every((y, i) => y >= 0 && (!i || y > targets[i - 1])), label + ': section links must follow page order');
+          const note = page.locator('#web-pricing a[href="/insights/website-cost-uk"]');
+          const clearance = await note.evaluate(link => {
+            const plans = document.querySelector('#web-pricing [data-cta-position="pricing"]');
+            return plans.getBoundingClientRect().top - link.closest('p').getBoundingClientRect().bottom;
+          });
+          check(clearance >= 16, label + ': cost guide must clear the pricing cards');
           const faq = page.locator('#web-faq details').first();
           await faq.locator('summary').press('Enter');
           check(await faq.evaluate(el => el.open), label + ': pricing answer opens by keyboard');
@@ -403,6 +409,8 @@ async function axe(page,label) {
           await page.evaluate(() => window.scrollTo(0, 0));
         }
         if (stem === 'pricing') {
+          const nav = page.locator('main nav[aria-label="Pricing sections"]');
+          check(await nav.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': pricing navigation must fit');
           for (const guide of ['website-cost-uk', 'wordpress-vs-custom-coded-websites', 'google-ads-vs-meta-ads-uk']) {
             check(await page.locator('main a[href="/insights/' + guide + '"]').isVisible(), label + ': missing guide ' + guide);
           }
