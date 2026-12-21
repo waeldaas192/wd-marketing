@@ -386,6 +386,9 @@ async function axe(page,label) {
       ['/services/conversion-rate-optimisation','cro-service'],
       ['/services/web-conversion','web-design'],
       ['/pricing','pricing'],
+      ['/industries/stone-worktops','stone-worktops'],
+      ['/industries/flooring-stone-restoration','flooring-stone-restoration'],
+      ['/industries/trades','trades'],
       ['/industries/construction','construction'],
       ['/industries/roofing','roofing'],
       ['/industries/kitchens-bathrooms','kitchens-bathrooms'],
@@ -397,17 +400,33 @@ async function axe(page,label) {
         check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
         if (route.startsWith('/industries/')) {
           const actions = page.locator('main [data-cta-position="hero"]');
-          const path = stem === 'kitchens-bathrooms' ? '/contact' : '/contact?service=seo';
+          const path = ['stone-worktops','trades','kitchens-bathrooms'].includes(stem) ? '/contact' : '/contact?service=seo';
           check(await actions.locator('a').first().getAttribute('href') === path, label + ': check the brief');
           const project = await actions.locator('a').last().getAttribute('href');
           const example = page.locator('main section[aria-labelledby="' + stem + '-work"] h3 a').first();
           check(await example.getAttribute('href') === project, label + ': featured work mismatch');
+          check(await page.locator('main [data-cta-position="closing"] a').getAttribute('href') === path, label + ': closing brief mismatch');
+          check(await page.locator('main details').count() === 5, label + ': check sector questions');
+          if (stem === 'stone-worktops') {
+            const metrics = page.locator('main dl dd');
+            check(await metrics.count() === 6 && await metrics.evaluateAll(nodes => nodes.every(el =>
+              el.getBoundingClientRect().right <= el.parentElement.getBoundingClientRect().right + 1 &&
+              parseFloat(getComputedStyle(el).fontSize) >= 14)), label + ': campaign figures must fit');
+          }
           const question = page.locator('main details').first();
           await question.locator('summary').press('Enter');
           check(await question.evaluate(el => el.open), label + ': first question opens by keyboard');
           await question.locator('summary').press('Enter');
           check(!await question.evaluate(el => el.open), label + ': first question closes by keyboard');
           await page.evaluate(() => window.scrollTo(0, 0));
+        }
+        if (route.startsWith('/insights/')) {
+          const section = {'seo-leads-guide':'worktop-example','landing-page-guide':'restoration-example','local-growth-guide':'worktop-follow-up'}[stem];
+          check(await page.locator('nav.article-toc a[href="#' + section + '"]').count() === 1, label + ': missing example in contents');
+          const hrefs = await page.locator('section#' + section + ' a').evaluateAll(els => els.map(el => el.getAttribute('href')));
+          for (const prefix of ['/industries/','/work/']) {
+            check(hrefs.some(href => href.startsWith(prefix)), label + ': missing related ' + prefix);
+          }
         }
         if (stem === 'web-design') {
           const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>

@@ -733,12 +733,26 @@ export const insightContent:Record<string,InsightSection[]>={
       links:[{label:"Local SEO for London service businesses",href:"/services/local-seo-london"}]
     },
     {
+      id:"worktop-example",title:"Follow one worktop search through to an estimate",
+      paragraphs:[
+        "Imagine a homeowner searching for a white quartz worktop fitted in their area. They have a kitchen plan but no product code. Send them to a page where they can compare white quartz in finished rooms, check the installation area and choose a colour. If you ask for a code before showing any slabs, you have given them a reason to leave.",
+        "At Stone Pro Worktops we brought ten supplier catalogues into one colour library. For SMA Marble we connected the selected colour, product code and image to the quote form. These are two ways to solve different problems. The first helps a buyer narrow the choice. The second saves an estimator from asking which slab they meant.",
+        "Try the journey on a phone. Pick a finish, start a quote and change the selection. Check that the new finish reaches the estimator. If it disappears, fix that handover before writing another colour page."
+      ],
+      bullets:[
+        "A visitor comparing colours should be able to save or share a choice.",
+        "A buyer with a drawing needs a way to send it with the selected material.",
+        "An estimator needs to know the fitting area and whether the customer wants supply only or installation."
+      ],
+      links:[{label:"Marketing for worktop suppliers",href:"/industries/stone-worktops"},{label:"Stone Pro colour library",href:"/work/stone-pro-worktops"},{label:"SMA Marble quote form",href:"/work/sma-marble"}]
+    },
+    {
       id:"page-design",title:"Answer the buying questions before asking for the enquiry",
       paragraphs:[
         "A useful service page explains what the work includes, who it suits, what affects scope and what happens after contact. Show real examples close to the decision they support. A project image is more useful when its caption explains the material, condition or work involved than when it is simply labelled with a keyword.",
-        "Use local detail where it reflects delivery: access restrictions, the survey process or the areas genuinely covered. Repeating the same copy across place names adds little help for a customer deciding whom to hire. The London Marble Stone project below is an example of WD Marketing's published project presentation, not a promise of equivalent search results."
+        "Use local detail where it reflects delivery: access restrictions, the survey process or the areas genuinely covered. Repeating the same copy across place names adds little help for a customer deciding whom to hire. For an example, look at how London Marble Stone connects its service pages to local projects and requests for an assessment."
       ],
-      links:[{label:"London Marble Stone website project",href:"/work/london-marble-stone"},{label:"Web design built around service enquiries",href:"/services/web-conversion"}]
+      links:[{label:"London Marble Stone website project",href:"/work/london-marble-stone"},{label:"SEO for restoration companies",href:"/industries/flooring-stone-restoration"},{label:"Web design built around service enquiries",href:"/services/web-conversion"}]
     },
     {
       id:"discovery",title:"Check that the intended page can be discovered",
@@ -758,12 +772,25 @@ export const insightContent:Record<string,InsightSection[]>={
       links:[{label:"GA4, GTM and CRM measurement",href:"/services/growth-infrastructure"}]
     },
     {
+      id:"agency-brief",title:"What should SEO lead generation services include?",
+      paragraphs:[
+        "Ask for a review of one landing page before discussing a long list of keywords. The agency should be able to explain which searches lead there, why the page suits those visitors and how you will recognise a useful enquiry.",
+        "For example, suppose a service page receives 12 genuine enquiries in a month. Four are outside your area and two more ask for a service you do not sell. Six qualify, giving a qualification rate of 50%. In this example, checking the coverage information and service description is a sensible first test. Keep a separate count of quotes and accepted jobs."
+      ],
+      bullets:[
+        "Ask for the starting figures, date range and definition of a qualified enquiry.",
+        "Request a list of changes by page, with a reason for each one and a named owner.",
+        "At the next review, bring examples of declined work and check whether the reasons have changed."
+      ],
+      links:[{label:"Discuss an SEO project",href:"/services/seo"},{label:"Marketing for tradespeople",href:"/industries/trades"}]
+    },
+    {
       id:"priorities",title:"Choose the next fix from the broken step",
       paragraphs:[
         "If a relevant page is not indexed, investigate eligibility and content before judging its conversion rate. If it receives relevant visits but few enquiries, inspect the offer, proof and contact journey. If enquiries arrive but rarely qualify, check the promises, coverage and qualification questions. If qualified leads do not become work, include follow-up and quotations in the review.",
         "Record the release date, the suspected bottleneck and the measure expected to change. Compare equivalent periods and note changes in seasonality, campaigns or capacity. Small samples can be inconclusive; they are a reason to collect more evidence, not to announce a ranking or revenue uplift."
       ],
-      links:[{label:"Conversion rate optimisation for lead generation",href:"/services/conversion-rate-optimisation"},{label:"Plan the local-service growth stack",href:"/insights/growth-stack-for-local-services"}]
+      links:[{label:"Conversion rate optimisation for lead generation",href:"/services/conversion-rate-optimisation"},{label:"Plan your local lead follow-up",href:"/insights/growth-stack-for-local-services"}]
     }
   ],
   "landing-page-before-more-ad-spend":[
@@ -775,6 +802,20 @@ export const insightContent:Record<string,InsightSection[]>={
       ],
       bullets:["Does the headline identify the service the visitor requested?","Is the service area clear without implying branches that do not exist?","Is the advertised offer visible and accurate?","Does the primary action explain what happens next?"],
       links:[{label:"Google's ad and landing-page guidance",href:"https://support.google.com/google-ads/answer/6238826?hl=en"},{label:"Google Ads management and paid acquisition",href:"/services/paid-acquisition"}]
+    },
+    {
+      id:"restoration-example",title:"Test a terrazzo advert against the survey request",
+      paragraphs:[
+        "Suppose a facilities manager searches for terrazzo restoration for a London entrance hall. They have photographs of worn areas and a deadline for reopening. If the advert promises an assessment, the page needs to explain who can assess that floor, what the visit involves and how to arrange it.",
+        "Read the page as the person booking the visit. Is there a commercial example? Can you explain access restrictions? Can you send a photo if you do not know the precise treatment? Ask the person who receives the request which detail they would still have to chase.",
+        "On the Marble & Stone Polishing site, a failed delivery shows a phone option. A successful enquiry receives a reference. Check both outcomes on a test site, then verify that the reference appears once in the receiving system."
+      ],
+      bullets:[
+        "If searches are for terrazzo polish to buy, review the terms attracting shoppers.",
+        "If the search matches but the page features a different material, correct the destination.",
+        "If survey requests arrive twice, compare the references before counting leads."
+      ],
+      links:[{label:"Marketing for restoration companies",href:"/industries/flooring-stone-restoration"},{label:"Marble & Stone Polishing enquiry system",href:"/work/marble-stone-polishing"}]
     },
     {
       id:"proof-and-scope",title:"Make scope and proof easy to judge",
@@ -830,7 +871,7 @@ export const insightContent:Record<string,InsightSection[]>={
     {
       id:"offer-and-capacity",title:"Define the work you want before choosing the tools",
       paragraphs:[
-        "Lead generation for a local service business needs more than a website and an advertising account. The customer must discover a suitable service, understand the offer, make contact and receive a useful response. This growth stack is a sequence of responsibilities that a small team can operate, not a shopping list of subscriptions.",
+        "A local lead generation system connects the first contact to a job record, a person responsible and a next action. Start with a simple test. When someone calls while you are on site and sends a photo later, can your team see both contacts and who should reply?",
         "Start with services, coverage, availability and the jobs you want. For a London contractor, travel, parking, surveys and crew capacity can affect whether an enquiry is commercially suitable. Make those limits visible where customers make decisions and use the same criteria when qualifying leads."
       ],
       bullets:["Choose one priority service and a realistic coverage area.","Name the person responsible for incoming enquiries.","Agree what makes a request qualified and what should be declined.","Set a response commitment only when the team can deliver it."]
@@ -839,7 +880,7 @@ export const insightContent:Record<string,InsightSection[]>={
       id:"capture-demand",title:"Build the service page and the proof around it",
       paragraphs:[
         "Give each distinct priority service a useful page with scope, suitability, process, project evidence and a clear next step. Connect relevant project pages back to the service. A prospective customer should be able to move from an example of the work to a conversation about their own property.",
-        "The MB Legacy Roofing case study is a published example of WD Marketing's approach to a local-service website. Review the structure and delivery details as project evidence; do not treat them as a forecast for another business. Keep unique service pages useful before expanding into location-specific content."
+        "For a roofer, a leak and a planned replacement call for different first steps. Keep a phone number within reach on the repair page. On the replacement page show a finished roof, explain the survey and let the homeowner request a visit."
       ],
       links:[{label:"MB Legacy Roofing website case study",href:"/work/mb-legacy-roofing"},{label:"Web design for service businesses",href:"/services/web-conversion"}]
     },
@@ -868,12 +909,27 @@ export const insightContent:Record<string,InsightSection[]>={
       links:[{label:"GA4, GTM, CRM and automation setup",href:"/services/growth-infrastructure"},{label:"SEO measurement focused on qualified leads",href:"/insights/seo-that-generates-leads"}]
     },
     {
+      id:"worktop-follow-up",title:"Follow a worktop enquiry from a photo to a plan",
+      paragraphs:[
+        "A homeowner sends a photo of a quartz kitchen on Sunday, calls on Monday and emails a drawing on Tuesday. That is one potential job. A person reviewing the inbox needs to know whether the colour has been identified, whether the address is in range and who has the drawing.",
+        "Here is a first reply an estimator could adapt. “Thanks for the kitchen photo. Do you have a drawing or rough lengths for the runs and island? Please include the fitting postcode so I can check the area. If the colour is the part you like, I can suggest a couple of close matches.”",
+        "Keep the photo, call notes and drawing together in the customer record. If the same customer later asks about a different property, give that job a separate record. This keeps the pipeline useful without miscounting follow-up messages as new enquiries."
+      ],
+      bullets:[
+        "Assign the request to someone who can confirm the material and coverage.",
+        "Keep a date for the next action while you wait for dimensions.",
+        "Record the estimate sent and whether the customer books a template visit."
+      ],
+      links:[{label:"Worktop marketing and quote requests",href:"/industries/stone-worktops"},{label:"Classic Kitchens & Bathrooms CRM",href:"/work/classic-kitchens-bathrooms-crm"}]
+    },
+    {
       id:"follow-up",title:"Give every enquiry an owner and a next action",
       paragraphs:[
         "A simple pipeline can move through new, contacted, qualified, survey or quote, and won or lost. Each active enquiry needs a responsible person and a next action. Record why work is declined or lost so repeated problems can change the marketing message or the operating process.",
         "Automate predictable hand-offs, task reminders and acknowledgements only after the manual process is clear. An acknowledgement should state that the request was received; it should not imply a booking or an approved quote. Test duplicate submissions, unavailable staff and failed notifications before relying on automation."
       ],
-      bullets:["New: confirm receipt and assign responsibility.","Contacted: record what was learned and whether another attempt is needed.","Qualified: confirm fit and the agreed survey or quotation step.","Quoted: record the next follow-up and any customer questions.","Won or lost: record the outcome and a useful reason."]
+      bullets:["Assign new requests and confirm receipt.","After each call, record what you learnt and when to try again.","Confirm the agreed visit or quotation step for suitable work.","Record the date to follow up each estimate.","When a customer decides, log the outcome and reason."],
+      links:[{label:"Marketing for tradesmen",href:"/industries/trades"},{label:"How FloorCare London handles assessments",href:"/work/floor-care-london"}]
     },
     {
       id:"review-the-loop",title:"Use a weekly review to choose the next improvement",
