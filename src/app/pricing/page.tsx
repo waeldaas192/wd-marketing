@@ -40,9 +40,10 @@ export default function PricingPage() {
 
     <section className="section" aria-labelledby="pricing-websites">
       <div className={`container ${styles.group}`} id="websites">
-        <SectionHeading id="pricing-websites" kicker="Websites" title="Website design prices." intro="Pay once for a five-page site, or spread the cost with a monthly plan that keeps it maintained."/>
+        <SectionHeading id="pricing-websites" kicker="Websites" title="Website design prices." intro="Pay once for up to five pages or choose a monthly plan that includes maintenance."/>
         <PricingPlans plans={websiteEnquiries}/>
-        <p className={styles.note}>Hosting is separate on both monthly plans. Online shops, migrations and integrations are quoted after a written scope. <Link href="/services/ecommerce-web-design">Explore ecommerce</Link> · <Link href="/contact?service=ecommerce">Plan my online shop</Link></p>
+        <p className={styles.note}>See <Link href="/services/web-conversion#web-pricing">what a five-page website can include</Link> or <Link href="/insights/website-cost-uk">compare first-year website costs</Link>. Hosting is separate on both monthly plans.</p>
+        <p className={styles.note}>For a larger build, <Link href="/insights/wordpress-vs-custom-coded-websites">compare WordPress and custom websites</Link>. We quote separately for migrations, integrations and <Link href="/services/ecommerce-web-design">ecommerce web design</Link>. <Link href="/contact?service=ecommerce">Plan my online shop</Link>.</p>
       </div>
     </section>
 
@@ -51,6 +52,7 @@ export default function PricingPage() {
         <SectionHeading id="pricing-marketing" kicker="Monthly management" title="Ads and social media management." intro="Monthly management for Google Ads, Meta Ads and social media. Prices exclude ad spend, which you pay directly to Google or Meta."/>
         <PricingPlans plans={marketingEnquiries}/>
         <ul className={styles.facts}>{facts.map(fact => <li key={fact.title}><span className={styles.factIcon} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">{fact.icon}</svg></span><span><strong>{fact.title}</strong>{fact.copy}</span></li>)}</ul>
+        <p className={styles.note}>Choosing where to spend your budget? <Link href="/insights/google-ads-vs-meta-ads-uk">Compare Google Ads and Meta Ads</Link> or <Link href="/insights/google-ads-management-cost-uk">work out the full cost of Google Ads</Link>.</p>
         <p className={styles.note}>Need SEO, tracking or a larger build? These are scoped individually. See <Link href="/services/seo">SEO</Link> and <Link href="/services/growth-infrastructure">tracking and growth infrastructure</Link>.</p>
       </div>
     </section>

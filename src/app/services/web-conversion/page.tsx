@@ -20,7 +20,7 @@ import pricing from "@/components/pricing/pricing.module.css";
 
 // URL stays /services/web-conversion: it is indexed and linked across the site.
 // This page targets "web design london"; conversion work has its own page.
-const description = "Web design in London from £350. Founder-led WordPress and custom-coded websites for small businesses, trades and ecommerce, with SEO foundations built in.";
+const description = "London web design agency for small businesses and trades. See real projects, compare WordPress and custom builds, and get up to five pages from £350.";
 export const metadata = pageMetadata("Web Design London | Websites from £350", description, "/services/web-conversion");
 
 // Real projects only, each with its own case study on this site.
@@ -42,12 +42,12 @@ const classic = getProject("classic-kitchens-bathrooms-crm");
 const plans = websiteEnquiries;
 
 const websiteTypes = [
-  { title: "Small business websites", copy: "A clear site for a local business or trade: what you do, where you work, proof of past jobs and an easy way to call or ask for a quote. This is where the five-page website starts.", output: "Up to five pages, from £350" },
-  { title: "WordPress websites", copy: "For businesses that want to edit pages, add projects or publish news themselves. We build on WordPress when practical content management matters more than custom features.", output: "Editable site with handover" },
-  { title: "Custom-coded websites", copy: "Hand-built sites on a modern stack, deployed on Cloudflare, for businesses that need speed, custom features or a client area. This website is built the same way.", output: "Custom-coded site on Cloudflare" },
+  { title: "Small business websites", copy: "If you run a decorating business, show a finished hallway, list the areas you cover and explain how to send photos for an estimate. A customer can check all three before calling.", output: "Up to five pages, from £350" },
+  { title: "WordPress websites", copy: "If you photograph every project and want to publish it yourself, WordPress lets you add the photos, location and job details using the same layout each time.", output: "Editable site with handover" },
+  { title: "Custom-coded websites", copy: "For a worktop supplier, a colour name alone tells a customer very little. A custom catalogue can narrow the range by material, finish and supplier before a customer requests a quote.", output: "Custom-coded site on Cloudflare" },
   { title: "Ecommerce and catalogue sites", copy: "Product, colour and category browsing built around how customers search and compare, whether the next step is checkout or a quote request.", output: "Catalogue and product journeys" },
-  { title: "Website redesign & SEO migration", copy: "Rebuilding an existing site without throwing away its search history. We review valuable pages, keep useful URLs where we can, map redirects and check the new site after launch.", output: "Redirect map and launch checks" },
-  { title: "Landing pages for ads", copy: "Single pages built for one campaign or one service, so the visitor lands on exactly what the advert promised.", output: "Campaign landing page" },
+  { title: "Website redesign & SEO migration", copy: "Before changing the design, we check which pages bring people in from Google. We keep useful URLs, map redirects for pages that move and test the enquiry routes after launch.", output: "Redirect map and launch checks" },
+  { title: "Landing pages for ads", copy: "A roof repair advert can lead straight to examples of similar repairs, the areas covered and a survey request. The visitor can make a decision without searching the rest of the site.", output: "Campaign landing page" },
 ];
 
 const included = [
@@ -65,16 +65,16 @@ const steps = [
   { title: "Launch and handover", copy: "We connect the domain, submit the sitemap to Google, test forms and calls, and hand over access. Support continues on a monthly plan if you want it." },
 ];
 
-const areas = ["Greenford", "Ealing", "Northwood", "Harrow", "Wembley", "Hillingdon & Uxbridge", "Watford", "Kensington & Notting Hill", "Central London"];
+const areas = ["Greenford", "Ealing", "Northwood", "Harrow", "Wembley", "Hillingdon & Uxbridge", "Watford", "Kensington & Notting Hill", "Wandsworth", "Central London"];
 
 const questions = [
   { question: "How much does a website cost in London?", answer: "Our websites start at £350 for up to five pages, paid once. You can also spread the cost at £40 a month for design and maintenance with small edits, or £120 a month if the site needs regular larger changes and new content. Hosting is not included in the monthly plans. Larger sites, ecommerce, migrations and integrations are quoted after a written scope." },
-  { question: "How long does it take to build a website?", answer: "It depends on the number of pages, how quickly content and photos are ready and how many rounds of changes are needed. The scope sets out the stages and what we need from you, so the timetable is agreed before work starts rather than guessed." },
+  { question: "How long does it take to build a website?", answer: "It depends on the number of pages, how quickly content and photos are ready and how many rounds of changes are needed. The scope sets out the stages and what we need from you, so we agree a timetable before work starts." },
   { question: "Do you build WordPress websites?", answer: "Yes. WordPress suits businesses that want to edit pages and add projects themselves. When speed, custom features or a client area matter more, we build a custom-coded site instead and explain why before you decide." },
-  { question: "Will my website be set up for Google?", answer: "Every site gets search foundations: page titles and descriptions, a clear heading structure, crawlable navigation, a sitemap and fast-loading pages. Ranking for competitive searches usually needs ongoing SEO work as well, which is a separate service." },
-  { question: "Can you redesign my website without damaging SEO?", answer: "We plan the move to avoid unnecessary losses: valuable pages are reviewed, redirects are mapped where URLs change, and the site is checked before and after launch. Rankings can still move after a major rebuild, so we do not promise that every position stays the same." },
-  { question: "Will I own the website?", answer: "Ownership, licences and handover are set out in the project agreement. Our normal approach is to leave you with access to your website, domain, hosting and measurement accounts rather than creating unnecessary dependency on WD Marketing." },
-  { question: "Who will I work with?", answer: "You work directly with Wael, the founder, from the first call to launch. There is no account manager passing messages to a separate team." },
+  { question: "Will my website be set up for Google?", answer: "We give each page a title, description and clear headings, and set up crawlable navigation and a sitemap. Ranking for competitive searches usually needs ongoing SEO work as well, which is a separate service." },
+  { question: "Can you redesign my website without damaging SEO?", answer: "We review valuable pages, map redirects where URLs change and check the site before and after launch. Rankings can still move after a major rebuild, so we do not promise that every position stays the same." },
+  { question: "Will I own the website?", answer: "The project agreement sets out ownership, licences and handover. We normally give you access to the website, domain, hosting and measurement accounts." },
+  { question: "Who will I work with?", answer: "You work directly with Wael, the founder, from the first call to launch. You can discuss design decisions with the person building your site." },
 ];
 
 const emailHref = `mailto:${site.email}?subject=${encodeURIComponent("Website quote — WD Marketing")}&body=${encodeURIComponent("Hello Wael,\n\nMy business: \nCurrent website (if any): \nPages or features I need: \nWhen I would like it live: \n\nName: \nPhone: \n")}`;
@@ -93,7 +93,7 @@ export default function WebDesignPage() {
       <div className="container">
         <nav className={ui.belt} aria-label="On this page">
           <a href="#web-work"><span>01</span> Selected work</a><a href="#web-pricing"><span>02</span> Website prices</a>
-          <a href="#web-types"><span>03</span> Build options</a><a href="#ecommerce"><span>04</span> Online shops</a>
+          <a href="#ecommerce"><span>03</span> Online shops</a><a href="#web-types"><span>04</span> Build options</a>
           <a href="#web-faq"><span>05</span> Questions</a>
         </nav>
       </div>
@@ -127,8 +127,8 @@ export default function WebDesignPage() {
 
       <section className={seo.approach} id="web-pricing" aria-labelledby="pricing-title">
         <div className="container">
-          <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>One payment or<br /><span>ongoing support?</span></>} intro="If you have your content ready and rarely need updates, start with the one-off option. Choose a monthly plan if you want me to maintain the site and make changes after launch." /></div>
-          <p className={styles.pricingNote}>Unsure which option fits? <Link href="/insights/website-cost-uk">Compare first-year website costs</Link>.</p>
+          <div className={seo.sharedHeading}><SectionHeading id="pricing-title" kicker="Web design prices" title={<>One payment or<br /><span>ongoing support?</span></>} intro="A builder’s £350 website could include a homepage, services, recent projects, areas covered and a quote request page. If you need regular edits after launch, compare the monthly plans below." /></div>
+          <p className={styles.pricingNote}><Link href="/insights/website-cost-uk">Compare first-year website costs</Link> for a one-off build and both monthly plans.</p>
           <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
           <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link>.</p>
         </div>
@@ -141,7 +141,7 @@ export default function WebDesignPage() {
             <article>
               <Link href="/services/ecommerce-web-design" className={ui.preview}><ProjectStage slug="exp-auto-parts"/></Link>
               <div className={ui.featureBody}><p className={ui.tag}>EXP Auto Parts</p><h3>Start with the car. Then find the part.</h3>
-              <p>The most useful search term might be a vehicle model, a year or a part number. We built a route for customers who have each of those starting points.</p>
+              <p>Some buyers know the part number. Others only know the vehicle model and year. We designed the <Link className={ui.read} href="/work/exp-auto-parts">EXP Auto Parts catalogue</Link> around both ways of searching.</p>
               <Link className={ui.read} href="/services/ecommerce-web-design">Explore ecommerce website design</Link>
               <div className={seo.actions}><Link className={seo.primaryButton} href="/contact?service=ecommerce">Plan my online shop <Arrow /></Link></div></div>
             </article>
@@ -151,7 +151,7 @@ export default function WebDesignPage() {
 
       <section className={seo.section} id="web-types" aria-labelledby="types-title">
         <div className="container">
-          <div className={seo.sharedHeading}><SectionHeading id="types-title" kicker="Website design services" title={<>The right website<br /><span>for how you sell.</span></>} intro="A local trade, a product catalogue and a business that edits its own pages need different builds. We choose the platform and structure around the job." /></div>
+          <div className={seo.sharedHeading}><SectionHeading id="types-title" kicker="Website design services" title={<>The right website<br /><span>for how you sell.</span></>} intro="Who will update the site, and what does a customer need to do before getting in touch? Those two answers help us choose between WordPress, a custom build and a redesign of your current site." /></div>
           <nav className={ui.divider} aria-label="Build decisions"><Link className={ui.read} href="/insights/wordpress-vs-custom-coded-websites">Should I choose WordPress or a custom build?</Link><Link className={ui.read} href="/services/technical-seo-london">Check the SEO risks of a redesign</Link></nav>
           <div className={seo.deliverables}>{websiteTypes.map((item, index) => <article key={item.title}><span className={seo.rowNumber}>0{index + 1}</span><h3>{item.title}</h3><div><p>{item.copy}</p><p className={seo.output}><span>Typical output</span>{item.output}</p></div></article>)}</div>
         </div>
@@ -159,11 +159,12 @@ export default function WebDesignPage() {
 
       <section className={seo.perspective} aria-labelledby="included-title">
         <div className={`container ${seo.perspectiveGrid}`}>
-          <div><p className={seo.eyebrow}>Built in from the start</p><h2 id="included-title">A good-looking site<br /><span>that Google can read.</span></h2></div>
+          <div><p className={seo.eyebrow}>Web design and SEO</p><h2 id="included-title">What’s included<br /><span>at launch?</span></h2></div>
           <div>
             <ul className={styles.included}>{included.map(item => <li key={item}>{item}</li>)}</ul>
-            <p>Want more enquiries from the visitors you already get, or ongoing search growth? Those are separate services that work with your new site.</p>
+            <p>If your site already gets visitors, we can review where they leave the enquiry form. Conversion reviews and ongoing SEO are quoted separately.</p>
             <div className={styles.links}>
+              <Link className={seo.textLink} href="/work/mb-legacy-roofing">See the MB Legacy Roofing site migration <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/services/seo">SEO services in London <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/services/conversion-rate-optimisation">Conversion rate optimisation <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/insights/landing-page-before-more-ad-spend">Fix the landing page before buying more clicks <Arrow diagonal /></Link>
@@ -198,10 +199,11 @@ export default function WebDesignPage() {
         <div className={`container ${seo.scopeGrid}`}>
           <div><p className={seo.eyebrow}>Web design across London</p><h2 id="london-title">Based in Greenford.<br /><span>Building for all of London.</span></h2></div>
           <div>
-            <p>WD Marketing is based in Greenford, West London. Most website work is done remotely, so we build for businesses across London and the wider UK, and can meet in person in West and North-West London when it helps.</p>
-            <p>Areas we often work in:</p>
+            <p>WD Marketing is a web design agency based in Greenford, West London. We can meet in person in West and North West London. Elsewhere in the UK, we review the site together remotely.</p>
+            <p>For <Link className={styles.captionLink} href="/work/stone-pro-worktops">Stone Pro Worktops in Hayes</Link>, we built a colour library that lets homeowners filter by material and supplier, then ask for a quote on a particular finish.</p>
+            <p>Areas we cover</p>
             <ul className={seo.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul>
-            <p>Sectors we know well:</p>
+            <p>Sectors we work with</p>
             <ul className={seo.areaList}>{industries.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
           </div>
         </div>
@@ -216,7 +218,7 @@ export default function WebDesignPage() {
 
       <section className={seo.enquiry} id="web-enquiry" data-cta-position="closing" aria-labelledby="enquiry-title">
         <div className={`container ${seo.enquiryGrid}`}>
-          <div><p className={seo.eyebrow}>Get a website quote</p><h2 id="enquiry-title">Tell us about<br /><span>the website you need.</span></h2><p>Send your business name, your current website if you have one and the pages you need. You will get a written scope and price before any work starts.</p></div>
+          <div><p className={seo.eyebrow}>Get a website quote</p><h2 id="enquiry-title">Tell us about<br /><span>the website you need.</span></h2><p>Send your current website if you have one, a job you’d like more of and how customers should get in touch. I’ll suggest the pages you need and confirm the scope and price in writing.</p></div>
           <div className={seo.enquiryAction}>
             <Link className={seo.primaryButton} href="/contact?service=website">Get my website quote <Arrow /></Link>
             <a className={seo.emailLink} href={emailHref}>Or email {site.email}</a>
