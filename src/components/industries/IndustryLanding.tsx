@@ -31,12 +31,23 @@ export type IndustryLandingCopy = {
   campaignsIntro?: string;
   ctaTitle: string;
   ctaCopy: string;
+  focus?: {
+    href: "/contact" | "/contact?service=seo";
+    action: string;
+    project: string;
+    workIntro: string;
+    servicesTitle: string;
+    servicesIntro: string;
+  };
 };
 
 export function IndustryLanding({ industry, copy }: { industry: IndustryPageData; copy: IndustryLandingCopy }) {
-  const { pathname, description } = copy;
+  const { pathname, description, focus } = copy;
   const featuredSlugs = new Set<string>(industry.projectSlugs);
   const featuredProjects = projects.filter(project => featuredSlugs.has(project.slug));
+  if (focus) {
+    featuredProjects.sort((a, b) => industry.projectSlugs.indexOf(a.slug) - industry.projectSlugs.indexOf(b.slug));
+  }
   const id = (part: string) => `${industry.slug}-${part}`;
   return <>
     <JsonLd data={serviceSchema({
@@ -47,6 +58,10 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
     })}/>
     <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: industry.name, href: pathname }]}/>
     <PageHero eyebrow={copy.eyebrow} title={industry.title} accent={industry.accent} intro={industry.summary}/>
+    {focus && <div className={`container ${styles.heroActions}`} data-cta-position="hero">
+      <Link className="button button-primary" href={focus.href}>{focus.action} <ArrowIcon/></Link>
+      <Link className={styles.inlineLink} href={`/work/${industry.projectSlugs[0]}`}>{focus.project} <ArrowIcon size={16}/></Link>
+    </div>}
 
     <section className="section" aria-labelledby={id("challenges")}>
       <div className="container">
@@ -74,7 +89,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
 
     <section className="section" aria-labelledby={id("work")}>
       <div className="container">
-        <SectionHeading id={id("work")} kicker="Selected real work" title={copy.workTitle} intro="These are genuine WD Marketing project pages, not AI-generated client mockups. We describe the delivered structure and customer experience; numerical outcomes are published only when independently verified."/>
+        <SectionHeading id={id("work")} kicker={focus ? "Selected work" : "Selected real work"} title={copy.workTitle} intro={focus?.workIntro ?? "These are genuine WD Marketing project pages, not AI-generated client mockups. We describe the delivered structure and customer experience; numerical outcomes are published only when independently verified."}/>
         <div className={styles.projectGrid}>
           {featuredProjects.map(project => {
             const asset = resolveMedia({ src: project.image, alt: project.imageAlt, width: 1800, height: 1200 });
@@ -84,7 +99,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
                 <p className="eyebrow">{project.sector}</p>
                 <h3><Link href={`/work/${project.slug}`}>{project.name}</Link></h3>
                 <p>{project.headline}</p>
-                <Link className={styles.inlineLink} href={`/work/${project.slug}`}>View genuine case study <ArrowIcon size={16}/></Link>
+                <Link className={styles.inlineLink} href={`/work/${project.slug}`}>{focus ? "View case study" : "View genuine case study"} <ArrowIcon size={16}/></Link>
               </div>
             </article>;
           })}
@@ -118,7 +133,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
 
     <section className="section" aria-labelledby={id("services")}>
       <div className="container">
-        <SectionHeading id={id("services")} kicker="Connected capabilities" title="Four services. One clear customer journey." intro="Build useful pages first, bring in the right local traffic, and measure completed enquiries rather than treating every click as a lead."/>
+        <SectionHeading id={id("services")} kicker={focus ? "Services" : "Connected capabilities"} title={focus?.servicesTitle ?? "Four services. One clear customer journey."} intro={focus?.servicesIntro ?? "Build useful pages first, bring in the right local traffic, and measure completed enquiries rather than treating every click as a lead."}/>
         <div className={styles.services}>
           {industry.services.map((service, index) => <article key={service.href} className={styles.service}>
             <span className={styles.number}>0{index + 1}</span>
@@ -140,13 +155,13 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
     </section>}
 
     <section className="section" aria-labelledby={id("cta")}>
-      <div className={`container ${styles.cta}`}>
+      <div className={`container ${styles.cta}`} data-cta-position={focus ? "closing" : undefined}>
         <div>
           <p className="eyebrow">Discuss your project</p>
           <h2 id={id("cta")}>{copy.ctaTitle}</h2>
           <p>{copy.ctaCopy}</p>
         </div>
-        <Link href="/contact" className="button button-primary">Start a project <ArrowIcon/></Link>
+        <Link href={focus?.href ?? "/contact"} className="button button-primary">{focus?.action ?? "Start a project"} <ArrowIcon/></Link>
       </div>
     </section>
   </>;
