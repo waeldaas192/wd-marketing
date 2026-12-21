@@ -386,12 +386,29 @@ async function axe(page,label) {
       ['/services/conversion-rate-optimisation','cro-service'],
       ['/services/web-conversion','web-design'],
       ['/pricing','pricing'],
+      ['/industries/construction','construction'],
+      ['/industries/roofing','roofing'],
+      ['/industries/kitchens-bathrooms','kitchens-bathrooms'],
     ]) {
       for (const [width,label] of [[375,`${stem}-mobile`],[1440,`${stem}-desktop`]]) {
         await page.setViewportSize({width,height:width===375?844:1000});
         await ready(page,route);
         await imagesReady(page,label);
         check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
+        if (route.startsWith('/industries/')) {
+          const actions = page.locator('main [data-cta-position="hero"]');
+          const path = stem === 'kitchens-bathrooms' ? '/contact' : '/contact?service=seo';
+          check(await actions.locator('a').first().getAttribute('href') === path, label + ': check the brief');
+          const project = await actions.locator('a').last().getAttribute('href');
+          const example = page.locator('main section[aria-labelledby="' + stem + '-work"] h3 a').first();
+          check(await example.getAttribute('href') === project, label + ': featured work mismatch');
+          const question = page.locator('main details').first();
+          await question.locator('summary').press('Enter');
+          check(await question.evaluate(el => el.open), label + ': first question opens by keyboard');
+          await question.locator('summary').press('Enter');
+          check(!await question.evaluate(el => el.open), label + ': first question closes by keyboard');
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
         if (stem === 'web-design') {
           const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>
             links.map(link => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? -1));

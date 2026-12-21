@@ -4,25 +4,33 @@ import { roofingIndustry } from "@/data/industries";
 
 const copy: IndustryLandingCopy = {
   pathname: "/industries/roofing",
-  description: "SEO for roofers, fast roofing websites and Google Ads for roofing companies in London and the UK. Real roofing projects, with calls tracked.",
+  description: "Roofing SEO services for UK roofers. Review local visibility, repair and replacement pages and survey requests. See two London roofing websites by WD Marketing.",
   schemaName: "SEO and Website Design for Roofing Companies",
   serviceType: "SEO, Web Design and Google Ads for Roofers",
   eyebrow: "Industries / Roofing",
-  challengeTitle: "Roofing work is won before the phone rings.",
-  challengeIntro: "Homeowners with a leak call one of the first roofers they find. Being one of them is a search problem, not a pricing problem.",
-  approachKicker: "How it works for roofers",
-  approachTitle: "Local SEO and websites for roofing companies.",
-  approachIntro: "The four pieces of work that decide whether a roofing company appears, gets trusted and gets the call.",
-  workTitle: "Real roofing projects.",
-  tradesKicker: "Go deeper",
-  tradesTitle: "See the roofing work in detail.",
-  tradesIntro: "Full case studies and related services.",
-  faqTitle: "Questions roofers ask first.",
-  ctaTitle: "Get more roofing jobs from your area.",
-  ctaCopy: "Tell us which roofing work you want more of and the areas you cover. We will look at your current visibility before recommending anything.",
+  challengeTitle: "Repair, replace or arrange a survey?",
+  challengeIntro: "The search term is a clue to what the homeowner needs next. The page should help them decide whether to call now or arrange a survey.",
+  approachKicker: "Roofing SEO services",
+  approachTitle: "What a roofing SEO agency checks.",
+  approachIntro: "We start with the types of work you want and the distance your crews can travel, then follow the route from search to survey.",
+  workTitle: "Two London roofing websites.",
+  tradesKicker: "Related work",
+  tradesTitle: "Planning a change to your website?",
+  tradesIntro: "Check the risks of a migration, improve a survey form or explore how other contractors present their work.",
+  faqTitle: "Choosing a roofing marketing agency.",
+  ctaTitle: "Repairs, replacements or both?",
+  ctaCopy: "Tell us which roofing jobs you want, the postcodes your team covers and where enquiries come from now. We’ll review the route from a local search to a survey.",
+  focus: {
+    href: "/contact?service=seo",
+    action: "Discuss roofing SEO",
+    project: "See MB Legacy Roofing",
+    workIntro: "MB Legacy Roofing needed a new website that retained useful pages. K&A Capital Roofing needed a clear choice between calling about a repair and booking a free survey.",
+    servicesTitle: "Support for your roofing business.",
+    servicesIntro: "Your starting point depends on whether customers struggle to find you, reach you or arrange a visit.",
+  },
 };
 
-export const metadata = pageMetadata("SEO for Roofers & Roofing Websites | UK", copy.description, copy.pathname);
+export const metadata = pageMetadata("Roofing SEO Agency UK | SEO for Roofers", copy.description, copy.pathname);
 
 export default function RoofingPage() {
   return <IndustryLanding industry={roofingIndustry} copy={copy}/>;
