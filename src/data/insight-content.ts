@@ -772,6 +772,19 @@ export const insightContent:Record<string,InsightSection[]>={
       links:[{label:"GA4, GTM and CRM measurement",href:"/services/growth-infrastructure"}]
     },
     {
+      id:"compare-sources",title:"How much does a qualified SEO enquiry cost?",
+      paragraphs:[
+        "Imagine two months with the same £600 SEO cost. In the first, 20 enquiries lead to four suitable jobs to quote for. In the second, 12 enquiries lead to six. The cost per enquiry rises from £30 to £50, yet the cost per qualified enquiry falls from £150 to £100.",
+        "These are illustrative figures. Allow each group the same time to progress, remove duplicate and test enquiries, and use the same definition of a suitable job. An expensive survey may still be worthwhile if it leads to a larger project. Check the value and margin on accepted quotes before increasing spend."
+      ],
+      bullets:[
+        "Choose one service and one group of enquiries received in the same period.",
+        "Divide the SEO cost assigned to that service by the number of qualified enquiries. If none qualified, report zero qualified enquiries and investigate the reasons.",
+        "Compare quotes issued, quotes accepted and the reasons jobs were declined. Keep unattributed enquiries separate."
+      ],
+      links:[{label:"See how a kitchen team follows up survey requests",href:"/work/classic-kitchens-bathrooms-crm"}]
+    },
+    {
       id:"agency-brief",title:"What should SEO lead generation services include?",
       paragraphs:[
         "Ask for a review of one landing page before discussing a long list of keywords. The agency should be able to explain which searches lead there, why the page suits those visitors and how you will recognise a useful enquiry.",

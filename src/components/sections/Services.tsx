@@ -18,12 +18,13 @@ const specialistServices = [
   { label: "Local SEO London", href: "/services/local-seo-london", copy: "Google Maps, local search and service-area visibility." },
   { label: "Technical SEO London", href: "/services/technical-seo-london", copy: "Crawling, indexation, canonicals, migrations and performance." },
   { label: "Meta Ads", href: "/services/meta-ads", copy: "Facebook and Instagram lead generation with CRM feedback." },
+  { label: "Social Media Management", href: "/services/social-media-management", copy: "Posts, Reels and replies for Instagram, Facebook and LinkedIn." },
 ] as const;
 
 export function Services() {
   return <section id="services" className={styles.section} data-studio-section="services" aria-labelledby="services-heading">
     <div className="container">
-      <SectionHeading id="services-heading" kicker="Capabilities" title={<>One growth system. <span>Not disconnected services.</span></>} intro="Web, search, paid acquisition and measurement designed to reinforce each other around one commercial objective." />
+      <SectionHeading id="services-heading" kicker="Capabilities" title={<>Where do customers <span>drop out?</span></>} intro="Choose the part of the enquiry process you want to improve first. Each service page shows examples and explains what the work involves." />
       <div className={styles.grid} data-studio-grid>
         {services.map((service, index) => <Link key={service.number} href={capabilities[index].href}
           className={styles.card} data-studio-card data-reveal="copy" data-reveal-order={index % 2}>
@@ -35,13 +36,13 @@ export function Services() {
           </div>
           <h3>{service.title}</h3><p>{service.description}</p>
           <ul className={styles.items}>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
-          <span className={styles.link}>Explore capability <ArrowIcon /></span>
+          <span className={styles.link}>Explore {service.title} <ArrowIcon /></span>
         </Link>)}
       </div>
       <div className={styles.specialists} aria-label="Specialist services">
         <div className={styles.specialistIntro}>
           <span>Specialist services</span>
-          <p>Go deeper when the bottleneck is specific.</p>
+          <p>Already know what needs attention?</p>
         </div>
         <div className={styles.specialistLinks}>
           {specialistServices.map(item => <Link key={item.href} href={item.href}><span><strong>{item.label}</strong><small>{item.copy}</small></span><ArrowIcon /></Link>)}

@@ -68,7 +68,7 @@ const steps = [
 const areas = ["Greenford", "Ealing", "Northwood", "Harrow", "Wembley", "Hillingdon & Uxbridge", "Watford", "Kensington & Notting Hill", "Wandsworth", "Central London"];
 
 const questions = [
-  { question: "How much does a website cost in London?", answer: "Our websites start at £350 for up to five pages, paid once. You can also spread the cost at £40 a month for design and maintenance with small edits, or £120 a month if the site needs regular larger changes and new content. Hosting is not included in the monthly plans. Larger sites, ecommerce, migrations and integrations are quoted after a written scope." },
+  { question: "How much does a website cost in London?", answer: "Our websites start at £350 for up to five pages, paid once. For ongoing support, Website Care covers design, maintenance and small edits at £40 a month (£480 over 12 months). Website Growth includes larger changes and new content at £120 a month (£1,440 over 12 months). Hosting is not included in the monthly plans. Larger sites, ecommerce, migrations and integrations are quoted after a written scope." },
   { question: "How long does it take to build a website?", answer: "It depends on the number of pages, how quickly content and photos are ready and how many rounds of changes are needed. The scope sets out the stages and what we need from you, so we agree a timetable before work starts." },
   { question: "Do you build WordPress websites?", answer: "Yes. WordPress suits businesses that want to edit pages and add projects themselves. When speed, custom features or a client area matter more, we build a custom-coded site instead and explain why before you decide." },
   { question: "Will my website be set up for Google?", answer: "We give each page a title, description and clear headings, and set up crawlable navigation and a sitemap. Ranking for competitive searches usually needs ongoing SEO work as well, which is a separate service." },
@@ -164,7 +164,7 @@ export default function WebDesignPage() {
           <div><p className={seo.eyebrow}>Web design and SEO</p><h2 id="included-title">What’s included<br /><span>at launch?</span></h2></div>
           <div>
             <ul className={styles.included}>{included.map(item => <li key={item}>{item}</li>)}</ul>
-            <p>If your site already gets visitors, we can review where they leave the enquiry form. Conversion reviews and ongoing SEO are quoted separately.</p>
+            <p>If your current website already brings in enquiries, tell us which pages lead to calls or quotes. We can check what to keep before changing the design. Conversion reviews and ongoing SEO are quoted separately.</p>
             <div className={styles.links}>
               <Link className={seo.textLink} href="/work/mb-legacy-roofing">See the MB Legacy Roofing site migration <Arrow diagonal /></Link>
               <Link className={seo.textLink} href="/services/seo">SEO services in London <Arrow diagonal /></Link>
