@@ -1,4 +1,4 @@
-const primaryPaths = new Set(["/", "/about", "/contact", "/work", "/insights", "/services", "/pricing", "/privacy", "/terms", "/cookies",
+const primaryPaths = new Set(["/", "/about", "/contact", "/work", "/insights", "/services", "/pricing", "/website-cost-calculator", "/privacy", "/terms", "/cookies",
   "/industries/stone-worktops", "/industries/trades", "/industries/roofing", "/industries/kitchens-bathrooms", "/industries/construction", "/industries/flooring-stone-restoration",
   "/services/ecommerce-web-design", "/services/web-conversion", "/services/seo", "/services/local-seo-london", "/services/technical-seo-london", "/services/paid-acquisition", "/services/meta-ads", "/services/social-media-management", "/services/conversion-rate-optimisation", "/services/growth-infrastructure",
   "/work/bunyan-london",
