@@ -109,7 +109,7 @@ export default function SeoPage() {
             <h3>West London example: Stone Pro Worktops, Hayes</h3>
             <p>For this Hayes worktop supplier and installer, we focused search visibility on material and service pages and a dedicated Hayes page. Customers can compare colours in the catalogue and request a fitted quote. We kept catalogue variants with limited search demand out of the index while leaving them available to browse.</p>
             <Link className={styles.textLink} href="/work/stone-pro-worktops">Read the Stone Pro Worktops case study <Arrow diagonal /></Link>
-            <p>When you review performance, separate requests for samples from enquiries for supply and fitting. Our <Link href="/insights/seo-that-generates-leads#lead-quality">guide to measuring qualified SEO enquiries</Link> shows how to compare those outcomes.</p>
+            <p>When you review performance, separate requests for samples from enquiries for supply and fitting. Our <Link href="/insights/seo-that-generates-leads#compare-sources">worked example of cost per qualified enquiry</Link> shows how to compare those outcomes.</p>
             <p>Areas we cover include:</p>
             <ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul>
             <p>Much of our search work is for specialist trades and service businesses:</p>
