@@ -71,9 +71,9 @@ export default function CroPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="cro-title"><span>Conversion Rate Optimisation Agency London.</span>Turn more visits into qualified enquiries.</h1>
-              <p>WD Marketing helps London businesses improve the commercial journey between a visit and an enquiry. We analyse message match, page structure, trust, forms, calls, mobile behaviour, GA4, GTM and available CRM outcomes so conversion decisions are based on evidence rather than cosmetic changes.</p>
+              <p>Which visitors start a quote and never finish? We test the journey on a phone, check what GA4 and GTM record, then compare completed enquiries with the jobs your team can actually quote for.</p>
               <div className={styles.actions}><Link href="/contact?service=cro" className={`${styles.primary} liquid-cta`}>Review my website enquiries <Arrow /></Link><a href="#cro-process" className={styles.textLink}>See the process <Arrow /></a></div>
-              <p className={styles.reassurance}>Founder-led · Lead-generation CRO · No invented uplift claims · Scope agreed before implementation.</p>
+              <p className={styles.reassurance}>Send one landing page and tell us what a good enquiry looks like.</p>
             </div>
             <CroJourney />
           </div>
@@ -91,7 +91,7 @@ export default function CroPage() {
         <div className="container">
           <div className={styles.heading}>
             <div><h2 id="audit-deliverables-title">What you get from a CRO audit</h2></div>
-            <p>A written review of the agreed pages and enquiry routes, with evidence and a plan your team can use.</p>
+            <p>For each route we review, you can see where a visitor gets stuck, what to change and how to tell whether it helped.</p>
           </div>
           <div className={styles.auditGrid}>{[
             {title: "A record of the issues", copy: "For each finding, see the page or step affected, the evidence behind it and what a visitor is trying to do."},
@@ -108,6 +108,15 @@ export default function CroPage() {
             </article>
           </div>
         </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="quote-check-title">
+          <div className="container">
+            <div className={styles.heading}>
+              <div><h2 id="quote-check-title">How we check a two-step quote form</h2></div>
+              <p>Try leaving a required field blank. Can you see what to fix, go back and keep your answers? In GA4, a validation error should identify the field without recording what you typed. Moving to step two should never count as an enquiry. We check that a saved request reaches the right person and appears once in your reporting.</p>
+            </div>
+          </div>
       </section>
 
       <section className={styles.qualitySection} aria-labelledby="quality-title"><div className={`container ${styles.qualityGrid}`}><div><p>FROM CONVERSION TO LEAD QUALITY</p><h2 id="quality-title">A form submission is a signal. A qualified enquiry is a business outcome.</h2></div><div><p>Where CRM and sales-process data are available, we structure the journey so the website can be reviewed against what happens after the initial action.</p><div className={styles.pipeline} aria-label="Lead-quality journey"><span>Enquiry</span><i>→</i><span>Contacted</span><i>→</i><span>Qualified</span><i>→</i><span>Quote</span><i>→</i><span>Won / Lost</span></div><strong>This helps prevent the site from being optimised toward a high volume of low-value enquiries.</strong></div></div></section>

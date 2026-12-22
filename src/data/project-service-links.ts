@@ -12,6 +12,7 @@ export const workAuthorityPriority = [
 
 const projectServiceLinks: Record<string, readonly ProjectServiceLink[]> = {
   "classic-kitchens-bathrooms-crm": [
+    { label: "Measure enquiries and follow-up", href: "/services/conversion-rate-optimisation#quality-title" },
     { label: "CRM & Automation", href: "/services/growth-infrastructure" },
     { label: "Meta Ads", href: "/services/meta-ads" },
     { label: "Web Design & Conversion", href: "/services/web-conversion" },
@@ -64,6 +65,7 @@ const projectServiceLinks: Record<string, readonly ProjectServiceLink[]> = {
     { label: "Growth Infrastructure", href: "/services/growth-infrastructure" },
   ],
   "km-capital-roofing": [
+    { label: "Review the survey enquiry journey", href: "/services/conversion-rate-optimisation#audit-deliverables" },
     { label: "Web Design & Conversion", href: "/services/web-conversion" },
     { label: "Local SEO London", href: "/services/local-seo-london" },
   ],

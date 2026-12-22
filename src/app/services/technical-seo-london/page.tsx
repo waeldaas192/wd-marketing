@@ -21,7 +21,7 @@ export const metadata = pageMetadata(
 const deliverables = [
   {
     title: "Technical SEO audit",
-    copy: "We establish what Google and users can actually access, which pages matter commercially, and where technical issues are creating ambiguity, waste or lost opportunity.",
+    copy: "We compare the pages that used to bring enquiries with the URLs Google can reach today. Each priority comes with an example, a proposed fix and a way to check it.",
     output: "Prioritised technical issue map",
   },
   {
@@ -81,6 +81,10 @@ const questions = [
   {
     question: "What is Technical SEO?",
     answer: "Technical SEO is the work that helps search engines access, render, interpret and index the right pages while reducing conflicting signals. It includes crawling, indexation, canonicals, architecture, redirects, structured data, performance and migration controls.",
+  },
+  {
+    question: "What does a technical SEO audit give my developer?",
+    answer: "A useful ticket names the affected URLs, shows the current behaviour and sets a test for the fix. For example, an old repair page might redirect to the homepage even though the repair service still exists. Point the old address straight to the repair page, update internal links and check that the destination loads successfully and names itself as canonical. Then monitor the old and new URLs in Search Console.",
   },
   {
     question: "Do I need a Technical SEO audit?",
@@ -147,12 +151,12 @@ export default function TechnicalSeoLondonPage() {
                 <span>Technical SEO London.</span>
                 Make every important page easier to crawl, index and understand.
               </h1>
-              <p className={base.intro}>Founder-led Technical SEO audits and implementation for London businesses that need clearer crawl paths, cleaner indexation, stronger site architecture and safer migrations.</p>
+              <p className={base.intro}>Lost search traffic after a rebuild? Seeing the wrong page in Google? Our London team traces the problem from the search result to the affected URLs and tests the fix with you or your developer.</p>
               <div className={base.actions}>
-                <a className={base.primaryButton} href="/contact?service=seo" data-cta-position="hero">Discuss my SEO priorities <Arrow /></a>
+                <a className={base.primaryButton} href="/contact?service=seo" data-cta-position="hero">Request a technical review <Arrow /></a>
                 <a className={base.textLink} href="#technical-seo-scope">See what we inspect <Arrow diagonal /></a>
               </div>
-              <p className={base.heroNote}>Audit. Prioritise. Implement. Validate.</p>
+              <p className={base.heroNote}>Send one affected URL and the date you first noticed the change.</p>
             </div>
 
             <div className={base.heroVisual}>
@@ -193,7 +197,7 @@ export default function TechnicalSeoLondonPage() {
               id="deliverables-title"
               kicker="Technical SEO services"
               title={<>Fix the foundation.<br /><span>Then strengthen what sits on it.</span></>}
-              intro="We do not prioritise issues because a crawler coloured them red. We prioritise them because they affect important URLs, search signals, user experience or the safety of a release."
+              intro="A broken link to your main booking page may matter more than hundreds of warnings about old feeds. We agree which services matter most before we rank the fixes."
             />
           </div>
 
@@ -302,7 +306,7 @@ export default function TechnicalSeoLondonPage() {
               id="work-title"
               kicker="Selected work"
               title={<>Technical decisions.<br /><span>Applied to real builds.</span></>}
-              intro="We do not manufacture ranking claims for a technical page. These examples show the architecture, migration and platform work that can sit underneath organic growth."
+              intro="A roofing migration, a stone catalogue and a vehicle parts store each need a different answer to the same question. Which URL should a customer find?"
             />
           </div>
 
@@ -403,7 +407,7 @@ export default function TechnicalSeoLondonPage() {
             <p>Send the URL, platform and the problem you are seeing — indexing, migration, duplicate URLs, crawl issues, performance or something less obvious.</p>
           </div>
           <div className={base.enquiryAction}>
-            <Link className={base.primaryButton} href="/contact?service=seo">Discuss my SEO priorities <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
+            <Link className={base.primaryButton} href="/contact?service=seo">Request a technical review <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
             <p>Opens a structured draft in your email app.<br />No Search Console or hosting passwords are needed at this stage.</p>
             <a className={base.emailLink} href={`mailto:${site.email}`}>{site.email}</a>
           </div>

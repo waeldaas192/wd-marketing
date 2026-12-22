@@ -5,18 +5,18 @@ import { servicePages } from "@/data/servicePages";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/structured-data";
 
-const description="Analytics, Google Tag Manager, CRM workflows and marketing automation built around reliable customer journeys and useful business decisions.";
+const description="Connect GA4 and Google Tag Manager to the way you handle enquiries. Track form errors, confirmed requests and the route from a new lead to a quote.";
 export const metadata=pageMetadata("GA4, GTM, CRM & Marketing Automation",description,"/services/growth-infrastructure");
 
 const infrastructurePageData = {
   ...servicePages.infrastructure,
   primaryCta: "Discuss my tracking setup",
   related: {
-    eyebrow: "Measurement connected to improvement",
-    title: "Tracking becomes more valuable when it explains where the conversion journey can improve.",
+    eyebrow: "From enquiry to quote",
+    title: "Which enquiries made it into your diary?",
     links: [
       { label: "Classic Kitchens & Bathrooms · From a Meta enquiry to a quote", href: "/work/classic-kitchens-bathrooms-crm" },
-      { label: "Conversion Rate Optimisation Agency London", href: "/services/conversion-rate-optimisation" },
+      { label: "How we test a two-step quote form", href: "/services/conversion-rate-optimisation#quote-check-title" },
       { label: "The growth stack for a local service business", href: "/insights/growth-stack-for-local-services" },
     ],
   },

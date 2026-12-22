@@ -56,9 +56,9 @@ export default function SeoPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="seo-title"><span>SEO agency London.</span>Built around the work you want to win.</h1>
-              <p className={styles.intro}>WD Marketing is an SEO company in London, based in Greenford in West London. We connect search strategy, practical website improvements and enquiry tracking to help businesses across West London and the wider city attract relevant opportunities.</p>
+              <p className={styles.intro}>Based in Greenford, our West London SEO agency helps service businesses turn searches into requests for quotes. We look at the work you want to win, the pages people find and what happens after they enquire.</p>
               <div className={styles.actions}><a className={styles.primaryButton} href="/contact?service=seo" data-cta-position="hero">Discuss my SEO priorities <Arrow /></a><a className={styles.textLink} href="#seo-work">Explore our work <Arrow diagonal /></a></div>
-              <p className={styles.heroNote}>Founder-led. Clear priorities. Agreed implementation.</p>
+              <p className={styles.heroNote}>Bring a service you want to grow and an example of a job you’d take again.</p>
             </div>
             <div className={styles.heroVisual}>
               <SeoImageSlot asset={seoImages.hero} number="01" priority />
@@ -95,7 +95,8 @@ export default function SeoPage() {
           <div>
             <p className={styles.eyebrow}>SEO in West &amp; North-West London</p>
             <h2 id="london-title">Based in Greenford.<br /><span>Working across London.</span></h2>
-            <p>From Greenford, we help businesses across West London and the wider UK decide which services and locations to focus on first. We start with your website, the jobs you want more of and the search or enquiry data you already collect. Most work is delivered remotely, with a call or meeting where it helps.</p>
+            <p>A supplier in Hayes might deliver across London but only fit within a smaller area. A customer choosing a colour needs a catalogue. Someone looking for installation needs coverage, recent work and a way to request a fitted price. We check which page each search reaches before proposing new content.</p>
+            <p>We work from Greenford with businesses across West London and the UK. Most reviews run remotely, with a call or meeting where it helps.</p>
             <h3>What you get from the initial SEO review</h3>
             <ul>
               <li>A baseline of how customers find your priority services and which pages they land on, using Search Console data where available.</li>
@@ -108,6 +109,7 @@ export default function SeoPage() {
             <h3>West London example: Stone Pro Worktops, Hayes</h3>
             <p>For this Hayes worktop supplier and installer, we focused search visibility on material and service pages and a dedicated Hayes page. Customers can compare colours in the catalogue and request a fitted quote. We kept catalogue variants with limited search demand out of the index while leaving them available to browse.</p>
             <Link className={styles.textLink} href="/work/stone-pro-worktops">Read the Stone Pro Worktops case study <Arrow diagonal /></Link>
+            <p>When you review performance, separate requests for samples from enquiries for supply and fitting. Our <Link href="/insights/seo-that-generates-leads#lead-quality">guide to measuring qualified SEO enquiries</Link> shows how to compare those outcomes.</p>
             <p>Areas we cover include:</p>
             <ul className={styles.areaList}>{areas.map(area => <li key={area}>{area}</li>)}</ul>
             <p>Much of our search work is for specialist trades and service businesses:</p>
