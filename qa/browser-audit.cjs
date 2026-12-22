@@ -17,6 +17,74 @@ async function checkSign(control, expanded, label) {
   });
   check(bars.horizontal && bars.vertical === !expanded, label + ' should display ' + (expanded ? 'minus' : 'plus'));
 }
+async function cookieChecks(page, width) {
+  const dialog = page.locator('dialog[open][aria-labelledby="cookie-dialog-title"]');
+  const button = name => dialog.getByRole('button',{name, exact:true});
+  const choice = () => page.evaluate(() => JSON.parse(localStorage.getItem('wd_cookie_consent'))?.analytics);
+  await dialog.waitFor({state:'visible'});
+  const noOverflow = () => dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().width <= innerWidth);
+  check(await noOverflow(), 'Cookie dialog overflow at '+width);
+  check(await dialog.evaluate(el => el.matches(':modal') && el.contains(document.activeElement)), 'Cookie dialog must be modal and contain focus');
+  const a = await button('Accept analytics').boundingBox(), b = await button('Reject analytics').boundingBox();
+  check(Math.abs(a.width-b.width)<1 && a.height===b.height && a.height>=44, 'Unequal cookie controls at '+width);
+  check(await choice()===undefined && await page.locator('#wd-gtm').count()===0, 'Unexpected pre-consent tracking or saved choice');
+  const preview = await page.screenshot({path:path.join(out,'cookie-choices-'+width+'.jpg'),type:'jpeg',quality:84});
+  // Supply small, directly reviewable snapshots of this isolated first-visit fixture for the change review.
+  if (process.env.GITHUB_HEAD_REF?.startsWith('review/wd-cookie-')) {
+    for (const part of preview.toString('base64').match(/.{1,6000}/g)) console.log('CookieJPEG-'+width+' '+part);
+  }
+  await axe(page,'cookie-choices-'+width);
+  await button('Customise').click();
+  const toggle = dialog.getByRole('checkbox',{name:'Analytics', exact:true});
+  check(!await toggle.isChecked(), 'Optional analytics must start off');
+  await axe(page,'cookie-settings-'+width);
+  await toggle.check();
+  await page.keyboard.press('Escape');
+  await button('Customise').waitFor();
+  check(await choice()===undefined && await page.locator('#wd-gtm').count()===0,'Closing preferences must not grant consent');
+  if (width===390) {
+    await page.setViewportSize({width:320,height:568});
+    await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+    check(await noOverflow(), 'Cookie choices overflow with enlarged text');
+    await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+    await page.setViewportSize({width,height:900});
+  }
+  await button('Reject analytics').press('Enter');
+  await dialog.waitFor({state:'hidden'});
+  check(await choice()===false && await page.locator('#wd-gtm').count()===0,'Reject must keep analytics off');
+  await ready(page);
+  check(!await dialog.isVisible() && await page.locator('#wd-gtm').count()===0, 'Reject must persist after reload');
+  report.interactions.push('Cookie choices, settings, keyboard, rejection and reload at '+width);
+}
+async function checkWithdrawal(browser) {
+  const test = await browser.newPage({viewport:{width:375,height:740},reducedMotion:'reduce'});
+  try {
+    test.on('pageerror', error => report.failures.push('Cookie interaction error: '+error.message));
+    // No analytics provider or external delivery during consent tests.
+    await test.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+    await ready(test,'/cookies');
+    check(!await test.locator('dialog[open]').count(), 'Cookie policy must be readable without a decision');
+    await ready(test,'/website-cost-calculator');
+    const dialog = test.locator('dialog[open][aria-labelledby="cookie-dialog-title"]');
+    await dialog.getByRole('button',{name:'Accept analytics'}).click();
+    await dialog.waitFor({state:'hidden'});
+    check(await test.evaluate(()=>JSON.parse(localStorage.getItem('wd_cookie_consent')).analytics===true), 'Accept was not saved');
+    await ready(test,'/contact');
+    const settings = test.locator('footer').getByRole('button',{name:'Cookie settings'});
+    await settings.click();
+    check(await dialog.getByRole('checkbox').isChecked(), 'Preferences should show the saved decision');
+    await test.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    check(await settings.evaluate(el=>el===document.activeElement), 'Cookie settings did not restore focus');
+    await settings.click();
+    await dialog.getByRole('button',{name:'Reject analytics'}).click();
+    await dialog.waitFor({state:'hidden'});
+    check(await test.evaluate(()=>JSON.parse(localStorage.getItem('wd_cookie_consent')).analytics===false), 'Analytics withdrawal was not saved');
+    await ready(test,'/website-cost-calculator');
+    check(await test.locator('#wd-gtm').count()===0 && !await dialog.isVisible(),'Withdrawal must persist on navigation');
+    report.interactions.push('Cookie policy, affirmative choice, saved consent, focus return and withdrawal');
+  } finally { await test.close(); }
+}
 async function checkDisclosures(page, width) {
   const first = page.locator('#sg-trigger0'), second = page.locator('#sg-trigger1');
   const panel = page.locator('#sg-panel1');
@@ -35,7 +103,7 @@ async function checkDisclosures(page, width) {
     if (selector.startsWith('footer')) {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const bounds = await page.evaluate(() => {
-        const banner = document.querySelector('section[aria-label="Cookie choices"]');
+        const banner = document.querySelector('dialog[open][aria-labelledby="cookie-dialog-title"]');
         return { footer:document.querySelector('footer').getBoundingClientRect().bottom,
           limit:banner ? banner.getBoundingClientRect().top : window.innerHeight };
       });
@@ -182,9 +250,14 @@ async function axe(page,label) {
   page.on('pageerror', error => report.failures.push(`Browser runtime error: ${error.message}`));
   page.setDefaultTimeout(15000);
   try {
+    await checkWithdrawal(browser);
     for (const width of [320,360,375,390,430,640,768,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await ready(page);
+      if (width===320) {
+        await page.getByRole('button',{name:'Reject analytics',exact:true}).click();
+        await page.locator('#cookie-dialog-title').waitFor({state:'hidden'});
+      }
       await imagesReady(page,`home-${width}`);
       if (width<=720) await heroClearance(page,width);
       await page.evaluate(async () => { for (let y=0;y<document.body.scrollHeight;y+=700) { window.scrollTo(0,y); await new Promise(r=>setTimeout(r,100)); } window.scrollTo(0,0); });
@@ -208,16 +281,17 @@ async function axe(page,label) {
         console.log('Work layout',JSON.stringify(measurements));
         check(measurements.aligned && measurements.separate && measurements.contained, 'Featured project layout at '+width+'px');
         check(measurements.clearance >= 24 && measurements.projectTop < 830, 'Opening composition at '+width+'px');
-        // Review the returning visitor's layout separately from the first-visit banner tests.
-        const review = await browser.newPage({viewport:{width,height:900}, reducedMotion:'reduce'});
+        // Review the returning visitor's layout separately from the first-visit dialog tests.
+        const reviewContext = await browser.newContext({viewport:{width,height:900}, reducedMotion:'reduce'});
+        const review = await reviewContext.newPage();
+        review.on('pageerror', error => report.failures.push('Cookie preview error: '+error.message));
         try {
           await ready(review);
-          await review.getByRole('button',{name:'Reject optional',exact:true}).click();
-          await review.getByRole('region',{name:'Cookie choices'}).waitFor({state:'hidden'});
+          await cookieChecks(review,width);
           await imagesReady(review,'work-review-'+width);
           await review.screenshot({path:path.join(out,'studio-'+width+'.jpg'),type:'jpeg',quality:92,fullPage:true});
         } finally {
-          await review.close();
+          await reviewContext.close();
         }
       }
       if (width===390 || width===1440) await axe(page,`home-${width}`);

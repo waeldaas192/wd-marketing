@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { applyConsent, trackPage, trackContactClick, trackContactCta } from "@/lib/measurement";
 import { CONSENT_KEY, readConsent, writeConsent } from "@/lib/consent";
 import styles from "./CookieConsent.module.css";
@@ -11,11 +10,15 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false), [settings, setSettings] = useState(false);
   const [analytics, setAnalytics] = useState(false), [notice, setNotice] = useState("");
   const committedAnalytics = useRef(false);
-  const dialog = useRef<HTMLDialogElement>(null), returnFocus = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const policyPage = ["/privacy", "/cookies", "/terms"].includes(pathname);
+  const firstVisit = visible && !policyPage;
+  const openDialog = firstVisit || settings;
   useEffect(() => {
     const saved = readConsent(); committedAnalytics.current = saved?.analytics ?? false; applyConsent(saved); setVisible(!saved); setAnalytics(saved?.analytics ?? false);
-    const open = () => { setAnalytics(committedAnalytics.current); returnFocus.current = document.activeElement as HTMLElement; setSettings(true); };
-    const sync = () => { const value = readConsent(); committedAnalytics.current = value?.analytics ?? false; applyConsent(value); setAnalytics(value?.analytics ?? false); setVisible(!value); };
+    const open = () => { setAnalytics(committedAnalytics.current); setSettings(true); };
+    const sync = () => { const value = readConsent(); committedAnalytics.current = value?.analytics ?? false; applyConsent(value); setAnalytics(value?.analytics ?? false); setVisible(!value); setSettings(false); };
     const storage = (event: StorageEvent) => { if (event.key === CONSENT_KEY || event.key === null) sync(); };
     const expired = () => { committedAnalytics.current = false; setAnalytics(false); setVisible(true); };
     const click = (event: MouseEvent) => {
@@ -34,25 +37,85 @@ export function CookieConsent() {
     return () => { window.removeEventListener("wd-cookie-settings", open); window.removeEventListener("storage", storage); window.removeEventListener("wd-consent-expired", expired); document.removeEventListener("click", click); };
   }, []);
   useEffect(() => { trackPage(pathname); }, [pathname]);
-  useEffect(() => { if (settings) dialog.current?.showModal(); else dialog.current?.close(); }, [settings]);
-  function close() { setSettings(false); returnFocus.current?.focus(); }
+  // A single native dialog makes the page inert and restores focus on close.
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (!openDialog) {
+      if (element.open) element.close();
+      return;
+    }
+    if (!element.open) element.showModal();
+    element.scrollTop = 0;
+    heading.current?.focus({ preventScroll: true });
+  }, [openDialog, settings]);
+
   function save(value: boolean) {
-    const result = writeConsent(value); committedAnalytics.current = value; applyConsent(result.consent); setAnalytics(value); setVisible(false); close();
+    const result = writeConsent(value);
+    committedAnalytics.current = value;
+    applyConsent(result.consent);
+    setAnalytics(value);
+    setVisible(false);
+    setSettings(false);
     setNotice(result.persisted ? "Cookie preferences saved." : "Preferences applied for this page. Your browser could not save them for future visits.");
   }
+
   return <>
-    {visible && <section className={styles.banner} aria-label="Cookie choices">
-      <div><p>We use essential cookies. May we use analytics to understand visits and how you found us? <Link href="/cookies">Cookie policy</Link></p></div>
-      <div className={styles.actions}><button className={styles.choice} type="button" onClick={() => save(false)}>Reject optional</button><button className={styles.choice} type="button" onClick={() => save(true)}>Accept analytics</button><button className={styles.settings} type="button" onClick={event => { setAnalytics(committedAnalytics.current); returnFocus.current = event.currentTarget; setSettings(true); }}>Customise</button></div>
-    </section>}
-    <dialog ref={dialog} className={styles.dialog} aria-labelledby="cookie-dialog-title" aria-describedby="cookie-dialog-description" onCancel={event => { event.preventDefault(); close(); }} onClose={() => setSettings(false)}>
-      <header><div><p className={styles.label}>WD Marketing</p><h2 id="cookie-dialog-title">Cookie preferences</h2></div><button className={styles.close} type="button" onClick={close} aria-label="Close cookie preferences">×</button></header>
-      <p id="cookie-dialog-description">Choose which optional technologies we can use. Rejecting analytics will not affect your enquiry or access to the website.</p>
-      <div className={styles.category}><div><h3>Essential</h3><p>Keep the website secure, process your requests and remember your cookie choice.</p></div><span className={styles.always}>Always on</span></div>
-      <label className={styles.category}><div><h3>Analytics</h3><p>Google Analytics helps us understand visits and successful form submissions. Your form answers are not sent to Google Analytics.</p></div><input type="checkbox" checked={analytics} onChange={event => setAnalytics(event.target.checked)} aria-label="Allow analytics cookies"/></label>
-      <div className={styles.category}><div><h3>Advertising</h3><p>Advertising and remarketing tags are not enabled in this website setup.</p></div><span className={styles.always}>Not used</span></div>
-      <p className={styles.detail}>We remember your choice for 180 days. See our <Link href="/privacy" onClick={close}>privacy policy</Link> and <Link href="/cookies" onClick={close}>cookie policy</Link>.</p>
-      <div className={styles.actions}><button className={styles.choice} type="button" onClick={() => save(false)}>Reject optional</button><button className={styles.choice} type="button" onClick={() => save(true)}>Accept analytics</button><button className={styles.save} type="button" onClick={() => save(analytics)}>Save preferences</button></div>
+    <dialog ref={dialog} className={styles.dialog} aria-labelledby="cookie-dialog-title"
+      aria-describedby="cookie-dialog-description" onCancel={event => {
+        event.preventDefault();
+        if (settings) setSettings(false);
+        else save(false);
+      }}>
+      <div className={styles.bar}>
+        <span className={styles.label}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2 3.5 5.5V11c0 5.7 4.5 9.3 8.5 11 4-1.7 8.5-5.3 8.5-11V5.5L12 2Z"/>
+            <path d="m8.5 11.8 2.3 2.3 4.8-5"/>
+          </svg>
+          WD Marketing
+        </span>
+        {settings && <button type="button" className={styles.textButton}
+          onClick={() => setSettings(false)}>{firstVisit ? "Back" : "Close"}</button>}
+      </div>
+      <h2 ref={heading} tabIndex={-1} id="cookie-dialog-title">
+        {settings ? "Cookie settings" : "Your cookie choices"}
+      </h2>
+      {!settings ? <>
+        <p id="cookie-dialog-description">We use essential cookies to run this site. With your permission, Google Analytics helps us see which pages you find useful and where we can make it easier to request a quote.</p>
+        <p className={styles.detail}>Your form answers stay out of Google Analytics. You can change your choice in the footer at any time.</p>
+        <div className={styles.actions}>
+          <button className={styles.accept} type="button" onClick={() => save(true)}>Accept analytics</button>
+          <button className={styles.reject} type="button" onClick={() => save(false)}>Reject analytics</button>
+        </div>
+        <div className={styles.links}>
+          <button className={styles.textButton} type="button" onClick={() => {
+            setAnalytics(committedAnalytics.current);
+            setSettings(true);
+          }}>Customise</button>
+          <a href="/cookies" target="_blank" rel="noopener">Cookie policy<span className={styles.srOnly}> (opens in a new tab)</span></a>
+        </div>
+      </> : <>
+        <p id="cookie-dialog-description">You can use the whole site and request a quote with analytics off.</p>
+        <div className={styles.category}>
+          <div><h3>Essential</h3><p>Keep the site secure, handle enquiries and remember your choice.</p></div>
+          <span>Always on</span>
+        </div>
+        <div className={styles.category}>
+          <div><h3><label htmlFor="wd-analytics">Analytics</label></h3>
+            <p id="wd-analytics-description">Google Analytics measures visits and form submissions without your answers. We also save the source of your visit with your enquiry when available.</p>
+          </div>
+          <input id="wd-analytics" aria-describedby="wd-analytics-description" type="checkbox"
+            checked={analytics} onChange={event => setAnalytics(event.target.checked)}/>
+        </div>
+        <p className={styles.detail}>Advertising cookies are off. We remember your choice for 180 days. Read our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="/cookies" target="_blank" rel="noopener">cookie policy</a>.</p>
+        <div className={styles.actions}>
+          <button className={styles.accept} type="button" onClick={() => save(true)}>Accept analytics</button>
+          <button className={styles.reject} type="button" onClick={() => save(false)}>Reject analytics</button>
+        </div>
+        <button className={styles.save} type="button" onClick={() => save(analytics)}>Save preferences</button>
+      </>}
     </dialog>
     <span className={styles.srOnly} role="status">{notice}</span>
   </>;
