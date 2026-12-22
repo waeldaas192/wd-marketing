@@ -9,6 +9,7 @@ const coreRoutes = [
   "/",
   "/services",
   "/pricing",
+  "/website-cost-calculator",
   "/services/web-conversion",
   "/services/ecommerce-web-design",
   "/services/seo",

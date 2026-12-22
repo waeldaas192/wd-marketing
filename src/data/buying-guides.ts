@@ -74,6 +74,10 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
       ],
       "links": [
         {
+          "label": "Compare two quotes in the website cost calculator",
+          "href": "/website-cost-calculator"
+        },
+        {
           "label": "Compare the current website plans",
           "href": "/pricing#websites"
         }

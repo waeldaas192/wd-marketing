@@ -42,6 +42,7 @@ export default function PricingPage() {
       <div className={`container ${styles.group}`} id="websites">
         <SectionHeading id="pricing-websites" kicker="Websites" title="Website design prices." intro="Pay once for up to five pages or choose a monthly plan that includes maintenance."/>
         <PricingPlans plans={websiteEnquiries}/>
+        <p className={styles.note}><Link href="/website-cost-calculator">Use the UK website cost calculator</Link> to compare two quotes over one, two or three years.</p>
         <p className={styles.note}>See <Link href="/services/web-conversion#web-pricing">what a five-page website can include</Link> or <Link href="/insights/website-cost-uk">compare first-year website costs</Link>. Hosting is separate on both monthly plans.</p>
         <p className={styles.note}>For a larger build, <Link href="/insights/wordpress-vs-custom-coded-websites">compare WordPress and custom websites</Link>. We quote separately for migrations, integrations and <Link href="/services/ecommerce-web-design">ecommerce web design</Link>. <Link href="/contact?service=ecommerce">Plan my online shop</Link>.</p>
       </div>

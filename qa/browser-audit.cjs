@@ -372,6 +372,32 @@ async function axe(page,label) {
       report.routes.push(item); check(item.status===200,`${route}: not HTTP 200`);check(item.title.length>0,`${route}: missing title`);check(!!item.description,`${route}: missing description`);check(item.h1===1,`${route}: needs exactly one main H1`);
       check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${route}: desktop overflow`);
     }
+    // Exercise the estimator independently from the pricing and enquiry journeys.
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 860 });
+      await ready(page, '/website-cost-calculator');
+      const totals = page.locator('[data-cost="total"]');
+      const expectTotals = async (left, right) => {
+        const actual = await totals.allTextContents();
+        check(actual.join('|') === [left,right].join('|'), 'Website cost totals at ' + width + ': ' + actual);
+      };
+      await expectTotals('£350','£480');
+      await axe(page, 'website-cost-' + width);
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2), 'Website cost overflow at '+width);
+      await page.locator('main select').first().selectOption('3');
+      await page.locator('#A-hosting').fill('10.25');
+      await page.locator('#A-annual').fill('12');
+      await expectTotals('£755','£1,440');
+      await page.locator('main fieldset select').last().selectOption('2');
+      await expectTotals('£755','£4,320');
+      await page.locator('#B-setup').fill('-1');
+      await expectTotals('£755','—');
+      await page.locator('#B-setup').fill('£1,250.50');
+      await expectTotals('£755','£5,570.50');
+      await page.getByRole('button',{name:'Reset examples'}).press('Enter');
+      await expectTotals('£350','£480');
+      report.interactions.push('Website quote comparison ' + width);
+    }
     for (const route of ['/services/web-conversion','/work','/about','/insights','/contact']) {
       await page.setViewportSize({width:390,height:844}); await ready(page,route);
       if (route==='/contact') await controlWeight(page.locator('[data-project-wizard] button[type="submit"] > span:first-child'), 'Contact form action');
