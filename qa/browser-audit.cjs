@@ -30,7 +30,7 @@ async function cookieChecks(page, width) {
   check(await choice()===undefined && await page.locator('#wd-gtm').count()===0, 'Unexpected pre-consent tracking or saved choice');
   const preview = await page.screenshot({path:path.join(out,'cookie-choices-'+width+'.jpg'),type:'jpeg',quality:84});
   // Supply small, directly reviewable snapshots of this isolated first-visit fixture for the change review.
-  if (process.env.GITHUB_HEAD_REF === 'review/wd-cookie-choices-20261222') {
+  if (process.env.GITHUB_HEAD_REF?.startsWith('review/wd-cookie-')) {
     for (const part of preview.toString('base64').match(/.{1,6000}/g)) console.log('CookieJPEG-'+width+' '+part);
   }
   await axe(page,'cookie-choices-'+width);
@@ -282,14 +282,16 @@ async function axe(page,label) {
         check(measurements.aligned && measurements.separate && measurements.contained, 'Featured project layout at '+width+'px');
         check(measurements.clearance >= 24 && measurements.projectTop < 830, 'Opening composition at '+width+'px');
         // Review the returning visitor's layout separately from the first-visit dialog tests.
-        const review = await browser.newPage({viewport:{width,height:900}, reducedMotion:'reduce'});
+        const reviewContext = await browser.newContext({viewport:{width,height:900}, reducedMotion:'reduce'});
+        const review = await reviewContext.newPage();
+        review.on('pageerror', error => report.failures.push('Cookie preview error: '+error.message));
         try {
           await ready(review);
           await cookieChecks(review,width);
           await imagesReady(review,'work-review-'+width);
           await review.screenshot({path:path.join(out,'studio-'+width+'.jpg'),type:'jpeg',quality:92,fullPage:true});
         } finally {
-          await review.close();
+          await reviewContext.close();
         }
       }
       if (width===390 || width===1440) await axe(page,`home-${width}`);

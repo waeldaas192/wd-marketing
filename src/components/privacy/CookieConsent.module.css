@@ -22,7 +22,7 @@
   background: rgb(22 15 23 / 43%);
   backdrop-filter: blur(6px);
 }
-:global(html):has(.dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+:global(html):has(.dialog[open]) { overflow: hidden; }
 :global(html[data-color-scheme="dark"]) .dialog {
   --berry: #ffabd9;
   --ink: var(--text);
