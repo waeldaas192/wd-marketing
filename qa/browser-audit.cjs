@@ -17,6 +17,48 @@ async function checkSign(control, expanded, label) {
   });
   check(bars.horizontal && bars.vertical === !expanded, label + ' should display ' + (expanded ? 'minus' : 'plus'));
 }
+// The last footer control must scroll clear of whatever is fixed to the bottom edge.
+async function footerClear(page, fixed, label) {
+  await page.evaluate(() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+  const last = await page.locator('footer button:visible, footer a:visible').evaluateAll(els => Math.max(...els.map(el => el.getBoundingClientRect().bottom)));
+  const top = (await fixed.boundingBox()).y;
+  check(last <= top + 1, label+' covers footer controls ('+Math.round(last)+' > '+Math.round(top)+')');
+  await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+}
+async function checkMobileActions(browser) {
+  for (const [width,height] of [[320,568],[390,844],[760,900],[761,900],[1440,900]]) {
+    const context = await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+    const test = await context.newPage();
+    try {
+      test.on('pageerror', error => report.failures.push('Contact bar error: '+error.message));
+      await test.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+      await ready(test,'/');
+      await test.getByRole('button',{name:'Reject analytics',exact:true}).click();
+      const bar = test.locator('[data-mobile-actions]');
+      for (const route of ['/','/pricing']) {
+        await ready(test,route);
+        if (width>760) { check(!await bar.isVisible(), 'Contact bar must be phone-only at '+width+route); continue; }
+        await bar.waitFor({state:'visible'});
+        const links = await bar.getByRole('link').evaluateAll(els=>els.map(el=>[el.getAttribute('href'),el.getBoundingClientRect().height]));
+        check(JSON.stringify(links.map(x=>x[0]))==='["tel:+447380933809","/contact"]' && links.every(x=>x[1]>=44), 'Contact bar links at '+width+route);
+        await footerClear(test, bar, 'Contact bar at '+width+route);
+      }
+      if (width===390) {
+        await axe(test,'contact-bar-390');
+        await test.getByRole('button',{name:'Open menu',exact:true}).click();
+        await test.locator('#mobile-navigation').waitFor({state:'visible'});
+        check(!await bar.isVisible(),'Contact bar must hide behind the open menu');
+        await test.keyboard.press('Escape');
+        await bar.waitFor({state:'visible'});
+        await bar.getByRole('link',{name:'Get a quote'}).click();
+        await test.waitForURL('**/contact');
+      }
+      await ready(test,'/contact');
+      check(await bar.count()===0,'Contact bar must be absent on the enquiry form at '+width);
+    } finally { await context.close(); }
+  }
+  report.interactions.push('Phone contact bar: destinations, breakpoint, footer clearance, menu, cookie and enquiry-page hiding');
+}
 async function cookieChecks(page, width) {
   const dialog = page.locator('dialog[open][aria-labelledby="cookie-dialog-title"]');
   const button = name => dialog.getByRole('button',{name, exact:true});
@@ -24,7 +66,17 @@ async function cookieChecks(page, width) {
   await dialog.waitFor({state:'visible'});
   const noOverflow = () => dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().width <= innerWidth);
   check(await noOverflow(), 'Cookie dialog overflow at '+width);
-  check(await dialog.evaluate(el => el.matches(':modal') && el.contains(document.activeElement)), 'Cookie dialog must be modal and contain focus');
+  const bar = await dialog.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return { modal:el.matches(':modal'), focus:el.contains(document.activeElement), bottom:Math.round(innerHeight-box.bottom), share:box.height/innerHeight,
+      scroll:getComputedStyle(document.documentElement).overflowY, blur:getComputedStyle(el,'::backdrop').backdropFilter };
+  });
+  check(!bar.modal && !bar.focus && bar.scroll!=='hidden', 'First-visit cookie bar must leave the page usable and not take focus at '+width);
+  check(bar.bottom===0 && bar.share<=.32, 'Cookie bar must stay small at the bottom edge at '+width+' ('+JSON.stringify(bar)+')');
+  check(!await page.locator('[data-mobile-actions]').isVisible(), 'Contact bar must wait for the cookie choice at '+width);
+  await page.keyboard.press('Escape');
+  check(await dialog.isVisible() && await choice()===undefined, 'Escape must not record a cookie choice');
+  await footerClear(page, dialog, 'Cookie bar at '+width);
   const a = await button('Accept analytics').boundingBox(), b = await button('Reject analytics').boundingBox();
   check(Math.abs(a.width-b.width)<1 && a.height===b.height && a.height>=44, 'Unequal cookie controls at '+width);
   check(await choice()===undefined && await page.locator('#wd-gtm').count()===0, 'Unexpected pre-consent tracking or saved choice');
@@ -37,10 +89,12 @@ async function cookieChecks(page, width) {
   await button('Customise').click();
   const toggle = dialog.getByRole('checkbox',{name:'Analytics', exact:true});
   check(!await toggle.isChecked(), 'Optional analytics must start off');
+  check(await dialog.evaluate(el => el.matches(':modal') && el.contains(document.activeElement) && ['none',''].includes(getComputedStyle(el,'::backdrop').backdropFilter)), 'Cookie settings must be modal, contain focus and not blur the page');
   await axe(page,'cookie-settings-'+width);
   await toggle.check();
   await page.keyboard.press('Escape');
   await button('Customise').waitFor();
+  check(await button('Customise').evaluate(el=>el===document.activeElement), 'Closing settings must return focus to Customise');
   check(await choice()===undefined && await page.locator('#wd-gtm').count()===0,'Closing preferences must not grant consent');
   if (width===390) {
     await page.setViewportSize({width:320,height:568});
@@ -152,7 +206,7 @@ async function heroClearance(page, width) {
   // Reproduce the ribbon's scroll displacement even on CI machines without WebGL.
   const result = await page.evaluate(() => {
     const hero = document.querySelector('.sg-hero');
-    const link = hero.querySelector('.sg-lead .sg-textLink');
+    const link = hero.querySelector('.sg-heroActions');
     const controls = hero.querySelector('.sg-controls');
     const previous = hero.style.getPropertyValue('--sg-scroll');
     const gaps = [];
@@ -251,6 +305,7 @@ async function axe(page,label) {
   page.setDefaultTimeout(15000);
   try {
     await checkWithdrawal(browser);
+    await checkMobileActions(browser);
     for (const width of [320,360,375,390,430,640,768,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await ready(page);
@@ -267,7 +322,7 @@ async function axe(page,label) {
         const measurements = await page.evaluate(() => {
           const box = selector => document.querySelector(selector).getBoundingClientRect();
           const heading = box('.sg-headline');
-          const action = box('.sg-lead .sg-textLink');
+          const action = box('.sg-heroActions');
           const controls = box('.sg-controls');
           const project = box('.sg-card:first-child');
           const title = box('.sg-card:first-child .sg-meta');

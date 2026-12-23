@@ -42,7 +42,7 @@ export function safePageLocation(path: string, search: string) {
   return url.toString();
 }
 
-export const placements = ["header","hero","pricing","case_study","footer","service","closing","navigation","other"] as const;
+export const placements = ["header","hero","pricing","case_study","footer","service","closing","navigation","mobile_bar","other"] as const;
 export function placement(value:unknown) {
   return placements.find(x=>x===value) || "other";
 }

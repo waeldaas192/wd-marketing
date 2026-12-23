@@ -41,14 +41,17 @@ export function SignatureHero() {
     </div>
     <div className="sg-mast">
       <div>
-        <div className="sg-kicker"><span/>Independent digital studio <b>London, UK</b></div>
+        <div className="sg-kicker sg-heroKicker"><span/>Web design, SEO &amp; paid ads agency in London</div>
         <h1 id="home-title" className="sg-headline" data-display>
           <span>Be the one</span>{" "}<span>they call<em>.</em></span>
         </h1>
       </div>
       <div className="sg-lead">
         <p>Web design, SEO and paid advertising for UK service businesses, led by <span>Wael Al-Daas.</span></p>
-        <a className="sg-textLink" href="#work"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
+        <div className="sg-heroActions">
+          <Link className="sg-cta" href="/contact">Get a quote <i><Arrow/></i></Link>
+          <a className="sg-textLink" href="#work"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
+        </div>
       </div>
     </div>
     <div className="sg-controls">
