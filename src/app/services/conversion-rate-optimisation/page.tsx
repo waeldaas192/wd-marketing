@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema } from "@/lib/structured-data";
 import styles from "./cro.module.css";
 
-const description = "Conversion rate optimisation for London businesses, improving landing pages, forms, calls and user journeys with GA4, GTM and evidence-led testing.";
+const description = "Looking for a conversion optimisation agency in London? Get a CRO audit of your landing page, mobile form and tracking, with fixes ranked by priority.";
 export const metadata = pageMetadata("CRO Agency London | Conversion Optimisation", description, "/services/conversion-rate-optimisation");
 
 const leaks = [
@@ -71,13 +71,13 @@ export default function CroPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="cro-title"><span>Conversion Rate Optimisation Agency London.</span>Turn more visits into qualified enquiries.</h1>
-              <p>Which visitors start a quote and never finish? We test the journey on a phone, check what GA4 and GTM record, then compare completed enquiries with the jobs your team can actually quote for.</p>
-              <div className={styles.actions}><Link href="/contact?service=cro" className={`${styles.primary} liquid-cta`}>Review my website enquiries <Arrow /></Link><a href="#cro-process" className={styles.textLink}>See the process <Arrow /></a></div>
-              <p className={styles.reassurance}>Send one landing page and tell us what a good enquiry looks like.</p>
+              <p>Where do potential customers give up on a quote? We test your landing page and form on a phone, check the tracking and show you which fixes to make first.</p>
+              <div className={styles.actions}><Link data-cta-position="hero" href="/contact?service=cro" className={`${styles.primary} liquid-cta`}>Review my website enquiries <Arrow /></Link><a href="#audit-deliverables" className={styles.textLink}>See what you get <Arrow /></a></div>
+              <p className={styles.reassurance}>Tell us what a good enquiry looks like. You can add a page link in step two.</p>
             </div>
             <CroJourney />
           </div>
-          <nav className={styles.inPageNav} aria-label="On this page"><a href="#leaks">Conversion leaks</a><a href="#audit">What we analyse</a><a href="#testing">Testing strategy</a><a href="#questions">Questions</a></nav>
+          <nav className={styles.inPageNav} aria-label="On this page"><a href="#leaks">Conversion leaks</a><a href="#audit">What we analyse</a><a href="#cro-process">Our process</a><a href="#questions">Questions</a></nav>
         </div>
       </section>
 
@@ -85,7 +85,7 @@ export default function CroPage() {
 
       <section className={styles.section} id="leaks" aria-labelledby="leaks-title"><div className="container"><div className={styles.heading}><div><p>WHERE CONVERSION LEAKS HAPPEN</p><h2 id="leaks-title">Traffic can be healthy while the journey quietly loses demand.</h2></div><p>CRO is not a button-colour exercise. We look for the points where the visitor loses clarity, confidence, motivation or an easy route to the next commercial step.</p></div><div className={styles.leakGrid}>{leaks.map((item,index)=><article key={item.title}><span>0{index+1}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div></div></section>
 
-      <section className={`${styles.section} ${styles.auditSection}`} id="audit" aria-labelledby="audit-title"><div className="container"><div className={styles.heading}><div><p>THE CRO AUDIT</p><h2 id="audit-title">We inspect the system around the conversion, not one isolated page element.</h2></div><p>The audit combines behavioural evidence, commercial intent and implementation reality. Start with our <Link href="/insights/landing-page-before-more-ad-spend">Google Ads landing page checklist</Link> to review message match, mobile forms and qualified enquiries.</p></div><div className={styles.auditGrid}>{auditAreas.map((item,index)=><article key={item.title}><span>0{index+1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div></div></section>
+      <section className={`${styles.section} ${styles.auditSection}`} id="audit" aria-labelledby="audit-title"><div className="container"><div className={styles.heading}><div><p>THE CRO AUDIT</p><h2 id="audit-title">What happens between the first click and a quote request?</h2></div><p>We match the search or ad to the page, try the form and check what reaches your team. Start with our <Link href="/insights/landing-page-before-more-ad-spend">Google Ads landing page checklist</Link> to review message match, mobile forms and qualified enquiries.</p></div><div className={styles.auditGrid}>{auditAreas.map((item,index)=><article key={item.title}><span>0{index+1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div></div></section>
 
       <section className={styles.section} id="audit-deliverables" aria-labelledby="audit-deliverables-title">
         <div className="container">
@@ -119,7 +119,7 @@ export default function CroPage() {
           </div>
       </section>
 
-      <section className={styles.qualitySection} aria-labelledby="quality-title"><div className={`container ${styles.qualityGrid}`}><div><p>FROM CONVERSION TO LEAD QUALITY</p><h2 id="quality-title">A form submission is a signal. A qualified enquiry is a business outcome.</h2></div><div><p>Where CRM and sales-process data are available, we structure the journey so the website can be reviewed against what happens after the initial action.</p><div className={styles.pipeline} aria-label="Lead-quality journey"><span>Enquiry</span><i>→</i><span>Contacted</span><i>→</i><span>Qualified</span><i>→</i><span>Quote</span><i>→</i><span>Won / Lost</span></div><strong>This helps prevent the site from being optimised toward a high volume of low-value enquiries.</strong></div></div></section>
+      <section className={styles.qualitySection} aria-labelledby="quality-title"><div className={`container ${styles.qualityGrid}`}><div><p>FROM CONVERSION TO LEAD QUALITY</p><h2 id="quality-title">Which enquiries are ready for a quote?</h2></div><div><p>A homeowner comparing colours may want a sample. Someone with measurements may be ready for a fitted price. On the <Link href="/work/stone-pro-worktops"><u>Stone Pro Worktops website</u></Link>, we built separate routes for those two requests.</p><div className={styles.pipeline} aria-label="Lead-quality journey"><span>Enquiry</span><i>→</i><span>Contacted</span><i>→</i><span>Qualified</span><i>→</i><span>Quote</span><i>→</i><span>Won / Lost</span></div><strong>With your sales records, we can check how many requests lead to a quote and which jobs you win.</strong></div></div></section>
 
       <section className={styles.section} id="testing" aria-labelledby="testing-title"><div className="container"><div className={styles.heading}><div><p>TESTING THAT MATCHES THE EVIDENCE</p><h2 id="testing-title">Not every website should run the same CRO programme.</h2></div><p>Competitor pages often make A/B testing sound mandatory. We separate improvements that can be made with high confidence from experiments that genuinely need enough traffic and conversions to learn something useful.</p></div><div className={styles.trafficGrid}><article><span>Low traffic</span><h3>Improve first. Test selectively.</h3><p>For lower-volume lead-generation sites, we focus on tracking quality, user-journey review, message clarity, mobile usability, forms, calls and obvious friction. Changes are validated with the evidence the site can realistically produce.</p></article><article><span>High traffic</span><h3>Use controlled experiments where they can answer a real question.</h3><p>When traffic and conversion volume are sufficient, structured A/B testing can compare meaningful alternatives without changing multiple variables blindly or declaring a winner too early.</p></article></div><div className={styles.testList}>{testAreas.map((item,index)=><div key={item}><span>0{index+1}</span><strong>{item}</strong></div>)}</div></div></section>
 
@@ -131,7 +131,7 @@ export default function CroPage() {
 
       <section className={styles.connected} aria-labelledby="connected-title"><div className="container"><div><p>CONNECTED GROWTH</p><h2 id="connected-title">CRO works best when traffic, landing pages, measurement and follow-up share one commercial objective.</h2></div><div className={styles.connectedLinks}><Link href="/services/web-conversion"><span>01</span><strong>Web Design & Landing Pages</strong><Arrow /></Link><Link href="/services/paid-acquisition"><span>02</span><strong>Google Ads & Paid Acquisition</strong><Arrow /></Link><Link href="/services/meta-ads"><span>03</span><strong>Meta Ads & Lead Generation</strong><Arrow /></Link><Link href="/services/growth-infrastructure"><span>04</span><strong>GA4, GTM, CRM & Automation</strong><Arrow /></Link><Link href="/work/sma-marble"><span>05</span><strong>Case study: a quote-led website for SMA Marble</strong><Arrow /></Link><Link href="/work/tim-paints-tiles"><span>06</span><strong>Case study: a bathroom renovation quote journey for TIM Paints & Tiles</strong><Arrow /></Link></div></div></section>
 
-      <section className={styles.finalCta}><div className="container"><div><p>READY TO FIND THE LEAK?</p><h2>Turn more of the traffic you already have into a journey that earns the next action.</h2><span>Landing Pages · Forms · Calls · Mobile UX · GA4 · GTM · Lead Quality</span></div><Link href="/contact?service=cro" className={`${styles.primary} liquid-cta`}>Review my website enquiries <Arrow /></Link></div></section>
+      <section className={styles.finalCta}><div className="container"><div><p>REQUEST A CRO REVIEW</p><h2>Which page should we look at first?</h2><span>Wael will review your brief and tell you what he needs to quote for the work.</span></div><Link data-cta-position="closing" href="/contact?service=cro" className={`${styles.primary} liquid-cta`}>Review my website enquiries <Arrow /></Link></div></section>
     </div>
   </>;
 }

@@ -9,12 +9,13 @@ function bundle(file, enabled = true) {
   return buildSync({entryPoints:[path.join(root,file)],bundle:true,format:'cjs',platform:'browser',write:false,
     define:{'process.env.NEXT_PUBLIC_WD_REVIEW':'"0"', 'process.env.NEXT_PUBLIC_MEASUREMENT_ENABLED':JSON.stringify(String(enabled)), 'process.env.NEXT_PUBLIC_GTM_ID':'"GTM-TEST123"','process.env.NEXT_PUBLIC_GA4_ID':'"G-TEST123"'}}).outputFiles[0].text;
 }
-function harness(enabled = true) {
+function harness(enabled = true, initialSearch) {
   const scripts=[], microtasks=[], states=[], globals={}, timers=[], removed=[];
   const jar=new Map([['_ga','legacy'],['_ga_TEST123','legacy'],['cf_clearance','essential'],['session','essential']]);
   const document={referrer:'https://www.google.com/search?q=private@example.com',head:{appendChild:s=>scripts.push(s)},createElement:()=>({remove(){removed.push(this)}})};
   Object.defineProperty(document,'cookie',{get:()=>[...jar].map(([k,v])=>k+'='+v).join('; '),set:v=>{const key=v.split('=')[0]; if(v.includes('Max-Age=0'))jar.delete(key);}});
   const location={hostname:'wdmarketing.co.uk',pathname:'/contact',protocol:'https:',search:'?email=private@example.com&utm_source=google&utm_campaign=seo_london&gclid=secret&message=private'};
+  if (initialSearch !== undefined) location.search = initialSearch;
   const window={}; const sandbox={exports:{},module:{exports:{}},document,location,window,URL,URLSearchParams,Date,Set,Event,queueMicrotask:f=>microtasks.push(f),setTimeout:(f,delay)=>{timers.push({f,delay});return timers.length;},clearTimeout:()=>{}};
   sandbox.exports=sandbox.module.exports; vm.runInNewContext(bundle('src/lib/measurement.ts',enabled),sandbox);
   const flush=()=>{while(microtasks.length)microtasks.shift()();};
@@ -30,6 +31,27 @@ const c=consentModule.exports, now=Date.now();
 for(const raw of [null,'broken','{}',JSON.stringify({version:2,analytics:true,savedAt:now}),JSON.stringify({version:1,analytics:'true',savedAt:now}),JSON.stringify({version:1,analytics:true,savedAt:now+1}),JSON.stringify({version:1,analytics:true,savedAt:now-c.CONSENT_MAX_AGE})]) assert.equal(c.parseConsent(raw,now),null);
 assert.equal(c.parseConsent(JSON.stringify({version:1,analytics:false,savedAt:now}),now).analytics,false);
 const accepted={version:1,analytics:true,savedAt:now}, rejected={...accepted,analytics:false};
+// A deliberately labelled production check must not register as a customer journey.
+const qaVisit = harness(true, '?utm_source=wdqa&utm_medium=test');
+qaVisit.api.applyConsent(accepted);
+qaVisit.api.trackPage('/services/conversion-rate-optimisation');
+qaVisit.api.trackContactCta('cro', 'hero');
+qaVisit.location.search = '?service=cro';
+qaVisit.api.trackPage('/contact');
+qaVisit.api.trackFormStart('cro');
+qaVisit.api.trackLead('synthetic-receipt', 'cro');
+qaVisit.flush();
+assert.equal(qaVisit.scripts.length, 0);
+assert.equal(qaVisit.window.dataLayer, undefined);
+assert.equal(qaVisit.api.leadContext().attribution, undefined);
+assert.equal(qaVisit.jar.has('_ga'), true, 'An accepted QA visit must preserve existing cookies');
+qaVisit.api.applyConsent(rejected);
+assert.equal(qaVisit.jar.has('_ga'), false, 'Withdrawing consent must still work during QA');
+for (const search of ['?utm_source=wdqa&utm_medium=organic', '?utm_source=google&utm_medium=test']) {
+  const ordinary = harness(true, search);
+  ordinary.api.applyConsent(accepted);
+  assert.equal(ordinary.scripts.length, 1);
+}
 const off=harness(false); off.api.applyConsent(accepted); off.api.trackPage('/contact'); assert.equal(off.scripts.length,0); assert.equal(off.window.dataLayer,undefined);
 const h=harness(); h.api.trackPage('/contact'); h.api.applyConsent(null); h.api.trackLead('before-consent'); assert.equal(h.scripts.length,0); assert.equal(h.window.dataLayer,undefined);
 h.api.applyConsent(rejected); assert.equal(h.scripts.length,0); assert.equal(h.jar.has('_ga'),false); assert.equal(h.jar.has('cf_clearance'),true);

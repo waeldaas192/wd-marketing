@@ -18,6 +18,13 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MJL3LG77";
 const ga4Id = process.env.NEXT_PUBLIC_GA4_ID || "G-P2D95M1T98";
 export const measurementConfigured = process.env.NEXT_PUBLIC_MEASUREMENT_ENABLED === "true"
   && /^GTM-[A-Z0-9]+$/.test(gtmId) && /^G-[A-Z0-9]+$/.test(ga4Id);
+// Reserve only this explicit campaign pair for smoke tests. Keep the entry
+// decision across Next.js navigation, without writing a cookie or changing consent.
+const qaEntry = (() => {
+  if (typeof location === "undefined" || process.env.NEXT_PUBLIC_WD_REVIEW === "1") return false;
+  const query = new URLSearchParams(location.search);
+  return query.get("utm_source") === "wdqa" && query.get("utm_medium") === "test";
+})();
 let consent: CookieConsent | null = null;
 let started = false, bridgeReady = false, listener: ConsentListener | undefined;
 let currentPath = "", previousLocation = "", lastPage = "", announced = false;
@@ -54,7 +61,7 @@ export function leadContext() {
   return entry ? {analyticsConsent:true,attribution:{...entry}} : {};
 }
 function allowed() {
-  return measurementConfigured && !!consent?.analytics && Date.now() - consent.savedAt < CONSENT_MAX_AGE;
+  return measurementConfigured && !qaEntry && !!consent?.analytics && Date.now() - consent.savedAt < CONSENT_MAX_AGE;
 }
 function push(value: DataEvent) { (window.dataLayer ||= []).push(value); }
 function fields() {
@@ -109,7 +116,14 @@ export function applyConsent(value: CookieConsent | null) {
   clearTimeout(expiryTimer);
   const enabled = allowed();
   setDisabled(!enabled);
-  if (!enabled) { resetEntry(); previousLocation=""; pending.length = 0; lastPage = ""; clearAnalyticsCookies(); }
+  if (!enabled) {
+    pending.length = 0;
+    lastPage = previousLocation = "";
+    if (!qaEntry || !value?.analytics || Date.now() - value.savedAt >= CONSENT_MAX_AGE) {
+      resetEntry();
+      clearAnalyticsCookies();
+    }
+  }
   listener?.({ analytics: enabled });
   if (enabled) {
     captureEntry();

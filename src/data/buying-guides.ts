@@ -394,6 +394,7 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
 };
 
 export const guideEnquiries:Record<string,string> = {
+  "landing-page-before-more-ad-spend": "cro",
   "website-cost-uk": "website",
   "google-ads-management-cost-uk": "google-ads",
   "wordpress-vs-custom-coded-websites": "website",
