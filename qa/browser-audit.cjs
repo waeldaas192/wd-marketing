@@ -674,15 +674,6 @@ async function axe(page,label) {
           await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
           await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
-          // Temporary PR-only visual review of the public service page. No contact form or user input.
-          if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/west-london-services-20261225') {
-            for (const area of ['seo-content','seo-work','seo-london']) {
-              const el = area==='seo-work' ? page.locator('#seo-work article').first():page.locator('#'+area);
-              const bytes = await el.screenshot({type:'jpeg',quality:50,animations:'disabled',scale:'css'});
-              const data = bytes.toString('base64');
-              for (let offset=0;offset<data.length;offset+=4800) console.log('WDPreview '+area+'-'+width+' '+data.slice(offset,offset+4800));
-            }
-          }
           await axe(page,label+'-dark');
           await page.locator('#seo-london').screenshot({path:path.join(out,label+'-west-london-dark.png')});
           await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
