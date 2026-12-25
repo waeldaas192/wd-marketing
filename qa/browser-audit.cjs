@@ -52,6 +52,15 @@ async function checkMobileActions(browser) {
         await bar.waitFor({state:'visible'});
         await bar.getByRole('link',{name:'Get a quote'}).click();
         await test.waitForURL('**/contact');
+        await ready(test,'/services/conversion-rate-optimisation');
+        await bar.getByRole('link',{name:'Get a quote'}).click();
+        await test.waitForURL('**/contact?service=cro', {timeout:8000});
+        await test.getByText('Conversion optimisation',{exact:true}).filter({visible:true}).first().waitFor();
+        await test.locator('#project-message').fill('More requests for surveys in London');
+        await test.getByRole('button',{name:'Continue to contact details'}).click();
+        await test.getByLabel('Page to review',{exact:false}).waitFor();
+        await test.getByRole('button',{name:'Back',exact:true}).click();
+        check(await test.locator('#project-message').inputValue()==='More requests for surveys in London','CRO brief survives a step back');
       }
       await ready(test,'/contact');
       check(await bar.count()===0,'Contact bar must be absent on the enquiry form at '+width);
@@ -576,12 +585,22 @@ async function axe(page,label) {
           await page.evaluate(() => window.scrollTo(0, 0));
         }
         if (route.startsWith('/insights/')) {
+          if (stem === 'landing-page-guide') {
+            check(await page.locator('main .related-navigation a[href="/contact?service=cro"]').count()===1, label+': direct CRO brief');
+          }
           const section = {'seo-leads-guide':'worktop-example','landing-page-guide':'restoration-example','local-growth-guide':'worktop-follow-up'}[stem];
           check(await page.locator('nav.article-toc a[href="#' + section + '"]').count() === 1, label + ': missing example in contents');
           const hrefs = await page.locator('section#' + section + ' a').evaluateAll(els => els.map(el => el.getAttribute('href')));
           for (const prefix of ['/industries/','/work/']) {
             check(hrefs.some(href => href.startsWith(prefix)), label + ': missing related ' + prefix);
           }
+        }
+        if (stem === 'cro-service') {
+          for (const position of ['hero','closing']) {
+            check(await page.locator('main a[data-cta-position="'+position+'"][href="/contact?service=cro"]').count()===1, label+': '+position+' enquiry');
+          }
+          check(await page.locator('main a[href="#audit-deliverables"]').count()===1 && await page.locator('#audit-deliverables').count()===1, label+': audit scope');
+          check(await page.locator('main a[href="/work/stone-pro-worktops"]').count()===1, label+': catalogue enquiry example');
         }
         if (stem === 'web-design') {
           const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>
