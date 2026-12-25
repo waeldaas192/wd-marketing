@@ -99,6 +99,18 @@ async function checkMobileActions(browser) {
         }
         await test.getByRole('button',{name:'Back',exact:true}).click();
         check((await issue.inputValue()).includes('repair page'),'Technical SEO brief survives Back');
+        await ready(test,'/services/local-seo-london');
+        const localQuote=bar.getByRole('link',{name:'Get a quote'});
+        check(await localQuote.getAttribute('href')==='/contact?service=local-seo','Local SEO bar must select the Maps brief');
+        await localQuote.click();
+        await test.waitForURL('**/contact?service=local-seo',{timeout:8000});
+        const area=test.getByRole('textbox',{name:'Which service and area should customers find you for on Google Maps?'});
+        await area.fill('Roof repairs in Ealing.');
+        await test.getByRole('button',{name:'Continue to contact details'}).click();
+        await test.getByLabel('Website or Google Maps link',{exact:false}).waitFor();
+        await test.getByRole('button',{name:'Request my local SEO review',exact:true}).waitFor();
+        await test.getByRole('button',{name:'Back',exact:true}).click();
+        check(await area.inputValue()==='Roof repairs in Ealing.','Local SEO brief survives Back');
         for (const route of ['/services/seo','/insights/seo-that-generates-leads']) {
           await ready(test,route);
           const quote = bar.getByRole('link',{name:'Get a quote'});
@@ -641,6 +653,9 @@ async function axe(page,label) {
           await page.evaluate(() => window.scrollTo(0, 0));
         }
         if (route.startsWith('/insights/')) {
+          if (stem === 'local-growth-guide') {
+            check(await page.locator('#local-discovery a[href="/services/local-seo-london#local-seo-system"]').count()===1,label+': Maps review guidance');
+          }
           if (stem === 'seo-leads-guide') {
             check(await page.locator('main .related-navigation a[href="/contact?service=seo"]').count()===1,label+': general SEO brief');
             check(await page.locator('main a[href="/services/seo#seo-london"]').count()===1,label+': scope of West London review');
@@ -755,10 +770,55 @@ async function axe(page,label) {
       }
     }
 
+    await ready(page,'/services/local-seo-london');
+    for (const width of [320,375,390,768,1024,1280,1440]) {
+      await page.setViewportSize({width,height:900});
+      const map=page.locator('#local-seo-content [role="img"]');
+      const pins=await map.evaluate(el=>{
+        const box=el.getBoundingClientRect();
+        const labels=[...el.querySelectorAll('[data-area] span:last-child')].map(n=>n.getBoundingClientRect());
+        const allFit=labels.every(r=>r.left>=box.left && r.right<=box.right && r.top>=box.top && r.bottom<=box.bottom);
+        const clash=labels.some((a,i)=>labels.slice(i+1).some(b=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom));
+        return {count:labels.length,allFit,clash,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+2};
+      });
+      check(pins.count===9 && pins.allFit && !pins.clash && !pins.overflow,'Local SEO map labels at '+width+': '+JSON.stringify(pins));
+    }
+
     for (const [width,label] of [[390,'local-seo-mobile'],[1440,'local-seo-desktop']]) {
       await page.setViewportSize({width,height:width===390?844:1000});
       await ready(page,'/services/local-seo-london');
       await imagesReady(page,label);
+      for (const position of ['hero','service','closing']) {
+        check(await page.locator('main a[data-cta-position="'+position+'"][href="/contact?service=local-seo"]').count()===1,label+': '+position+' local brief');
+      }
+      const destinations=await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links=>links.map(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top ?? -1));
+      check(destinations.length===4 && destinations.every((y,i)=>y>=0 && (!i || y>destinations[i-1])),label+': Local SEO navigation order');
+      check(await page.locator('#local-seo-work a[href^="/work/"]').count()===3,label+': three local projects');
+      check(await page.locator('#local-seo-work img').evaluate(el=>el.naturalWidth>0 && el.alt.includes('Hanover Square')),label+': London project gallery');
+      const guideLink=await page.locator('main a[href*="growth-stack-for-local-services#local-discovery"]').getAttribute('href');
+      check(guideLink==='/insights/growth-stack-for-local-services#local-discovery',label+': guide section');
+      // PR preview only. The images contain public marketing content, never form data.
+      if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/local-maps-enquiries-20261225') {
+        for(const area of ['content','system','work']){
+          const el=area==='work'?page.locator('#local-seo-work article').first():page.locator('#local-seo-'+area);
+          const b64=(await el.screenshot({type:'jpeg',quality:54,scale:'css',animations:'disabled'})).toString('base64');
+          for(let i=0;i<b64.length;i+=4200) console.log('WDPreview '+area+'-'+width+' '+b64.slice(i,i+4200));
+        }
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      }
+      const question=page.locator('#local-seo-faq details').first();
+      for (const open of [true,false]) {
+        await question.locator('summary').press('Enter');
+        check(await question.evaluate(el=>el.open)===open,label+': Local SEO FAQ keyboard');
+      }
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+      await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
+      await axe(page,label+'-dark');
+      await page.locator('#local-seo-system').screenshot({path:path.join(out,label+'-maps-dark.png')});
+      await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+      await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='light');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       check(await page.locator('main h1').count()===1,`${label}: expected one H1`);
       check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
       await axe(page,label);

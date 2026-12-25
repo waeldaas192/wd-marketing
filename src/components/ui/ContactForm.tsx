@@ -54,13 +54,15 @@ export function ContactForm() {
   const [expanded, setExpanded]=useState(false);
   const ad=isAdvertising(service?.id);
   const bands=budgets(service?.id);
+  const local = service?.id === "local-seo";
   const technical = service?.id === "technical-seo";
   const organic = service?.id === "seo";
   const messageExample = technical
     ? "For example, our repairs page stopped appearing in Google after last month’s redesign."
+    : local ? "For example, we repair roofs in Ealing but most calls are from outside our service area."
     : organic ? "For example, we fit kitchens in Ealing and would like more requests for full installations."
     : service?.id === "cro" ? "For example, homeowners in West London asking for a roof survey." : "Tell me a little about your project…";
-  const websiteLabel = organic ? "Website or service page" : technical ? "Affected page or website" : service?.id === "cro" ? "Page to review" : "Current website";
+  const websiteLabel = local ? "Website or Google Maps link" : organic ? "Website or service page" : technical ? "Affected page or website" : service?.id === "cro" ? "Page to review" : "Current website";
   const action=service?.id==="google-ads" && brief.campaignStatus==="No"?"Plan my first campaign":service?.submit||"Send my enquiry";
   const preview=process.env.NEXT_PUBLIC_WD_REVIEW==="1";
   function update(key: keyof Brief, value: string) {

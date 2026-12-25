@@ -7,6 +7,7 @@ import styles from "./MobileActions.module.css";
 
 const reviewServices: Record<string, string> = {
   "/services/seo": "seo",
+  "/services/local-seo-london": "local-seo",
   "/services/conversion-rate-optimisation": "cro",
   "/services/technical-seo-london": "technical-seo",
 };
@@ -18,7 +19,8 @@ export function MobileActions() {
   const review = pathname.startsWith("/insights/")
     ? guideEnquiries[pathname.slice("/insights/".length)]
     : reviewServices[pathname];
-  const quoteHref = review === "seo" || review === "cro" || review === "technical-seo" ? `/contact?service=${review}` : "/contact";
+  const quoteHref = review && ["seo", "local-seo", "cro", "technical-seo"].includes(review)
+    ? `/contact?service=${review}` : "/contact";
   return <nav className={styles.bar} aria-label="Quick contact" data-mobile-actions data-cta-position="mobile_bar">
     <a className={styles.call} href={"tel:" + site.phone.e164} aria-label={"Call " + site.phone.display}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

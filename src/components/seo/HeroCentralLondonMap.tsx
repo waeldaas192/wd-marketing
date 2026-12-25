@@ -16,12 +16,13 @@ export function HeroCentralLondonMap() {
   return (
     <div
       className={styles.card}
-      aria-label="Animated Central London local search reach map"
+      role="img"
+      aria-label="Illustration of Central London from Marylebone to South Bank. The pins show example areas, not search positions."
     >
       <Image
         className={styles.mapImage}
         src="/images/local-seo-london/local-seo-london-hero.webp"
-        alt="Stylised map of Central London used to illustrate local SEO reach"
+        alt=""
         width={1344}
         height={752}
         sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1024px) calc(100vw - 40px), 640px"
@@ -88,7 +89,7 @@ export function HeroCentralLondonMap() {
       </svg>
 
       <div className={styles.labels}>
-        <div className={`${styles.pin} ${styles.centerPin}`} style={{ left: "50%", top: "52%" }}>
+        <div className={`${styles.pin} ${styles.centerPin}`} data-area="central-london" style={{ left: "50%", top: "52%" }}>
           <span className={styles.dot} aria-hidden="true" />
           <span className={styles.label}>Central London</span>
         </div>
