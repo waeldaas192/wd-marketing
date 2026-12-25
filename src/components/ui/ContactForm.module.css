@@ -68,15 +68,17 @@
 .chosen{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .chosen button{cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;min-height:40px}
 .reviewNote{font-size:.875rem;background:#fff3db;color:#613f0d}.offer{font-size:.96rem}
-.form .sendButton:not(.sending),.form .sendButton:not(.sending) .sendLabel{width:auto;max-width:100%;white-space:normal;overflow:visible;height:auto}
+.form .sendButton:not(.sending),.form .sendButton:not(.sending) .sendLabel{width:auto;max-width:100%;white-space:normal;height:auto}
+.form .sendButton:not(.sending) .sendLabel{overflow:visible;overflow-wrap:anywhere}
 .form .actions button{white-space:normal;line-height:1.35;min-width:0}
 .form .budgetChips label:focus-within,.form .serviceGrid label:focus-within{outline:3px solid #8042c3;outline-offset:3px}
-@media(max-width:600px){.form .actions{flex-wrap:wrap}.form .sendButton:not(.sending){width:100%}.form .progressTop{font-size:.8rem}.form .steps{gap:8px}}
+@media(max-width:600px){.form .actions{flex-wrap:wrap}.form .progressTop{font-size:.8rem}.form .steps{gap:8px}}
 
 .form{color-scheme:light;--accent:#5741b4;--ink:#20232e;}
 .form .steps button:disabled{opacity:1;color:#575a69}
 .form .serviceGrid .other select{max-width:100%;min-width:0}
 @media(max-width:640px){
+  .form .actions .sendButton:not(.sending){flex:1 1 max-content}
   .form .steps{margin-bottom:9px}
   .form .steps button{align-items:center;flex-direction:row;gap:6px}
   .form .steps button span{width:23px;height:23px}

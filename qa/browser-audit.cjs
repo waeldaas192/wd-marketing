@@ -59,6 +59,23 @@ async function checkMobileActions(browser) {
         await test.locator('#project-message').fill('More requests for surveys in London');
         await test.getByRole('button',{name:'Continue to contact details'}).click();
         await test.getByLabel('Page to review',{exact:false}).waitFor();
+        const send = test.getByRole('button',{name:'Review my website enquiries',exact:true});
+        for (const phoneWidth of [320,375,390,430]) {
+          await test.setViewportSize({width:phoneWidth,height});
+          await send.scrollIntoViewIfNeeded();
+          const fit = await send.evaluate(el => {
+            const label = el.querySelector('span');
+            const bounds = label.getBoundingClientRect();
+            const box = el.getBoundingClientRect();
+            return document.documentElement.scrollWidth <= innerWidth + 1
+              && bounds.left >= box.left && bounds.right <= box.right
+              && bounds.height <= 2 * parseFloat(getComputedStyle(label).lineHeight) + 1
+              && label.scrollWidth <= label.clientWidth + 1;
+          });
+          check(fit,'CRO submit label and effects must fit at '+phoneWidth);
+          if (phoneWidth === 390) await test.screenshot({path:path.join(out,'cro-contact-actions-390.png')});
+        }
+        await test.setViewportSize({width,height});
         await test.getByRole('button',{name:'Back',exact:true}).click();
         check(await test.locator('#project-message').inputValue()==='More requests for surveys in London','CRO brief survives a step back');
       }
