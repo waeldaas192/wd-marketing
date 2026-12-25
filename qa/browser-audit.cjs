@@ -771,6 +771,19 @@ async function axe(page,label) {
     }
 
     await ready(page,'/services/local-seo-london');
+    const localUrl='https://wdmarketing.co.uk/services/local-seo-london';
+    const localMeta=await page.evaluate(()=>{
+      const schema=Array.from(document.querySelectorAll('main script[type="application/ld+json"]'),s=>JSON.parse(s.textContent));
+      return {
+        canonical:Array.from(document.querySelectorAll('link[rel="canonical"]'),l=>l.href),
+        desc:document.querySelector('meta[name="description"]')?.content,
+        service:schema.find(s=>s['@type']==='Service'),
+        destinations:[...new Set(Array.from(document.querySelectorAll('main a[href^="/"]'),a=>a.pathname))]
+      };
+    });
+    check(localMeta.canonical.length===1 && localMeta.canonical[0]===localUrl,'Local SEO canonical URL');
+    check(localMeta.service?.url===localUrl && localMeta.service?.serviceType==='Local SEO' && localMeta.service?.description===localMeta.desc,'Local SEO service schema and description');
+    check(localMeta.destinations.every(p=>routes.includes(p)),'Local SEO links must point to live sitemap routes');
     for (const width of [320,375,390,768,1024,1280,1440]) {
       await page.setViewportSize({width,height:900});
       const map=page.locator('#local-seo-content [role="img"]');
@@ -797,15 +810,6 @@ async function axe(page,label) {
       check(await page.locator('#local-seo-work img').evaluate(el=>el.naturalWidth>0 && el.alt.includes('Hanover Square')),label+': London project gallery');
       const guideLink=await page.locator('main a[href*="growth-stack-for-local-services#local-discovery"]').getAttribute('href');
       check(guideLink==='/insights/growth-stack-for-local-services#local-discovery',label+': guide section');
-      // PR preview only. The images contain public marketing content, never form data.
-      if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/local-maps-enquiries-20261225') {
-        for(const area of ['content','system','work']){
-          const el=area==='work'?page.locator('#local-seo-work article').first():page.locator('#local-seo-'+area);
-          const b64=(await el.screenshot({type:'jpeg',quality:54,scale:'css',animations:'disabled'})).toString('base64');
-          for(let i=0;i<b64.length;i+=4200) console.log('WDPreview '+area+'-'+width+' '+b64.slice(i,i+4200));
-        }
-        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      }
       const question=page.locator('#local-seo-faq details').first();
       for (const open of [true,false]) {
         await question.locator('summary').press('Enter');
