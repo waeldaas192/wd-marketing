@@ -650,15 +650,6 @@ async function axe(page,label) {
           await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
           await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
-          // Temporary PR-only visual review of the public service page. No contact form or user input.
-          if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/technical-review-london-20261225') {
-            for (const area of ['technical-seo-content','technical-seo-example','technical-seo-enquiry']) {
-              const el = page.locator('#'+area);
-              const bytes = await el.screenshot({type:'jpeg',quality:65,animations:'disabled',scale:'css'});
-              const data = bytes.toString('base64');
-              for (let offset=0;offset<data.length;offset+=4800) console.log('WDPreview '+area+'-'+width+' '+data.slice(offset,offset+4800));
-            }
-          }
           await axe(page,label+'-dark');
           await page.locator('#technical-seo-example').screenshot({path:path.join(out,label+'-example-dark.png')});
           await page.locator('#technical-seo-enquiry').screenshot({path:path.join(out,label+'-enquiry-dark.png')});

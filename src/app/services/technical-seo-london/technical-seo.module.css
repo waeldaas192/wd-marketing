@@ -77,12 +77,13 @@
   font-size: .8125rem;
 }
 .migrationSection {
+  --muted: #c5c9d3;
   padding: var(--section-space) 0;
   background: #111318;
   color: #fff;
 }
 .migrationSection h2 span { color: #c5c9d3; }
-.migrationSection p { color: #c5c9d3; }
+.migrationSection p { color: var(--muted); }
 .darkEyebrow {
   margin-bottom: 20px !important;
   color: #b7afff !important;
