@@ -2,14 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { guideEnquiries } from "@/data/buying-guides";
 import styles from "./MobileActions.module.css";
+
+const reviewServices: Record<string, string> = {
+  "/services/conversion-rate-optimisation": "cro",
+  "/services/technical-seo-london": "technical-seo",
+};
 
 /** Phone-only contact bar. CSS hides it until the cookie choice is known and while any dialog is open. */
 export function MobileActions() {
   const pathname = usePathname();
   if (pathname === "/contact") return null;
-  const croReview = pathname === "/services/conversion-rate-optimisation"
-    || pathname === "/insights/landing-page-before-more-ad-spend";
+  const review = pathname.startsWith("/insights/")
+    ? guideEnquiries[pathname.slice("/insights/".length)]
+    : reviewServices[pathname];
+  const quoteHref = review === "cro" || review === "technical-seo" ? `/contact?service=${review}` : "/contact";
   return <nav className={styles.bar} aria-label="Quick contact" data-mobile-actions data-cta-position="mobile_bar">
     <a className={styles.call} href={"tel:" + site.phone.e164} aria-label={"Call " + site.phone.display}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -18,6 +26,6 @@ export function MobileActions() {
       </svg>
       Call
     </a>
-    <Link className={styles.quote} href={croReview ? "/contact?service=cro" : "/contact"}>Get a quote</Link>
+    <Link className={styles.quote} href={quoteHref}>Get a quote</Link>
   </nav>;
 }

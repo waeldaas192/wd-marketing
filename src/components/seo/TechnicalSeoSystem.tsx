@@ -13,7 +13,7 @@ const checks = ["robots.txt", "sitemap.xml", "redirects", "canonical", "structur
 
 export function TechnicalSeoSystem() {
   return (
-    <div className={styles.card} aria-label="Animated technical SEO crawl and indexation system">
+    <div className={styles.card} role="group" aria-label="Technical SEO checks from crawl to measurement">
       <div className={styles.topline}>
         <span>TECHNICAL SEO SYSTEM</span>
         <span>CRAWL → INDEX → MEASURE</span>

@@ -77,12 +77,13 @@
   font-size: .8125rem;
 }
 .migrationSection {
+  --muted: #c5c9d3;
   padding: var(--section-space) 0;
   background: #111318;
   color: #fff;
 }
 .migrationSection h2 span { color: #c5c9d3; }
-.migrationSection p { color: #c5c9d3; }
+.migrationSection p { color: var(--muted); }
 .darkEyebrow {
   margin-bottom: 20px !important;
   color: #b7afff !important;
@@ -181,3 +182,14 @@
   border-top: 1px solid var(--line);
 }
 .checklistCta > span { color: var(--muted); font-size: .875rem; }
+
+:global(html[data-color-scheme="dark"]) .signalStack,
+:global(html[data-color-scheme="dark"]) .auditGrid article {
+  background: var(--surface-2);
+  color: var(--text);
+}
+:global(html[data-color-scheme="dark"]) .signalStack strong,
+:global(html[data-color-scheme="dark"]) .auditGrid article > span,
+:global(html[data-color-scheme="dark"]) .auditGrid li::before {
+  color: #c2b5ff;
+}

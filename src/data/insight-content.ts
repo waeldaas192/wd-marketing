@@ -706,7 +706,8 @@ export const insightContent:Record<string,InsightSection[]>={
         "Record the release date so later performance changes have context."
       ],
       links:[
-        {label:"Technical SEO London",href:"/services/technical-seo-london"},
+        {label:"See a sample technical SEO audit finding",href:"/services/technical-seo-london#technical-seo-example"},
+        {label:"How we mapped 84 redirects for MB Legacy Roofing",href:"/services/technical-seo-london#technical-seo-migration-example"},
         {label:"Why Google may not be indexing your page",href:"/insights/why-google-is-not-indexing-my-website"},
         {label:"SEO & Organic Growth",href:"/services/seo"},
         {label:"Web design London",href:"/services/web-conversion"}

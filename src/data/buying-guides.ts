@@ -394,6 +394,10 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
 };
 
 export const guideEnquiries:Record<string,string> = {
+  "technical-seo-audit-checklist-london": "technical-seo",
+  "why-google-is-not-indexing-my-website": "technical-seo",
+  "canonical-tags-duplicate-urls": "technical-seo",
+  "core-web-vitals-website-speed-seo": "technical-seo",
   "landing-page-before-more-ad-spend": "cro",
   "website-cost-uk": "website",
   "google-ads-management-cost-uk": "google-ads",
