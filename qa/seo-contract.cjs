@@ -110,6 +110,13 @@ for (const blankProofAsset of [
   assert.ok(!localSeoPage.includes(blankProofAsset), `Local SEO proof section must not reuse visually blank asset: ${blankProofAsset}`);
 }
 assert.ok(!localSeoPage.includes('hf_20260918_215914_610f2c6c-85a5-41e7-9fdf-b7685658b495.png'), 'Local SEO page must not use the visually blank local-business image');
+assert.ok(localSeoPage.includes('pageMetadata("Local SEO London | Google Maps & Local Search"'));
+assert.ok(localSeoPage.includes('Local SEO services in London'));
+for (const path of ['/work/london-marble-stone','/work/mb-legacy-roofing','/work/sma-marble','/services/seo#seo-london','/insights/growth-stack-for-local-services#local-discovery']) {
+  assert.ok(localSeoPage.includes(path), 'Local SEO connection missing: '+path);
+}
+assert.ok(!localSeoPage.includes('/contact?service=seo'), 'Local enquiries must preserve Maps intent');
+assert.ok(read('src/lib/enquiry-options.ts').includes('id:"local-seo"'), 'Local SEO needs a selectable brief');
 const localSeoCss = read('src/app/services/local-seo-london/local-seo.module.css');
 assert.ok(!localSeoCss.includes('\\n.'), 'Local SEO CSS must not contain literal escaped newlines between rules');
 

@@ -195,7 +195,7 @@
   .card:hover .mapImage { transform: scale(1.045); }
   .card:hover .routeFlow { stroke-width: 1.55; }
 }
-@media (max-width: 760px) {
+@container (max-width: 530px) {
   .card { aspect-ratio: 4 / 5; }
   .pin { flex-direction: column; gap: 5px; }
   .label { padding: 4px 5px; font-size: .75rem; }
@@ -213,8 +213,18 @@
   .pin[data-area="south-bank"] { left: 57% !important; top: 78% !important; }
   .centerPin { left: 49% !important; top: 52% !important; }
 }
-@media (max-width: 420px) {
-  .label { font-size: .75rem; }
+@container (max-width: 355px) {
+  .pin[data-area="soho"] { left: 43% !important; top: 30% !important; }
+  .pin[data-area="holborn"] { left: 83% !important; top: 22% !important; }
+  .pin[data-area="westminster"] { top: 41% !important; }
+  .pin[data-area="city-of-london"] { left: 80% !important; top: 63% !important; }
+}
+:global(html[data-motion="paused"]) .pin,
+:global(html[data-motion="paused"]) .hubAura,
+:global(html[data-motion="paused"]) .routeBase,
+:global(html[data-motion="paused"]) .routeFlow {
+  opacity: 1;
+  stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .mapImage,

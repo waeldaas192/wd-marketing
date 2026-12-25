@@ -179,6 +179,7 @@ async function main() {
     ["Website / Conversion","£350–£999","","Project budget"],["Website / Conversion","Monthly plan","","Website plan"],
     ["Ecommerce","Request a tailored quote","","Project budget"],["Meta Ads","Under £500","Yes","Monthly ad spend"],
     ["Google Ads / Paid Acquisition","£1,000–£2,999","No","Monthly ad spend"],["Conversion optimisation","Not sure yet","","Budget"],
+    ["Local SEO","Not sure yet","","Budget"],
     ["Social media management","Not sure yet","","Budget"],["Analytics / CRM / Automation","Not sure yet","","Budget"]
   ]) await test("phase one enquiry, source and idempotent email intent for "+service+" / "+budget,async()=>{
     const env=emailEnv();

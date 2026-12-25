@@ -6,6 +6,7 @@ export const options = [
   {id:"seo", label:"SEO", value:"SEO / Organic Growth", submit:"Send my SEO enquiry", prompt:"Which services and areas would you like to be found for?"},
   {id:"help", label:"Help me choose", value:"Multiple services", submit:"Send my enquiry", prompt:"What would you like to improve, and what have you tried so far?"},
   {id:"cro", label:"Conversion optimisation", value:"Conversion optimisation", submit:"Review my website enquiries", prompt:"What would a good enquiry look like for your business?"},
+  {id:"local-seo", label:"Local SEO", value:"Local SEO", submit:"Request my local SEO review", prompt:"Which service and area should customers find you for on Google Maps?"},
   {id:"technical-seo", label:"Technical SEO", value:"Technical SEO", submit:"Request my technical review", prompt:"What changed on your website, and when did you notice it?"},
   {id:"crm", label:"Tracking, CRM & automation", value:"Analytics / CRM / Automation", submit:"Discuss my tracking setup", prompt:"How do you track enquiries today, and what is missing?"},
   {id:"social", label:"Social media management", value:"Social media management", submit:"Discuss social media", prompt:"Which social channels do you want help managing?"}

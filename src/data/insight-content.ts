@@ -902,9 +902,10 @@ export const insightContent:Record<string,InsightSection[]>={
       id:"local-discovery",title:"Connect local search to the website",
       paragraphs:[
         "Keep an eligible Google Business Profile accurate: business details, categories, services, opening hours and genuine project photographs should reflect the operation. Ask customers for honest feedback through the normal review process. A profile and a website should describe the same business.",
+        "Try the website link on your profile from a phone. If you fit worktops in Hayes, can a customer see a local installation and request a survey without having to search for the right page again? Check recent enquiries for the job type and postcode before deciding whether you need a new page.",
         "Google describes local results in terms of relevance, distance and prominence. A service-area setting does not guarantee visibility across every named place. Focus the website on services actually delivered and add local detail when there is useful evidence, rather than creating interchangeable pages for every London postcode."
       ],
-      links:[{label:"Local SEO and Google Business Profile support",href:"/services/local-seo-london"},{label:"Google's local ranking guidance",href:"https://support.google.com/business/answer/7091?hl=en"}]
+      links:[{label:"What a Google Maps and Business Profile review covers",href:"/services/local-seo-london#local-seo-system"},{label:"Google's local ranking guidance",href:"https://support.google.com/business/answer/7091?hl=en"}]
     },
     {
       id:"paid-demand",title:"Add paid search where the offer and capacity support it",

@@ -77,6 +77,19 @@ assert.equal(events().at(-1).field_name,'form');
 h.api.trackFormStep(2,'meta-ads');
 assert.equal(events().at(-1).form_step_direction,'forward');
 assert.equal(events().at(-1).service_id,'meta-ads');
+for (const position of ['hero','service','closing','mobile_bar']) {
+  h.api.trackContactCta('local-seo',position);
+  assert.equal(events().at(-1).service_id,'local-seo');
+  assert.equal(events().at(-1).cta_position,position);
+}
+h.api.trackFormStart('local-seo');
+assert.equal(events().at(-1).service_id,'local-seo');
+h.api.trackFormStep(2,'local-seo');
+assert.equal(events().at(-1).service_id,'local-seo');
+h.api.trackLead('local-test-receipt','local-seo');
+h.api.trackLead('local-test-receipt','local-seo');
+assert.equal(events().filter(e=>e.event==='wd_generate_lead' && e.service_id==='local-seo').length,1);
+assert.ok(!JSON.stringify(events()).includes('local-test-receipt'));
 h.api.trackContactCta('technical-seo','closing');
 assert.equal(events().at(-1).service_id,'technical-seo');
 assert.equal(events().at(-1).cta_position,'closing');
