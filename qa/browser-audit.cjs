@@ -78,6 +78,29 @@ async function checkMobileActions(browser) {
         await test.setViewportSize({width,height});
         await test.getByRole('button',{name:'Back',exact:true}).click();
         check(await test.locator('#project-message').inputValue()==='More requests for surveys in London','CRO brief survives a step back');
+        const technicalBrief = '/contact?service=technical-seo';
+        for (const slug of ['technical-seo-audit-checklist-london','canonical-tags-duplicate-urls','why-google-is-not-indexing-my-website','core-web-vitals-website-speed-seo']) {
+          await ready(test, '/insights/'+slug);
+          check(await test.locator('main .related-navigation a').last().getAttribute('href')===technicalBrief,slug+': technical brief');
+          check(await bar.getByRole('link',{name:'Get a quote'}).getAttribute('href')===technicalBrief,slug+': mobile technical brief');
+        }
+        await ready(test,'/services/technical-seo-london');
+        await bar.getByRole('link',{name:'Get a quote'}).click();
+        await test.waitForURL('**'+technicalBrief,{timeout:8000});
+        const issue = test.getByRole('textbox',{name:'What changed on your website, and when did you notice it?'});
+        await issue.fill('The repair page disappeared after our redesign.');
+        await test.getByRole('button',{name:'Continue to contact details'}).click();
+        await test.getByLabel('Affected page or website',{exact:false}).waitFor();
+        const review = test.getByRole('button',{name:'Request my technical review',exact:true});
+        for (const phoneWidth of [320,390]) {
+          await test.setViewportSize({width:phoneWidth,height});
+          await review.scrollIntoViewIfNeeded();
+          check(await review.evaluate(el=>document.documentElement.scrollWidth<=innerWidth+1 && el.getBoundingClientRect().right<=innerWidth), 'Technical review form fits '+phoneWidth);
+        }
+        await test.getByRole('button',{name:'Back',exact:true}).click();
+        check((await issue.inputValue()).includes('repair page'),'Technical SEO brief survives Back');
+        await ready(test,'/contact?service=seo');
+        await test.getByRole('textbox',{name:'Which services and areas would you like to be found for?'}).waitFor();
       }
       await ready(test,'/contact');
       check(await bar.count()===0,'Contact bar must be absent on the enquiry form at '+width);
@@ -565,6 +588,7 @@ async function axe(page,label) {
       ['/insights/landing-page-before-more-ad-spend','landing-page-guide'],
       ['/insights/growth-stack-for-local-services','local-growth-guide'],
       ['/services/conversion-rate-optimisation','cro-service'],
+      ['/services/technical-seo-london','technical-seo-service'],
       ['/services/web-conversion','web-design'],
       ['/pricing','pricing'],
       ['/industries/stone-worktops','stone-worktops'],
@@ -611,6 +635,36 @@ async function axe(page,label) {
           for (const prefix of ['/industries/','/work/']) {
             check(hrefs.some(href => href.startsWith(prefix)), label + ': missing related ' + prefix);
           }
+        }
+        if (stem === 'technical-seo-service') {
+          for (const position of ['hero','closing']) {
+            check(await page.locator('main a[data-cta-position="'+position+'"][href="/contact?service=technical-seo"]').count()===1, label+': '+position+' review');
+          }
+          check(await page.locator('main a[href="#technical-seo-example"]').count()===1 && await page.locator('#technical-seo-example').count()===1, label+': audit example');
+          check(await page.locator('#technical-seo-migration-example a[href="/work/mb-legacy-roofing"]').count()===1, label+': migration proof');
+          const question=page.locator('#technical-seo-faq details').first();
+          await question.locator('summary').press('Enter');
+          check(await question.evaluate(el=>el.open),label+': keyboard FAQ open');
+          await question.locator('summary').press('Enter');
+          check(!await question.evaluate(el=>el.open),label+': keyboard FAQ close');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+          await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+          await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
+          // Temporary PR-only visual review of the public service page. No contact form or user input.
+          if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/technical-review-london-20261225') {
+            for (const area of ['technical-seo-content','technical-seo-example','technical-seo-enquiry']) {
+              const el = page.locator('#'+area);
+              const bytes = await el.screenshot({type:'jpeg',quality:65,animations:'disabled',scale:'css'});
+              const data = bytes.toString('base64');
+              for (let offset=0;offset<data.length;offset+=4800) console.log('WDPreview '+area+'-'+width+' '+data.slice(offset,offset+4800));
+            }
+          }
+          await axe(page,label+'-dark');
+          await page.locator('#technical-seo-example').screenshot({path:path.join(out,label+'-example-dark.png')});
+          await page.locator('#technical-seo-enquiry').screenshot({path:path.join(out,label+'-enquiry-dark.png')});
+          await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+          await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='light');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
         }
         if (stem === 'cro-service') {
           for (const position of ['hero','closing']) {

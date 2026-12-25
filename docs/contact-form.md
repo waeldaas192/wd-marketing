@@ -13,6 +13,9 @@ Apply the additive `0002_lead_context.sql` migration before releasing the update
 Use referral context only with analytics consent. Only the internal notification includes the filtered source. Keep the enquiry reference private. Record follow-up by reference using lead_stage (new, contacted, qualified, quoted, won, lost, spam, test, duplicate or out_of_scope), market confirmed by the business, quote_pence and won_pence. Existing records default to new, which does not establish quality. No stage, revenue, contact detail or brief is exported to analytics.
 
 ## Customer flow
+
+The Technical SEO service and its four guides use `/contact?service=technical-seo`. This selects Technical SEO under Other services, asks about the change and its timing, and offers an optional affected URL in step two. The service is saved as `Technical SEO` and its analytics ID is `technical-seo`. The general `?service=seo` flow keeps its original question and ID. Neither the issue description nor the affected URL goes to analytics.
+
 1. Choose a service, optionally select a budget (default “Not sure yet”) and describe the goal.
 2. Supply a name and email, with optional phone, business and website, then complete Turnstile and send. A storage-confirmed reference appears after successful submission.
 

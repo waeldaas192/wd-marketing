@@ -10,7 +10,7 @@ import { site } from "@/data/site";
 import base from "../seo/seo.module.css";
 import styles from "./technical-seo.module.css";
 
-const description = "Technical SEO London for crawling, indexation, canonicals, Core Web Vitals, structured data and migrations. Audits, fixes and validation by WD Marketing.";
+const description = "London technical SEO agency for indexing problems, traffic drops and website migrations. Get a prioritised audit, hands-on fixes and checks after launch.";
 
 export const metadata = pageMetadata(
   "Technical SEO London | Audits & Fixes",
@@ -72,19 +72,23 @@ const auditAreas = [
 
 const process = [
   { title: "Baseline", copy: "Confirm the business-critical pages, current search signals, platform constraints and what has changed recently." },
-  { title: "Diagnose", copy: "Crawl, inspect and group issues by impact, confidence and implementation cost rather than handing over a flat list of errors." },
+  { title: "Diagnose", copy: "Reproduce the fault on a sample of URLs. Check how many pages share it and which enquiries depend on them." },
   { title: "Implement", copy: "Fix the highest-value issues in code, templates, routing, metadata or platform configuration where the agreed scope allows it." },
-  { title: "Validate", copy: "Re-crawl, test live responses and monitor Search Console so the released change is checked rather than assumed to work." },
+  { title: "Validate", copy: "Retest the affected pages after release. Compare search clicks and qualified enquiries with the baseline as new data comes in." },
 ];
 
 const questions = [
+  {
+    question: "Does a technical SEO audit include the fixes?",
+    answer: "An audit identifies what to change and how to test it. We agree the scope of implementation separately. Your developer can use our findings, or we can make the agreed changes where we have access. We confirm who will retest the live pages before work starts.",
+  },
   {
     question: "What is Technical SEO?",
     answer: "Technical SEO is the work that helps search engines access, render, interpret and index the right pages while reducing conflicting signals. It includes crawling, indexation, canonicals, architecture, redirects, structured data, performance and migration controls.",
   },
   {
     question: "What does a technical SEO audit give my developer?",
-    answer: "A useful ticket names the affected URLs, shows the current behaviour and sets a test for the fix. For example, an old repair page might redirect to the homepage even though the repair service still exists. Point the old address straight to the repair page, update internal links and check that the destination loads successfully and names itself as canonical. Then monitor the old and new URLs in Search Console.",
+    answer: "Each priority includes the affected URLs, steps to reproduce the problem and a test your developer can run after release. If the fault comes from a shared template, we identify other pages to check before closing the ticket.",
   },
   {
     question: "Do I need a Technical SEO audit?",
@@ -124,7 +128,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 
 export default function TechnicalSeoLondonPage() {
   return (
-    <div className={base.page}>
+    <div className={`${base.page} ${base.designPage}`}>
       <JsonLd data={serviceSchema({
         name: "Technical SEO London",
         description,
@@ -151,12 +155,12 @@ export default function TechnicalSeoLondonPage() {
                 <span>Technical SEO London.</span>
                 Make every important page easier to crawl, index and understand.
               </h1>
-              <p className={base.intro}>Lost search traffic after a rebuild? Seeing the wrong page in Google? Our London team traces the problem from the search result to the affected URLs and tests the fix with you or your developer.</p>
+              <p className={base.intro}>Lost search traffic after a redesign? WD Marketing is a technical SEO agency in London. We trace the drop to the pages that bring you enquiries, then fix the issue or work with your developer to test the change.</p>
               <div className={base.actions}>
-                <a className={base.primaryButton} href="/contact?service=seo" data-cta-position="hero">Request a technical review <Arrow /></a>
-                <a className={base.textLink} href="#technical-seo-scope">See what we inspect <Arrow diagonal /></a>
+                <Link className={base.primaryButton} href="/contact?service=technical-seo" data-cta-position="hero">Request a technical review <Arrow /></Link>
+                <a className={base.textLink} href="#technical-seo-example">See an audit example <Arrow diagonal /></a>
               </div>
-              <p className={base.heroNote}>Send one affected URL and the date you first noticed the change.</p>
+              <p className={base.heroNote}>Describe what changed. You can add a page link in step two.</p>
             </div>
 
             <div className={base.heroVisual}>
@@ -180,12 +184,12 @@ export default function TechnicalSeoLondonPage() {
       <section className={base.perspective} aria-labelledby="technical-problem-title">
         <div className={`container ${base.perspectiveGrid}`}>
           <div>
-            <p className={base.eyebrow}>The technical layer matters</p>
-            <h2 id="technical-problem-title">Good content can still sit<br /><span>behind bad signals.</span></h2>
+            <p className={base.eyebrow}>Where to start</p>
+            <h2 id="technical-problem-title">Which pages lost traffic?<br /><span>Start with one.</span></h2>
           </div>
           <div>
-            <p>A page can be valuable and still be difficult to crawl. It can be crawlable but excluded from the index. It can be indexed while competing with duplicate variants or pointing search engines towards the wrong canonical URL.</p>
-            <p>Technical SEO is the work of making those signals clearer, then validating the live result.</p>
+            <p>Imagine your homepage still appears in search, but a service page that used to bring in quote requests has disappeared. We compare its clicks before and after the change and follow its old address to see where customers land.</p>
+            <p>If the page still gets clicks, we check the route to the enquiry form. If several pages dropped together, we look for a shared cause in the template, navigation or redirects.</p>
           </div>
         </div>
       </section>
@@ -196,7 +200,7 @@ export default function TechnicalSeoLondonPage() {
             <SectionHeading
               id="deliverables-title"
               kicker="Technical SEO services"
-              title={<>Fix the foundation.<br /><span>Then strengthen what sits on it.</span></>}
+              title={<>What your audit covers.<br /><span>What your team can fix.</span></>}
               intro="A broken link to your main booking page may matter more than hundreds of warnings about old feeds. We agree which services matter most before we rank the fixes."
             />
           </div>
@@ -246,20 +250,20 @@ export default function TechnicalSeoLondonPage() {
         </div>
       </section>
 
-      <section className={base.section} aria-labelledby="canonical-title">
+      <section className={base.section} id="technical-seo-example" aria-labelledby="canonical-title">
         <div className={`container ${styles.split}`}>
           <div>
-            <p className={base.eyebrow}>Canonical clarity</p>
-            <h2 id="canonical-title">One preferred URL.<br /><span>Signals that agree.</span></h2>
-            <p>Google may choose a different canonical from the one specified in markup. That is why we do not treat a canonical tag as a magic switch. Redirects, internal links, sitemap entries and the canonical element should support the same preferred URL wherever practical.</p>
-            <Link className={base.textLink} href="/services/seo">Explore SEO &amp; Organic Growth <Arrow diagonal /></Link>
+            <p className={base.eyebrow}>Example audit finding</p>
+            <h2 id="canonical-title">The old repairs link<br /><span>opens the homepage.</span></h2>
+            <p>In this example, a customer follows an old roof repair link and has to find the service again. The new repairs page exists. We would send the old address straight there and update the links that still use it.</p>
+            <Link className={base.textLink} href="#technical-seo-migration-example">See the MB Legacy Roofing migration <Arrow diagonal /></Link>
           </div>
-          <div className={styles.signalStack} aria-label="Canonical signal alignment example">
-            <div><span>301 redirect</span><strong>Preferred URL</strong></div>
-            <div><span>Internal links</span><strong>Preferred URL</strong></div>
-            <div><span>XML sitemap</span><strong>Preferred URL</strong></div>
-            <div><span>rel=canonical</span><strong>Preferred URL</strong></div>
-            <p>Four signals. One direction.</p>
+          <div className={styles.signalStack} role="group" aria-label="Checks after the example redirect fix">
+            <div><span>Old repairs link</span><strong>One 301 redirect</strong></div>
+            <div><span>New repairs page</span><strong>Returns 200</strong></div>
+            <div><span>Links and XML sitemap</span><strong>Use the new URL</strong></div>
+            <div><span>Canonical tag</span><strong>Points to the new URL</strong></div>
+            <p>Then test the quote button on a phone, starting from the old link.</p>
           </div>
         </div>
       </section>
@@ -268,13 +272,13 @@ export default function TechnicalSeoLondonPage() {
         <div className={`container ${styles.splitReverse}`}>
           <div className={styles.migrationVisual}>
             <div className={styles.routeRow}><span>OLD URL</span><i>301</i><strong>NEW URL</strong></div>
-            <div className={styles.routeRow}><span>LEGACY PAGE</span><i>301</i><strong>MONEY PAGE</strong></div>
+            <div className={styles.routeRow}><span>OLD SERVICE</span><i>301</i><strong>NEW SERVICE</strong></div>
             <div className={styles.routeRow}><span>DUPLICATE</span><i>→</i><strong>CANONICAL</strong></div>
             <p>Redirects should be deliberate, direct and validated after launch.</p>
           </div>
           <div>
             <p className={styles.darkEyebrow}>Migrations &amp; redesigns</p>
-            <h2 id="migration-title">Do not rebuild the website<br /><span>and accidentally rebuild the search problem.</span></h2>
+            <h2 id="migration-title">Planning a redesign?<br /><span>Map old URLs before launch.</span></h2>
             <p>Platform changes can alter URLs, navigation, rendering, metadata and response behaviour at the same time. We plan the transition before launch, then test the production routes after release.</p>
             <Link className={styles.darkLink} href="/services/web-conversion">Explore Web &amp; Conversion <Arrow diagonal /></Link>
           </div>
@@ -403,11 +407,11 @@ export default function TechnicalSeoLondonPage() {
         <div className={`container ${base.enquiryGrid}`}>
           <div>
             <p className={base.eyebrow}>Your starting point</p>
-            <h2 id="enquiry-title">Show us the website.<br /><span>We will find the technical question.</span></h2>
-            <p>Send the URL, platform and the problem you are seeing — indexing, migration, duplicate URLs, crawl issues, performance or something less obvious.</p>
+            <h2 id="enquiry-title">Which page should we check?</h2>
+            <p>Tell Wael when the problem started or when you plan to launch. Mention your platform and whether you need an audit, help with the fixes or both.</p>
           </div>
           <div className={base.enquiryAction}>
-            <Link className={base.primaryButton} href="/contact?service=seo">Request a technical review <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
+            <Link className={base.primaryButton} href="/contact?service=technical-seo" data-cta-position="closing">Request a technical review <Arrow /></Link><a className={base.emailLink} href={emailHref}>Email my Technical SEO project <Arrow diagonal /></a>
             <p>Opens a structured draft in your email app.<br />No Search Console or hosting passwords are needed at this stage.</p>
             <a className={base.emailLink} href={`mailto:${site.email}`}>{site.email}</a>
           </div>

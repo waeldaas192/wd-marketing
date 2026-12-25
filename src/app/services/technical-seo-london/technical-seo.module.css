@@ -181,3 +181,14 @@
   border-top: 1px solid var(--line);
 }
 .checklistCta > span { color: var(--muted); font-size: .875rem; }
+
+:global(html[data-color-scheme="dark"]) .signalStack,
+:global(html[data-color-scheme="dark"]) .auditGrid article {
+  background: var(--surface-2);
+  color: var(--text);
+}
+:global(html[data-color-scheme="dark"]) .signalStack strong,
+:global(html[data-color-scheme="dark"]) .auditGrid article > span,
+:global(html[data-color-scheme="dark"]) .auditGrid li::before {
+  color: #c2b5ff;
+}

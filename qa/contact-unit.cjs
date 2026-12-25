@@ -12,6 +12,14 @@ const mock=(overrides={})=>async(url,options)=>{if(String(url).includes('sitever
 async function test(name,fn){await fn();results.push(name);console.log('PASS',name);}
 (async()=>{
  await test('valid brief, trimmed and whitelisted',()=>assert.equal(validateBrief(valid()).valid,true));
+ await test('technical SEO brief accepts an optional page and preserves the service',()=>{
+   for (const website of ['', 'example.com/roof-repairs']) {
+     const brief=validateBrief({...valid(),formVersion:2,service:'Technical SEO',website});
+     assert.ok(brief.valid);
+     assert.equal(brief.data.service,'Technical SEO');
+     assert.equal(brief.data.website,website ? 'https://example.com/roof-repairs' : '');
+   }
+ });
  await test('reject object values',()=>assert.equal(validateBrief({...valid(),message:{bad:true}}).valid,false));
  await test('reject non-http website',()=>assert.equal(validateBrief({...valid(),website:'javascript:alert(1)'}).valid,false));
  await test('reject website credentials',()=>assert.equal(validateBrief({...valid(),website:'https://u:p@example.com'}).valid,false));
