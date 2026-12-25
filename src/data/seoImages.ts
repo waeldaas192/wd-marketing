@@ -5,6 +5,7 @@ export type SeoImageAsset = {
   label: string; fit: "cover" | "contain"; position: string;
 };
 export const seoImages = {
+  stonePro: { src: "/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp", alt: "Stone Pro Worktops colour library with filters for material, colour, pattern and supplier", width: 1440, height: 900, label: "Stone Pro Worktops, Hayes", fit: "contain", position: "50% 50%" },
   hero: { src: "/images/seo-london/wd-seo-london-strategy.webp", alt: "Wael Al-Daas reviewing search performance data on a laptop in a modern workspace", width: 1600, height: 1200, label: "Website & search strategy", fit: "cover", position: "50% 50%" },
   naranj: { src: "/images/seo-london/naranj-glasgow-website-seo.webp", alt: "Naranj Restaurant website showing the dining room, menu and reservation links", width: 1600, height: 1000, label: "Naranj Restaurant", fit: "contain", position: "50% 50%" },
   marble: { src: "/images/seo-london/london-marble-stone-website-seo.webp", alt: "London Marble Stone website with marble restoration services and quote options", width: 1600, height: 1000, label: "London Marble Stone", fit: "contain", position: "50% 50%" },
