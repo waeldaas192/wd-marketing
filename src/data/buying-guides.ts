@@ -394,6 +394,7 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
 };
 
 export const guideEnquiries:Record<string,string> = {
+  "seo-that-generates-leads": "seo",
   "technical-seo-audit-checklist-london": "technical-seo",
   "why-google-is-not-indexing-my-website": "technical-seo",
   "canonical-tags-duplicate-urls": "technical-seo",

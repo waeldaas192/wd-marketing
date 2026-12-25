@@ -99,8 +99,22 @@ async function checkMobileActions(browser) {
         }
         await test.getByRole('button',{name:'Back',exact:true}).click();
         check((await issue.inputValue()).includes('repair page'),'Technical SEO brief survives Back');
-        await ready(test,'/contact?service=seo');
-        await test.getByRole('textbox',{name:'Which services and areas would you like to be found for?'}).waitFor();
+        for (const route of ['/services/seo','/insights/seo-that-generates-leads']) {
+          await ready(test,route);
+          const quote = bar.getByRole('link',{name:'Get a quote'});
+          check(await quote.getAttribute('href')==='/contact?service=seo',route+': phone opens the SEO brief');
+          await quote.click();
+          await test.waitForURL('**/contact?service=seo',{timeout:8000});
+          const priority = test.getByRole('textbox',{name:'Which services and areas would you like to be found for?'});
+          await priority.waitFor();
+          if (route === '/services/seo') {
+            await priority.fill('Kitchen installations in Ealing.');
+            await test.getByRole('button',{name:'Continue to contact details'}).click();
+            await test.getByLabel('Website or service page',{exact:false}).waitFor();
+            await test.getByRole('button',{name:'Back',exact:true}).click();
+            check(await priority.inputValue()==='Kitchen installations in Ealing.','General SEO brief survives Back');
+          }
+        }
       }
       await ready(test,'/contact');
       check(await bar.count()===0,'Contact bar must be absent on the enquiry form at '+width);
@@ -589,6 +603,7 @@ async function axe(page,label) {
       ['/insights/growth-stack-for-local-services','local-growth-guide'],
       ['/services/conversion-rate-optimisation','cro-service'],
       ['/services/technical-seo-london','technical-seo-service'],
+      ['/services/seo','seo-agency'],
       ['/services/web-conversion','web-design'],
       ['/pricing','pricing'],
       ['/industries/stone-worktops','stone-worktops'],
@@ -626,6 +641,10 @@ async function axe(page,label) {
           await page.evaluate(() => window.scrollTo(0, 0));
         }
         if (route.startsWith('/insights/')) {
+          if (stem === 'seo-leads-guide') {
+            check(await page.locator('main .related-navigation a[href="/contact?service=seo"]').count()===1,label+': general SEO brief');
+            check(await page.locator('main a[href="/services/seo#seo-london"]').count()===1,label+': scope of West London review');
+          }
           if (stem === 'landing-page-guide') {
             check(await page.locator('main .related-navigation a[href="/contact?service=cro"]').count()===1, label+': direct CRO brief');
           }
@@ -635,6 +654,40 @@ async function axe(page,label) {
           for (const prefix of ['/industries/','/work/']) {
             check(hrefs.some(href => href.startsWith(prefix)), label + ': missing related ' + prefix);
           }
+        }
+        if (stem === 'seo-agency') {
+          for (const position of ['hero','service','closing']) {
+            check(await page.locator('main a[data-cta-position="'+position+'"][href="/contact?service=seo"]').count()===1,label+': '+position+' SEO enquiry');
+          }
+          const sections = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links => links.map(a=>({
+            row:Math.round(a.getBoundingClientRect().top),target:document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top ?? -1
+          })));
+          check(sections.length===5 && sections.every((s,i)=>s.target>=0 && (!i || s.target>sections[i-1].target)),label+': section order');
+          if(width===1440) check(new Set(sections.map(s=>s.row)).size===1,label+': keep desktop navigation together');
+          check(await page.locator('#seo-work article').first().locator('a[href="/work/stone-pro-worktops"]').count()===1,label+': Hayes case study first');
+          check(await page.locator('#seo-work article img').count()===4,label+': all four project screenshots');
+          const details=page.locator('#seo-faq details').first();
+          for (const open of [true,false]) {
+            await details.locator('summary').press('Enter');
+            check(await details.evaluate(el=>el.open)===open,label+': keyboard question toggle');
+          }
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+          await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+          await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
+          // Temporary PR-only visual review of the public service page. No contact form or user input.
+          if (process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_HEAD_REF==='seo/west-london-services-20261225') {
+            for (const area of ['seo-content','seo-work','seo-london']) {
+              const el = area==='seo-work' ? page.locator('#seo-work article').first():page.locator('#'+area);
+              const bytes = await el.screenshot({type:'jpeg',quality:50,animations:'disabled',scale:'css'});
+              const data = bytes.toString('base64');
+              for (let offset=0;offset<data.length;offset+=4800) console.log('WDPreview '+area+'-'+width+' '+data.slice(offset,offset+4800));
+            }
+          }
+          await axe(page,label+'-dark');
+          await page.locator('#seo-london').screenshot({path:path.join(out,label+'-west-london-dark.png')});
+          await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+          await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='light');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
         }
         if (stem === 'technical-seo-service') {
           for (const position of ['hero','closing']) {

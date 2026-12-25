@@ -796,7 +796,7 @@ export const insightContent:Record<string,InsightSection[]>={
         "Request a list of changes by page, with a reason for each one and a named owner.",
         "At the next review, bring examples of declined work and check whether the reasons have changed."
       ],
-      links:[{label:"Discuss an SEO project",href:"/services/seo"},{label:"Marketing for tradespeople",href:"/industries/trades"}]
+      links:[{label:"What our West London SEO review covers",href:"/services/seo#seo-london"},{label:"Marketing for tradespeople",href:"/industries/trades"}]
     },
     {
       id:"priorities",title:"Choose the next fix from the broken step",

@@ -6,9 +6,10 @@
 .controls { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; }
 .controls button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: #4847c9; font-size: .875rem; }
 .controls button:hover:not(:disabled) { color: #28268b; }
+:global(html[data-color-scheme="dark"]) .controls button:not(:disabled) { color: #c2b5ff; }
 .controls button:disabled { color: var(--muted); cursor: default; }
 .grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 24px; align-items: stretch; }
-.chartCard, .searchCard { min-width: 0; margin: 0; padding: clamp(20px,2.5vw,32px); border: 1px solid #dce1f3; border-radius: 24px; background: linear-gradient(135deg,#ffffff91,#f1f4ff80); box-shadow: 0 24px 80px -44px #424c8d3d,inset 0 1px 0 #fff; }
+.chartCard, .searchCard { min-width: 0; margin: 0; padding: clamp(20px,2.5vw,32px); border: 1px solid #dce1f3; border-radius: 24px; background: linear-gradient(135deg,#ffffff91,#f1f4ff80) #fff; box-shadow: 0 24px 80px -44px #424c8d3d,inset 0 1px 0 #fff; }
 .chartCard { display: flex; flex-direction: column; justify-content: space-between; }
 .chartBody { margin-block: auto; }
 .cardHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; font-size: .875rem; line-height: 1.5; }
@@ -41,7 +42,7 @@
 .stages li { display: flex; align-items: center; gap: 12px; }
 .stages li > span { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 14px; background: #fff; border: 1px solid #d8dded; color: #687287; font-size: .8125rem; transition: background .4s,color .4s,box-shadow .4s; }
 .stages li[data-reached="true"] > span { color: #514ff0; background: #efefff; }
-.stages li[data-active="true"] > span { color: #fff; border-color: #777afa; background: linear-gradient(140deg,#7475ff,#514cf3 55%,#4547d4); box-shadow: 0 6px 22px #625bee30,inset 0 1px 2px #ffffff6b; }
+.stages li[data-active="true"] > span { color: #fff; border-color: #777afa; background: linear-gradient(140deg,#5752c8,#514cf3 55%,#4547d4); box-shadow: 0 6px 22px #625bee30,inset 0 1px 2px #ffffff6b; }
 .stages p { color: #586479; font-size: .8125rem; line-height: 1.5; }
 .stages li[data-active="true"] p { color: #262543; }
 .searchCard { position: relative; display: flex; flex-direction: column; }
@@ -80,7 +81,7 @@
 .rankBadge { position: absolute; right: -5px; top: 45%; width: 122px; padding: 14px; border: 1px solid #d8d6f5; border-radius: 20px; background: linear-gradient(145deg,#fffffff5,#f0eefff5); box-shadow: 0 12px 32px -14px #5042aa40,inset 0 1px 0 #fff; }
 .rankBadge > span { display: block; font-size: .75rem; line-height: 1.5; color: #586479; }
 .rankBadge > strong { display: block; font-size: 2.5rem; line-height: 1.3; font-weight: 550; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: #5146bd; }
-.rankBadge small { font-size: 1.125rem; margin-right: 5px; font-weight: 400; color: #8a80c1; }
+.rankBadge small { font-size: 1.125rem; margin-right: 5px; font-weight: 400; color: #564997; }
 .rankBadge .rankFootnote { font-size: .75rem; }
 .searchCaption { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; font-size: .875rem; color: #454565; }
 .captionMark { color: #514cf3; font-size: 1.125rem; }

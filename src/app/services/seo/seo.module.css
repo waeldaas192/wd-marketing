@@ -193,6 +193,7 @@
 .scopeGrid > div > p + p { margin-top: 14px; }
 
 :global(html[data-color-scheme="dark"]) .hero { --seo-blue:#c2b5ff; }
+:global(html[data-color-scheme="dark"]) .westLondon .primaryButton,
 :global(html[data-color-scheme="dark"]) .hero .primaryButton,
 :global(html[data-color-scheme="dark"]) .section .primaryButton { background:linear-gradient(120deg,#6748cc,#5632a7);border-color:#9b82e0;color:#fff; }
 :global(html[data-color-scheme="dark"]) .hero .primaryButton:hover {background:#6542c2;}
@@ -200,3 +201,23 @@
 :global(html[data-color-scheme="dark"]) .designPage .approach,
 :global(html[data-color-scheme="dark"]) .designPage .enquiry { background:var(--surface-2); }
 :global(html[data-color-scheme="dark"]) .designPage .enquiry h2 span { color:var(--seo-blue); }
+
+.agencyNav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.agencyNav a { min-width: 0; align-items: center; overflow-wrap: anywhere; }
+.agencyProjects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.agencyProjects .projectLinks { flex-direction: column; align-items: flex-start; }
+.inlineLink { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.inlineLink:hover { color: var(--seo-blue); }
+.serviceLinks { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 22px; }
+.perspective .serviceLinks .textLink { margin-top: 0; }
+.westLondon :is(h2, h3) + p { margin-top: 18px; }
+.westLondon p + h3 { margin-top: 32px; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .agencyNav a { padding-inline: 9px; gap: 7px; }
+  .agencyProjects { gap: 22px; }
+}
+@media (max-width: 760px) {
+  .agencyNav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agencyNav a:last-child { grid-column: 1 / -1; border-left: 0; }
+  .agencyProjects { grid-template-columns: minmax(0, 1fr); }
+}
