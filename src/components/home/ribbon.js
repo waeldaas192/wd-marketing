@@ -187,6 +187,19 @@ void main(){
  }else if(mode==5){
    float l=param.y;
    vec3 base=mix(mix(vec3(.79,.49,.31),vec3(.985,.77,.62),l),vec3(.043,.134,.69),param.x);
+   if(param.w<-.5) {
+     const vec3 inks[10]=vec3[10](vec3(0.196,0.431,0.459),
+       vec3(0.518,0.333,0.220),
+       vec3(0.573,0.404,0.275),
+       vec3(0.157,0.298,0.408),
+       vec3(0.463,0.443,0.431),
+       vec3(0.380,0.322,0.545),
+       vec3(0.149,0.259,0.212),
+       vec3(0.490,0.302,0.192),
+       vec3(0.188,0.322,0.518),
+       vec3(0.525,0.204,0.161));
+     base=inks[clamp(int(-param.w)-1,0,9)]*(.67+.38*l);
+   }
    if(param.w>.5) base=mix(vec3(.73,.001,.25),vec3(.025,.098,.61),param.x);
    float stripe=dot(r,normalize(vec3(.57,.78,.3)));
    float glint=hot(stripe-.73,.12)+.81*hot(stripe-.88,.029);
@@ -285,7 +298,29 @@ void main(){
 `
 };
 
-const lengthSec=19.5;
+const lengthSec=61.3;
+const sites=["floor","london","sma","mb","polish","amici","capital","tim","prestige","naranj"];
+const inks=[[0.196,0.431,0.459],[0.518,0.333,0.22],[0.573,0.404,0.275],[0.157,0.298,0.408],[0.463,0.443,0.431],[0.38,0.322,0.545],[0.149,0.259,0.212],[0.49,0.302,0.192],[0.188,0.322,0.518],[0.525,0.204,0.161]];
+const additional={
+  "bunFacade": "/images/studio/bunyan.webp",
+  "bunSite": "/wd-scene-v2/bunyan-site.webp",
+  "bunPhone": "/wd-scene-v2/bunyan-phone.webp",
+  "ckRoom": "/images/studio/classic.webp",
+  "ckBoard": "/wd-scene-v2/classic-board.webp",
+  "ckPhone": "/wd-scene-v2/classic-automations.webp",
+  "marbleRoom": "/images/studio/london.webp",
+  "polishRoom": "/images/studio/polish.webp",
+  "floor": "/images/projects/floor-care-london/homepage.webp",
+  "london": "/images/projects/london-marble-stone/homepage.webp",
+  "sma": "/images/projects/sma-marble/sma-marble-london-case-study.webp",
+  "mb": "/images/projects/roofing/mb-legacy-roofing-website-desktop.webp",
+  "polish": "/images/projects/marble-stone-polishing/homepage.webp",
+  "amici": "/images/projects/amici-executive-assistants/homepage.webp",
+  "capital": "/images/projects/km-capital-roofing/homepage.webp",
+  "tim": "/images/projects/tim-paints-tiles/homepage.webp",
+  "prestige": "/images/projects/prestige-painters/homepage.webp",
+  "naranj": "/images/projects/naranj-glasgow/homepage.webp"
+};
 const {PI,sin,cos,max,min,pow,abs}=Math;
 const sat=x=>min(1,max(0,x)),mix=(x,y,p)=>x+(y-x)*p;
 function S(a,b,x){let p=sat((x-a)/(b-a));return p*p*(3-2*p)}
@@ -296,21 +331,17 @@ const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],Scale=(x,y=x,z=x)=>[x,0,0,0,0
 const Rx=a=>[1,0,0,0,0,cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1];
 const Ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1];
 const Rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
-function frame(g,W,H,t){
+function frame(g,W,H,t,tail=0){
  const ar=W/H, mobile=ar<1.03;
  const f=1.05;
  const at=(x,y,d)=>T((x-.5)*ar*d/f,(.5-y)*d/f,-d)
- const viewport=[W,H,f,t];
+ const viewport=[W,H,f,t+tail*2];
  const flat=(mode,tex,rect,param,extra=[0,0,0,0])=>{if(param[0]>.0001)g.flat(mode,tex,rect,param,extra,viewport)}
  const draw=(mode,name,tex,matrix,param=[0,0,0,0],blend=false)=>g.form(mode,name,tex,matrix,param,viewport,blend)
  const full=[.5,.5,1,1];
  const colour=(a,c)=>flat(4,'stone',full,[a,...c]);
  const shadow=(x,y,w,h,a,c=[0,0,0])=>flat(3,'stone',[x,y,w,h],[a,...c]);
  const matte=[.073,.054,.074],cream=[.986,.974,.941];
- const dial= S(1.9,3.96,t);
- const final=S(16.2,18.28,t);
- const first=t<5.75;
- const flag=t<6.4||t>16.2;
  const cx=mobile?.50:.709,cy=mobile?.565:.482;
  const lh=mobile?min(.859,.50/ar):min(.447,.87/ar);
  const rest=7.2*f/(lh*ar);
@@ -327,12 +358,12 @@ function frame(g,W,H,t){
    }
    const v=t-4.5;return -3.22*v-1.06*v*v;
  }
- let dolly=curveD(), d=first?dolly:rest*(1.0+.6*(1-final));
+ const dolly=curveD(),d=dolly;
  let approach=S(1.82,3.70,t);
  let align=S(1.92,3.60,t);
  let dx=mix(cx,.5,approach),dy=mix(cy,.5,approach)+.008*sin(2.2*t)*(1-approach);
  let roty=mix(-.275+.085*t,.0,align),rotx=mix(.15-.088*t,0,align),rotz=mix(.092-.027*t,0,align);
- if(!first){dx=cx;dy=cy+.015*cos(t*3);rotx=.16*final;roty=1.14*(1-final)-.16*final;rotz=-.18+.22*final;align=0}
+
  const sceneLogo=()=>{let model=M(at(dx,dy,d),Rz(rotz),Ry(roty),Rx(rotx),T(-2.1*align,-.37*align,0));draw(0,'mark','stone',model)};
  const paper=()=>flat(1,'stone',full,[1,0,0,0],[cx,cy+lh*ar*.31,lh*.52,.055]);
  const stone=(alpha,shade)=>{
@@ -379,6 +410,47 @@ function frame(g,W,H,t){
     screen('finder','finder',px,py,fwidth,1.55,-.055+.035*h,.19-.084*rot-.064*h,-.019+.024*rot*h,(t-14.08)*1.03,1,0,S(0,.18,h))
   }
  }
+ // A London extension. The website pivots into view along the line of the facade.
+ function bunyan(){
+   const open=ease(17.92,20.05,t),phone=ease(19.15,20.87,t),leave=ease(21.5,22.64,t);
+   const pan=ease(16.7,20.99,t),drift=sin((t-20.4)*1.57);
+   const zoom=1.51-.49*pan+.16*leave;
+   flat(2,'bunFacade',full,[1,zoom,.684-.148*pan,.565-.1*pan],[0,mobile?1:0,mobile?.82:.78,.26*open]);
+   if(!open)return;
+   if(mobile){
+     const w=min(.57,.248/ar),x=.5-.86*(1-open)-.013*drift,y=.58+.18*(1-open)-.25*leave;
+     shadow(x+.045,y+.03,w*1.9,.79,.82*open);
+     screen('hand','bunPhone',x,y,w,2.95,.07-.08*open,1.23*(1-open)+.11-.1*drift,.36*(1-open)-.04*drift,(t-18.91)*.87,.29)
+   }else{
+     const w=min(.471,.90/ar),x=.676+.94*(1-open)-.033*phone,y=.49-.03*phone-.18*leave;
+     const angle=.12+.055*drift+.98*(1-open);
+     shadow(x+.024,y+.059,w*1.66,w*ar*1.28,.85*open);
+     screen('wide','bunSite',x,y,w,4.4,-.042+.245*(1-open),angle,-.03+.08*(1-open),(t-18.43)*.81,.14);
+     if(phone){
+       const px=.878-.008*drift,py=.613+.83*(1-phone)+.08*leave;
+       screen('hand','bunPhone',px,py,min(.121,.232/ar),1.94,.088*(1-phone)-.037,-1.24*(1-phone)-.17+.11*drift,.28*(1-phone)-.012,(t-19.94)*1.04,.12);
+     }
+   }
+ }
+ // Classic CRM. The sales pipeline tilts back as the mobile automations move into focus.
+ function classic(){
+   const pan=ease(22.45,26.33,t),board=ease(23.5,25.33,t),lift=ease(25.04,26.85,t),leave=ease(27.48,28.47,t);
+   const drift=sin(1.41*(t-26.56)),zoom=1.055+.33*(1-pan)+.084*lift;
+   flat(2,'ckRoom',full,[1,zoom,.774-.066*pan,.466+.088*pan],[0,mobile?1:0,mobile?.82:.64,.34*board]);
+   if(!board)return;
+   const w=mobile?min(.855,.55/ar):min(.496,.88/ar);
+   const x=(mobile?.504:.687)-(mobile?.029:.011)*lift;
+   const y=(mobile?.56:.49)+1.12*(1-board)-(mobile?.065:.034)*lift-.14*leave;
+   shadow(x,y+.064,w*1.64,w*ar*1.17,.82*board);
+   screen('wide','ckBoard',x,y,w,4.5,.84*(1-board)+.078*lift,-.151-.06*drift+.76*(1-board),.025+.089*(1-board),(t-23.58)*1.08,.42,.17*lift);
+   if(lift){
+     const width=mobile?min(.397,.21/ar):min(.128,.248/ar);
+     const px=(mobile?.679:.847)+.011*drift+(mobile?.82:.51)*(1-lift);
+     const py=(mobile?.646:.586)+.028*(1-lift)+.023*drift+.09*leave;
+     screen('hand','ckPhone',px,py,width,1.8,.028-.12*(1-lift),.12+.14*drift+1.27*(1-lift),-.098+.043*drift-.25*(1-lift),(t-25.8)*.95,.32)
+   }
+ }
+
  function passage(){
    const l=ease(3.04,3.82,t);
    for(let i=0;i<42;i++){
@@ -390,8 +462,8 @@ function frame(g,W,H,t){
     draw(1,'ring','stone',m,[i,l,0,0],l<.999)
    }
  }
- const panels=(mid,hotBack)=>{
-    let progress=(t-mid)/.99;
+ const panels=(mid,hotBack,speed=.99)=>{
+    let progress=(t+tail-mid)/speed;
     if(abs(progress)>1.12)return;
     let u=progress*1.64;
     for(let i=0;i<6;i++){
@@ -401,19 +473,76 @@ function frame(g,W,H,t){
        draw(5,'fold','stone',m,[tint,i/5,progress,hotBack?1:0])
     }
  }
- if(t<4.6){paper();if(t>3.13)stone(S(3.88,4.45,t),0)}
+ // The remaining sites sit on the same glass device. Each material takes
+ // its hue from the client's site, with reflections that follow the camera.
+ function portfolio(i,u){
+   const direction=i%2===0?1:-1, colourway=inks[i];
+   const inView=ease(.12,1.36,u), out=i===9?0:ease(2.47,3.61,u);
+   const arc=sin((u-1.84)*1.45), turn=direction*(1-inView);
+   const photo=i===1?'marbleRoom':i===4?'polishRoom':null;
+   if(photo)flat(2,photo,full,[1,1.24-.20*inView+.1*out,.545+.07*arc,.49],[0,mobile?1:0,.85,.52]);
+   else {
+     colour(1,colourway.map(c=>c*.17));
+     shadow(.78,.47,1.61,1.88,.91,colourway);
+     // Curved panels stay behind the near plane occupied by the device.
+     for(let j=0;j<4;j++){
+       const depth=13+j*.82;
+       const model=M(at(.73+.12*arc,.37+j*.29,depth),Rz(direction*(.57+.09*arc)),Scale(depth*ar/f,depth/f,depth*.72));
+       draw(5,'fold','stone',model,[0,j*.27,u*.37+i,-1-i]);
+     }
+     colour(.42,[.035,.025,.042]);
+     shadow(mobile?.42:.14,mobile?.13:.49,mobile?2.3:1.52,mobile?.89:2.78,.92,matte);
+   }
+   const x=(mobile?.5:.692)+turn*.305-.034*out+direction*.009*arc;
+   const y=(mobile?.558:.49)+(.62+.09*direction)*(1-inView)-.27*out+.008*arc;
+   const w=(mobile?min(.878,.69/ar):min(.504,.92/ar))*(.88+inView*.12-.08*out);
+   shadow(x+.01,y+.061,1.63*w,1.1*w*ar,.93*inView);
+   screen('wide',sites[i],x,y,w,4,.42*(1-inView)-.032+.12*out,
+     1.24*turn+direction*(.133-.104*arc-.39*out),-.092*turn+.02*direction,(u-.66)*.88,i%2)
+ }
+ function studio(){
+   const light=S(2.03,2.71,tail),sign=S(6.1,6.91,tail),exit=S(7.04,8.04,tail);
+   const x=mobile?.5:.71,y=mobile?.48:.49;
+   const w=mobile?min(.78,.44/ar):min(.43,.86/ar);
+   const distance=7.2*f/(w*ar);
+   colour(1,[.074,.048,.079]);
+   shadow(.80,.61,1.8,2.1,.75,[.33,.039,.165]);
+   // A continuous edge of the same folded ribbon traces the page.
+   for(let i=0;i<4;i++){
+     const z=max(14,distance*2.5)+i*.7;
+     const model=M(at(.93+.17*cos(tail*2.3)+i*.096,.45+.18*sin(tail),z),
+       Rz(1.1+.56*sin(tail)),Scale(z*max(ar,1)/f,z*ar/f,z*.69));
+     draw(5,'fold','stone',model,[.12,i/3,tail*.99,1]);
+   }
+   colour(.52,matte);
+   flat(1,'stone',full,[light*(.897+.103*sign),0,0,0],[x,y+.312*w*ar,w*.52,.055]);
+   if(light&&!sign)colour(light*(1-S(5.8,6.15,tail))*.69,cream);
+   if(tail>6.1){
+     const model=M(at(x+(1-sign)*.38,y+(1-sign)*.56-.24*exit,distance*(1+.45*(1-sign)+.16*exit)),
+       Rz(-.31+.364*sign-.21*exit),Ry(1.27-1.45*sign-.76*exit),Rx(.19*sign+.2*exit));
+     draw(0,'mark','stone',model);
+   }
+ }
+ // Tail progress uses actual section positions, so disclosures can grow.
+ const idx=min(9,max(0,Math.floor((t-28.3)/3.3)));
+ if(tail>.235)studio();
+ else if(t<4.6){paper();if(t>3.13)stone(S(3.88,4.45,t),0)}
  else if(t<10.84)stone(1,.79*S(5.85,7,t));
  else if(t<16.7)exp(1,.55);
- else paper()
- if(t<4.64||t>16.70)sceneLogo();
+ else if(t<22.45)bunyan();
+ else if(t<28.3)classic();
+ else portfolio(idx,t-28.3-idx*3.3+tail);
+ if(t<4.64)sceneLogo();
  if(t>3.04&&t<6.55)passage();
  if(t>6.95&&t<10.84)sp();
  if(t>12.56&&t<16.7)xp();
- if(t>=5.75&&t<16.70) flat(6,"stone",full,[S(5.9,6.85,t),0,0,0]);
- panels(10.84,false);panels(16.70,true);
+ if(t>=5.75&&tail<=.235)flat(6,'stone',full,[S(5.9,6.85,t),0,0,0]);
+ panels(10.84,false);panels(16.70,true);panels(22.45,false,.87);
+ for(let i=0;i<10;i++)panels(28.3+3.3*i,i%2===0,.565);
+ if(tail>0)panels(lengthSec+.235,true,.20);
 }
 
-async function makeRenderer(canvas,signal){
+async function makeRenderer(canvas,signal,redraw){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance',stencil:false});
  if(!gl||!('DecompressionStream' in window))return null;
  function shader(type,key){
@@ -434,7 +563,7 @@ async function makeRenderer(canvas,signal){
    return locations
  }
  const layer=program('layer'),solid=program('scene');
- const pieces={},textures={};
+ const pieces={},textures={};let lastTex;
  async function loadGeometry(){
    const response=await fetch(archive.meshURL,{signal});
    if(!response.ok) throw Error('Failed to load WD geometry');
@@ -457,9 +586,16 @@ async function makeRenderer(canvas,signal){
  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
  async function makeTexture([key,data]){
-   const image=new Image();
+   let image=new Image();
    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=data});
    signal.throwIfAborted();
+   const limit=canvas.clientWidth<760?768:1152;
+   if(key in additional && image.naturalWidth>limit){
+     const reduced=document.createElement('canvas');
+     reduced.width=limit;reduced.height=Math.round(limit*image.naturalHeight/image.naturalWidth);
+     const ctx=reduced.getContext('2d');
+     if(ctx){ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,limit,reduced.height);image=reduced}
+   }
    const tex=gl.createTexture();
    const target=gl.TEXTURE_2D;
    gl.bindTexture(target,tex);
@@ -468,13 +604,22 @@ async function makeRenderer(canvas,signal){
    gl.texParameteri(target,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
    gl.texParameteri(target,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
    gl.texImage2D(target,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.generateMipmap(target);
-   textures[key]=tex
+   textures[key]=tex;lastTex=undefined;redraw()
  }
  await Promise.all([loadGeometry(),...Object.entries(archive.imgs).map(makeTexture)]);
+ // Start drawing the approved opening without waiting for the remaining images.
+ const queue=Object.entries(additional);
+ async function warm(){
+   while(queue.length&&!signal.aborted){
+     const next=queue.shift();
+     try{await makeTexture(next)}catch{ /* The affected scene can use its static alternative. */ }
+   }
+ }
+ void warm();void warm();
  gl.clearColor(0,0,0,1);gl.clearDepth(1);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  if(gl.getError()!==gl.NO_ERROR)throw Error('Surface setup failed');
- let current,depth,blended,lastTex,lastMesh;
+ let current,depth,blended,lastMesh;
  function material(u,mode,k,param,viewport,z,blend){
    if(u!==current){current=u;gl.useProgram(u.p);gl.uniform4fv(u.viewport,viewport)}
    if(depth!==z){
@@ -509,129 +654,185 @@ async function makeRenderer(canvas,signal){
    }
    for(const tex of Object.values(textures))gl.deleteTexture(tex);
    gl.deleteProgram(layer.p);gl.deleteProgram(solid.p);
- },render(t){
+ },render(t,tail){
+   const required=t<16.7||tail>.235?[]:t<22.45?['bunFacade','bunPhone','bunSite']:t<28.3?['ckRoom','ckBoard','ckPhone']:[sites[min(9,Math.floor((t-28.3)/3.3))],'marbleRoom','polishRoom'];
+   if(required.some(k=>!textures[k]))return false;
    gl.viewport(0,0,canvas.width,canvas.height);gl.depthMask(true);depth=undefined;current=null;
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   frame(g,canvas.width,canvas.height,t)
+   frame(g,canvas.width,canvas.height,t,tail);return true;
  }}
 }
 
-// Keep native page scrolling in charge. Only an explicit play request advances the page.
+// Native scroll owns every frame. No timer, synthetic wheel events or playback state.
+function mediaURL(path){return path}
 export function mountRibbon(root){
- const stage=root.querySelector('.wd-frame'),canvas=stage.querySelector('canvas');
- const play=stage.querySelector('[data-play]'),parts=[...stage.querySelectorAll('[data-part]')];
+ const doc=document.documentElement,page=root.closest('[data-home-page]');
+ const stage=root.querySelector('.wd-frame'),visual=page.querySelector('.wd-visual');
+ const canvas=visual.querySelector('canvas'),still=visual.querySelector('picture');
+ const parts=[...stage.querySelectorAll('[data-part]')],counter=stage.querySelector('.wd-counter span');
+ const sections=['#services','#industries','#journey','#about','#faq','[data-guides]','#start-a-project','footer[data-studio-footer]'].map(id=>document.querySelector(id));
+ const journey=sections[2],group=journey.firstElementChild;
+ const animated=[...sections,...page.querySelectorAll('.sg-row,#industries nav a,#faq details,[data-guides] a')];
  const abort=new AbortController(),{signal}=abort;
- const listen=(target,event,callback)=>target.addEventListener(event,callback,{signal,passive:true});
- let renderer,playing=false,previous=0,ownScroll=-1,job=0;
- let budget=1860000,slow=0;
- let t=0,target=0,range=1,top=0,first=true,dirty=true,inFrame=true;
+ const listen=(node,name,fn)=>node.addEventListener(name,fn,{signal,passive:true});
+ let renderer,previous=0,job=0,dirty=true,budget=1860000,slow=0;
+ let t=0,target=0,range=1,top=0,height=1,landmarks=[],rows=[],previousTail=-1;
  const request=()=>{if(!signal.aborted&&!document.hidden&&!job)job=requestAnimationFrame(paint)};
- function stop(){
-   playing=false;previous=0;play.dataset.play='off';play.setAttribute('aria-label','Play showreel');
- }
- function scrollToTime(value){
-   ownScroll=Math.round(top+range*value/lengthSec);
-   window.scrollTo({top:ownScroll,behavior:'instant'});
- }
+ const repaint=()=>{dirty=true;request()};
+ const origin=node=>{
+   let y=0;
+   for(;node;node=node.offsetParent)y+=node.offsetTop;
+   return y;
+ };
  function readPosition(){
-   inFrame=scrollY>=top-stage.offsetHeight&&scrollY<=top+range+stage.offsetHeight;
    target=sat((scrollY-top)/range)*lengthSec;
-   if(first||!inFrame){t=target;first=false;dirty=true}
    request();
  }
  function measure(){
    const w=stage.clientWidth,h=stage.clientHeight;
-   // PageMotion briefly translates and scales <main> as it enters. Reading a
-   // transformed client rect here would keep the first frame's offset after
-   // the animation has finished. The layout origin stays in document pixels.
-   top=0;
-   for(let node=root;node;node=node.offsetParent)top+=node.offsetTop;
-   range=max(1,root.offsetHeight-h);
+   if(!w||!h)return;
+   height=h;
+   const cols=[...group.children].map(child=>child.offsetHeight);
+   const layout=getComputedStyle(group);
+   const stacked=layout.gridTemplateColumns.split(' ').length===1;
+   const needed=stacked?cols[0]+cols[1]+(parseFloat(layout.rowGap)||0):max(...cols);
+   journey.toggleAttribute('data-loose',needed>h-68);
+   top=origin(root);range=max(1,root.offsetHeight-h);
    const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*h)),2160/max(w,h));
    const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(h*scale));
    if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
-   root.dataset.layout=w/h<1.03?'portrait':'wide';
-   readPosition();
+   visual.dataset.layout=root.dataset.layout=w/h<1.03?'portrait':'wide';
+   landmarks=[top+range];
+   for(const el of sections){
+     const centre=origin(el)+(el.offsetHeight-h)*.5;
+     landmarks.push(max(landmarks.at(-1)+h*.1,centre));
+   }
+   rows=animated.map(el=>({el,y:origin(el),length:el.offsetHeight}));
+   readPosition();dirty=true;
+ }
+ function updatePage(){
+   let i=0;
+   while(i<landmarks.length-2&&scrollY>landmarks[i+1])i++;
+   // Finish the final wipe as the work index enters, including when it expands.
+   const distance=landmarks[i+1]-landmarks[i];
+   const progress=i===0
+     ? sat((scrollY-landmarks[0])/min(height,distance))
+     : i+sat((scrollY-landmarks[i])/distance);
+   if(progress!==0||previousTail!==0||dirty){
+     for(const row of rows){
+       const offset=scrollY+height-row.y;
+       const travel=sat(offset/(height+row.length));
+       if(row.last===travel)continue;
+       row.el.style.setProperty('--arrival',S(0,.48*height,offset).toFixed(4));
+       row.el.style.setProperty('--travel',travel.toFixed(4));
+       row.last=travel;
+     }
+   }
+   return progress;
+ }
+ function useStill(chapter,tail,phase){
+   const prefix=visual.dataset.layout==='portrait'?'mobile':'desktop';
+   const scene=tail>.23?(tail>6.42?'contact':tail<2.37?'dark':'paper'):chapter;
+   const key=prefix+'-'+scene;
+   if(still.dataset.key!==key){
+     still.dataset.key=key;
+     visual.dataset.still=scene===0?'intro':scene>=5?'project':scene==='dark'||scene==='paper'?scene:'photo';
+     let url='';
+     if(scene>=5)url=additional[sites[scene-5]];
+     if(scene>0&&scene<5||scene==='contact'){
+       const name=scene==='contact'?scene:['','stone','exp','bunyan','classic'][scene];
+       url='/wd-scene-v'+(scene===3||scene===4?'2':'1')+'/'+prefix+'-'+name+'.webp';
+     }
+     still.style.backgroundImage=url?'url("'+mediaURL(url)+'")':'none';
+   }
+   const movement=tail>0?sin(tail*2):phase;
+   visual.style.setProperty('--phase',movement.toFixed(4));
  }
  function paint(now){
    job=0;
-   if(!inFrame||signal.aborted||document.hidden)return;
+   if(signal.aborted||document.hidden)return;
    const dt=previous?min(.35,(now-previous)/1000):1/60;
-   // Keep HTML crisp at native resolution. Ease the canvas workload only after
-   // repeatedly missing the frame budget during continuous scroll or playback.
-   if(renderer && previous && dt>.055)slow++;else slow=0;
-   if(slow>=3 && budget>470000){
-     budget=max(470000,Math.round(canvas.width*canvas.height*.58));slow=0;
-     measure();
+   if(renderer&&previous&&dt>.055)slow++;else slow=0;
+   if(slow>=3&&budget>470000){
+     budget=max(470000,Math.round(canvas.width*canvas.height*.58));slow=0;measure();
    }
    previous=now;
-   if(playing){
-     target=t=min(lengthSec,t+dt);
-     scrollToTime(t);
-     if(t>=lengthSec)stop();
-   }else if(!renderer||dt>.06||abs(target-t)<.015||abs(target-t)>1.35)t=target;
+   if(!renderer||dt>.06||abs(target-t)<.015||abs(target-t)>1.35)t=target;
    else t+=(target-t)*(1-Math.exp(-19*dt));
-   const chapter=t<5.65?0:t<10.84?1:t<16.7?2:3;
-   const alpha=!renderer?1:[1-S(1.77,2.4,t),windowed(t,6.04,6.79,10.07,10.67),windowed(t,11.47,12.15,15.97,16.54),S(17.16,17.92,t)][chapter];
+   const tail=updatePage();
+   const chapter=t<5.65?0:t<10.84?1:t<16.7?2:t<22.45?3:t<28.3?4:min(14,5+Math.floor((t-28.3)/3.3));
+   const start=[0,5.65,10.84,16.7,22.45][chapter]??(28.3+(chapter-5)*3.3);
+   const phase=sat((t-start)/(chapter>=5?3.3:5.75));
+   const stamp=t.toFixed(3);
+   if(renderer&&(dirty||canvas.dataset.at!==stamp||tail!==previousTail)){
+     const ok=renderer.render(t,tail);
+     canvas.dataset.at=ok?stamp:'';
+     visual.dataset.render=root.dataset.render=ok?'webgl':'still';
+   }
+   const fallback=root.dataset.render==='still';
+   if(fallback)useStill(chapter,tail,phase);
+   let alpha=chapter===0?1-S(1.77,2.4,t):
+     chapter===1?windowed(t,6.04,6.79,10.07,10.67):
+     chapter===2?windowed(t,11.47,12.15,15.97,16.54):
+     chapter===3?windowed(t,17.19,17.94,21.63,22.25):
+     chapter===4?windowed(t,22.94,23.58,27.47,28.14):
+     S(start+.20,start+.72,t)*(chapter===14?1:1-S(start+2.75,start+3.13,t));
+   if(fallback)alpha=chapter===0?1-S(4.64,5.6,t):S(.0,.09,phase)*(chapter===14?1:1-S(.88,.973,phase));
+   alpha*=1-S(.01,.22,tail);
    root.dataset.chapter=String(chapter);
-   root.dataset.time=t.toFixed(3);
+   root.dataset.time=stamp;
+   root.dataset.tail=tail.toFixed(3);
    root.style.setProperty('--wd-opacity',alpha.toFixed(3));
    root.style.setProperty('--wd-progress',((t+.6)/(lengthSec+.6)).toFixed(4));
+   root.style.setProperty('--shift',((1-alpha)*(phase>.5?-22:22)).toFixed(2)+'px');
+   const count=String(chapter).padStart(2,'0');
+   if(counter.textContent!==count)counter.textContent=count;
    for(const p of parts){
-     const inert=!p.dataset.part.includes(String(chapter))||alpha<.28;
+     const current=p.dataset.part==='projects'?chapter>0:Number(p.dataset.part)===chapter;
+     if(p.classList.contains('wd-current')!==current)p.classList.toggle('wd-current',current);
+     const inert=!current||alpha<.28;
      if(p.inert!==inert)p.inert=inert;
    }
-   if(renderer&&(dirty||canvas.dataset.at!==root.dataset.time)){
-      renderer.render(t);canvas.dataset.at=root.dataset.time;
-      root.dataset.render='webgl';
-   }
-   dirty=false;
-   if(playing||t!==target)request();else previous=0;
+   previousTail=tail;dirty=false;
+   if(t!==target)request();else previous=0;
  }
  function fallback(){
-   stop();renderer?.dispose();renderer=null;
-   root.dataset.render='still';dirty=true;request();
+   renderer?.dispose();renderer=null;visual.dataset.render=root.dataset.render='still';repaint();
  }
  async function init(){
-   if(navigator.connection?.saveData){fallback();return}
+   if(navigator.connection?.saveData)return;
    try{
-     const gpu=await makeRenderer(canvas,signal);
+     const gpu=await makeRenderer(canvas,signal,repaint);
      if(signal.aborted){gpu?.dispose();return}
-     if(!gpu){fallback();return}
-     renderer=gpu;dirty=true;request();
+     if(!gpu)return;
+     renderer=gpu;repaint();
    }catch{if(!signal.aborted)fallback()}
  }
- listen(window,'scroll',()=>{
-   if(playing&&abs(scrollY-ownScroll)<1.5)return;
-   if(playing)stop();
-   readPosition();
- });
- for(const event of ['wheel','touchstart','pointerdown','keydown']){
-   listen(window,event,e=>{if(playing&&!play.contains(e.target))stop()})
- }
- listen(document,'visibilitychange',()=>{stop();if(!document.hidden){dirty=true;measure()}})
- listen(play,'click',()=>{
-   if(playing){stop();return}
-   if(t>=19.44)t=target=0;
-   play.dataset.play='on';play.setAttribute('aria-label','Pause showreel');
-   playing=true;previous=0;request();
- });
+ listen(window,'scroll',readPosition);
+ listen(window,'resize',measure);
+ listen(document,'visibilitychange',()=>{previous=0;if(!document.hidden)measure()});
+ listen(canvas,'webglcontextlost',fallback);
  for(const link of root.querySelectorAll('[data-seek]')){
    link.addEventListener('click',event=>{
      if(event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||event.button)return;
-     event.preventDefault();stop();
-     const time=Number(link.dataset.seek);
-     window.scrollTo({top:top+range*time/lengthSec,behavior:'smooth'});
-   },{signal})
+     event.preventDefault();
+     const value=Number(link.dataset.seek);
+     window.scrollTo({top:top+range*value/lengthSec,behavior:'smooth'});
+   },{signal});
  }
- listen(canvas,'webglcontextlost',()=>fallback());
- const watch=new ResizeObserver(measure);watch.observe(stage);watch.observe(root);
- root.dataset.render='still';measure();init();
+ doc.dataset.wdScroll='';
+ visual.dataset.render=root.dataset.render='still';
+ const watch=new ResizeObserver(measure);
+ for(const el of [stage,root,page,...sections,...group.children])watch.observe(el);
+ measure();init();
  return ()=>{
-   abort.abort();watch.disconnect();cancelAnimationFrame(job);
-   renderer?.dispose();stop();
-   delete root.dataset.render;delete root.dataset.layout;delete root.dataset.time;
+   abort.abort();watch.disconnect();cancelAnimationFrame(job);renderer?.dispose();
+   delete doc.dataset.wdScroll;delete journey.dataset.loose;
+   for(const element of [visual,root]){delete element.dataset.render;delete element.dataset.layout}
+   delete root.dataset.time;delete root.dataset.tail;delete visual.dataset.still;
+   delete still.dataset.key;still.style.removeProperty('background-image');
    root.dataset.chapter='0';root.style.removeProperty('--wd-opacity');
-   for(const p of parts)p.inert=false;
+   for(const el of animated){el.style.removeProperty('--travel');el.style.removeProperty('--arrival')}
+   for(const p of parts){p.inert=false;p.classList.remove('wd-current')}
  }
 }

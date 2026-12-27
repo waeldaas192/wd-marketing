@@ -92,7 +92,7 @@ export function HomeJourney() {
 }
 
 export function HomeSectors() {
-  return <section className={styles.sectors} aria-labelledby="sectors-heading">
+  return <section id="industries" className={styles.sectors} aria-labelledby="sectors-heading">
     <h2 id="sectors-heading">Industries</h2>
     <nav aria-label="Industry experience">
       <Link href="/industries/stone-worktops">Stone &amp; worktops</Link>
@@ -140,7 +140,7 @@ export function HomeFAQ() {
         <summary><span>{item.question}</span><i className="wd-disclosure-mark" aria-hidden="true"/></summary>
         <div className="wd-drawer"><p>{item.answer}</p></div>
       </details>)}</div>
-      <nav aria-labelledby="insights-label" className={styles.insightLinks}>
+      <nav aria-labelledby="insights-label" data-guides="" className={styles.insightLinks}>
         <span id="insights-label">Pricing guides</span>
         {recentInsights.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title}<ArrowIcon direction="up-right"/></Link>)}
         <Link href="/insights" className={styles.underline}>All insights <ArrowIcon/></Link>

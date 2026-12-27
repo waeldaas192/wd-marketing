@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { toggleMotionPreference, useMotionPreference } from "@/lib/motion-preferences";
-import { Icon } from "@/components/ui/Icons";
+import { useMotionPreference } from "@/lib/motion-preferences";
 import { LibraryIcon } from "@/components/ui/LibraryIcon";
 import { playStoneStory } from "./stoneStory";
 import "./signature.css";
@@ -17,12 +16,24 @@ function Mark() {
   return <svg className="sg-icon" aria-hidden="true" viewBox="0 0 20 14"><path strokeWidth="3.2" d="m2 2 5 10M9 5l3.5 7M13 2l5 10"/></svg>;
 }
 const sceneWork = [
-  { key: "stone", title: ["Stone Pro", "Worktops"], subtitle: "Web design & product catalogue", link: "/work/stone-pro-worktops" },
-  { key: "exp", title: ["EXP Auto", "Parts"], subtitle: "E-commerce & parts search", link: "/work/exp-auto-parts" }
+  {"key":"stone","title":["Stone Pro","Worktops"],"subtitle":"Web design & product catalogue","link":"/work/stone-pro-worktops","stop":9.4},
+  {"key":"exp","title":["EXP Auto","Parts"],"subtitle":"E-commerce & parts search","link":"/work/exp-auto-parts","stop":15.44},
+  {"key":"bunyan","title":["Bunyan","London"],"subtitle":"Construction website & enquiries","link":"/work/bunyan-london","stop":21.15},
+  {"key":"classic","title":["Classic Kitchens","& Bathrooms"],"subtitle":"Sales CRM · Demo data","link":"/work/classic-kitchens-bathrooms-crm","stop":26.96},
+  {"key":"floor","title":["FloorCare","London"],"subtitle":"Floor restoration & lead generation","link":"/work/floor-care-london","stop":30.15},
+  {"key":"london","title":["London","Marble Stone"],"subtitle":"Stone restoration & search","link":"/work/london-marble-stone","stop":33.45},
+  {"key":"sma","title":["SMA","Marble"],"subtitle":"Kitchen worktops & quote requests","link":"/work/sma-marble","stop":36.75},
+  {"key":"mb","title":["MB Legacy","Roofing"],"subtitle":"Website migration & local SEO","link":"/work/mb-legacy-roofing","stop":40.05},
+  {"key":"polish","title":["Marble & Stone","Polishing London"],"subtitle":"Service pages & enquiries","link":"/work/marble-stone-polishing","stop":43.35},
+  {"key":"amici","title":["Amici Executive","Assistants"],"subtitle":"Web design & service enquiries","link":"/work/amici-executive-assistants","stop":46.65},
+  {"key":"capital","title":["K&A Capital","Roofing"],"subtitle":"Web design & quote requests","link":"/work/km-capital-roofing","stop":49.95},
+  {"key":"tim","title":["TIM Paints","& Tiles"],"subtitle":"Bathrooms & local enquiries","link":"/work/tim-paints-tiles","stop":53.25},
+  {"key":"prestige","title":["Prestige","Painters"],"subtitle":"Painting & decorating website","link":"/work/prestige-painters","stop":56.55},
+  {"key":"naranj","title":["Naranj","Restaurant"],"subtitle":"Hospitality & web design","link":"/work/naranj-glasgow","stop":59.85}
 ];
 
 export function SignatureHero() {
-  const {paused,enabled,reduced}=useMotionPreference();
+  const {enabled}=useMotionPreference();
   const track=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const node=track.current;
@@ -41,9 +52,7 @@ export function SignatureHero() {
     return ()=>{unmounted=true;media.removeEventListener("change",sync);dispose?.()};
   },[enabled]);
 
-  return <section className="sg-hero wd-opening" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
-    <div ref={track} className="wd-track" data-ribbon="" data-chapter="0">
-      <div className="wd-frame">
+  return <>
         <div className="wd-visual" data-hero-stone="hero" aria-hidden="true">
           <picture data-vein="">
             <source media="(max-aspect-ratio: 103/100)" srcSet="/wd-scene-v1/mobile-intro.webp"/>
@@ -51,6 +60,9 @@ export function SignatureHero() {
           </picture>
           <canvas />
         </div>
+    <section className="sg-hero wd-opening" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
+    <div ref={track} className="wd-track" data-ribbon="" data-chapter="0">
+      <div className="wd-frame">
         <div className="sg-mast wd-intro" data-part="0">
           <div className="wd-title">
             <div className="sg-kicker sg-heroKicker"><span/><b>London, UK</b><i>Web design, SEO &amp; paid ads agency in London</i></div>
@@ -66,44 +78,29 @@ export function SignatureHero() {
             </div>
           </div>
         </div>
-        <div className="wd-other wd-mini" data-part="123">
+        <div className="wd-other wd-mini" data-part="projects">
           <a href="#home-title" data-seek="0" aria-label="WD Marketing home"><img width="720" height="356" alt="" src="/images/brand/wd-marketing-ribbon-mark.png"/>WD Marketing</a>
           <Link className="wd-action" href="/contact">Get a quote <Arrow/></Link>
         </div>
-        {sceneWork.map((item,i)=><div key={item.key} className="wd-other wd-case" data-part={i+1}>
-          <div className="wd-label">Selected work &nbsp;/&nbsp; 0{i+1}</div>
+        {sceneWork.map((item,i)=><div key={item.key} className="wd-other wd-case" data-part={i+1} data-project-scene={item.key} data-size={item.title.join(" ").length > 19 ? "long" : item.title.join(" ").length>15?"medium":"short"}>
+          <div className="wd-label">Selected work &nbsp;/&nbsp; {String(i+1).padStart(2,"0")}</div>
           <h2 data-display><span>{item.title[0]}</span>{" "}<span>{item.title[1]}</span></h2>
           <p>{item.subtitle}</p>
           <Link className="wd-action wd-view" aria-label={"View project — "+item.title.join(" ")} href={item.link}>View project <Arrow/></Link>
-          {i===0 ? <a href="#work" className="wd-next" data-seek="15.45">↓ &nbsp; Explore our work</a> :
-          <a href="#work" className="wd-next">↓ &nbsp; All projects</a>}
+          {i+1 < sceneWork.length ? <a href="#work" className="wd-next" data-seek={sceneWork[i+1].stop}>↓ &nbsp; Next project</a> :
+          <a href="#services" className="wd-next">↓ &nbsp; Services</a>}
         </div>)}
-        <div className="wd-other wd-finale" data-part="3">
-          <div className="wd-label">Contact</div>
-          <h2 data-display><span>Let’s talk<em>.</em></span></h2>
-          <a className="wd-email" href="mailto:hello@wdmarketing.co.uk">hello@wdmarketing.co.uk</a>
-          <Link className="wd-action" href="/contact">Start a project <Arrow/></Link>
-          <a className="wd-next" href="#home-title" data-seek="0">↑ &nbsp; Back to top</a>
-        </div>
-        <button className="wd-other wd-play" data-play="off" type="button" aria-label="Play showreel">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <path d="M5 3L17 10L5 17Z"/><path d="M4 3H8V17H4ZM12 3H16V17H12Z"/>
-          </svg>
-        </button>
-        <a className="wd-other wd-counter" href="#work" aria-label="Skip to all projects">
-          <span aria-hidden="true"/><i aria-hidden="true"/>04
+        <a className="wd-other wd-index-link" href="#services">Services <span aria-hidden="true">↓</span></a>
+        <a className="wd-other wd-counter" href="/work" aria-label="View all 14 projects">
+          <span aria-hidden="true">00</span><i aria-hidden="true"/>14
         </a>
       </div>
     </div>
     <div className="sg-controls">
       <h2 id="work-heading"><span>Selected work</span></h2><i aria-hidden="true"/>
-      <button type="button" className="sg-pause" disabled={reduced} aria-pressed={reduced || paused}
-        title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"}
-        aria-label={reduced?"Motion off in device settings":paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
-        <Icon name={paused && !reduced?"play":"pause"}/>
-      </button>
     </div>
-  </section>;
+  </section>
+  </>;
 }
 
 const projects=[
@@ -189,7 +186,15 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
       <div className="sg-chapters" role="group" aria-label="Stone Pro project views" data-ready={hydrated}>
         {stoneSteps.map(([label], i) => (
           <button key={label} type="button" aria-pressed={chapter === i} aria-describedby={"stone-view-" + i}
-            onClick={() => player.current ? player.current.go(i) : select(i)}>
+            onClick={(event) => {
+              // Keyboard focus can scroll a button out from under the mobile
+              // action bar. Finish that move before recording the manual step.
+              if (event.detail === 0) {
+                event.currentTarget.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+              }
+              if (player.current) player.current.go(i);
+              else select(i);
+            }}>
             <span aria-hidden="true">0{i + 1}</span>{label}
           </button>
         ))}
@@ -200,6 +205,19 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
 }
 
 export function SignatureWork(){
+  const {enabled}=useMotionPreference();
+  const directory=useRef<HTMLDetailsElement>(null);
+  useEffect(()=>{
+    const box=directory.current;
+    if(!box) return;
+    const media=window.matchMedia("(min-height: 480px) and (forced-colors: none)");
+    const update=()=>{box.open=!enabled||!media.matches||location.hash==="#work"};
+    update();
+    media.addEventListener("change",update);
+    window.addEventListener("hashchange",update);
+    return ()=>{media.removeEventListener("change",update);window.removeEventListener("hashchange",update)};
+
+  },[enabled]);
   const [filter,setFilter]=useState(filters[0]);
   const [item,select]=useState(projects[0]);
   const dialog=useRef<HTMLDialogElement>(null);
@@ -211,7 +229,10 @@ export function SignatureWork(){
     dialog.current.scrollTop = 0;
   };
   const current=projects.filter(p=>filter===filters[0]||p.type===filter);
-  return <section id="work" className="sg-work" data-cta-position="case_study" aria-labelledby="work-heading">
+  return <section id="work" className="wd-index" data-cta-position="case_study" aria-labelledby="work-heading">
+    <details ref={directory} data-project-directory="" open>
+      <summary>Four featured projects <i className="wd-disclosure-mark" aria-hidden="true"/></summary>
+      <div className="sg-work">
     <div className="sg-filters" role="group" aria-label="Filter projects">
       {filters.map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}
     </div>
@@ -246,6 +267,8 @@ export function SignatureWork(){
         </div>
       </div>
     </dialog>
+      </div>
+    </details>
   </section>;
 }
 
@@ -317,8 +340,10 @@ export function SignatureClose(){
   return <section id="start-a-project" className="sg-end" data-cta-position="closing" aria-labelledby="sg-talk">
     <div className="sg-endArt" aria-hidden="true"><img src="/images/signature/silk-footer.webp" alt="" width="2160" height="1350" loading="lazy"/></div>
 
+    <span className="wd-sign-off">London, UK</span>
     <h2 id="sg-talk" data-display data-reveal=""><span>Let’s talk.</span></h2>
     <p>Which jobs would you like more of?</p>
+    <a className="wd-direct" href="mailto:hello@wdmarketing.co.uk">hello@wdmarketing.co.uk</a>
     <button type="button" aria-haspopup="dialog" aria-describedby="enquiry-next" className="sg-cta" onClick={()=>{setPosition("closing");setService("help");dialog.current?.showModal()}}>Start a project <i><Arrow/></i></button>
     <small id="enquiry-next">Choose a service and send a short brief. Wael replies directly.</small>
     <dialog className="sg-dialog sg-brief" ref={dialog} aria-labelledby="sg-brief-title" data-cta-position={position} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>

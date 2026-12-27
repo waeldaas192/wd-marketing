@@ -12,6 +12,13 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       page.setDefaultTimeout(12000);
       await ready(page);
       await page.getByRole('button',{name:'Reject analytics',exact:true}).click();
+      const playback = page.getByRole('button',{name:/^(play|pause|resume|stop)(\s|$)/i});
+      const openGallery = async () => {
+        const summary = page.locator('#work > details:not([open]) > summary, details#work:not([open]) > summary');
+        if (await summary.count()) await summary.click();
+      };
+      await openGallery();
+      check(await playback.count()===0,'Unexpected homepage playback controls at '+width);
       const card = page.locator('.sg-story');
       const shot = card.getByRole('group',{name:'Stone Pro project views'});
       const view = name => shot.getByRole('button',{name,exact:true});
@@ -27,7 +34,15 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       const settled = p => page.waitForFunction(value => {
         const v = document.querySelector('.sg-story').style.getPropertyValue('--shot');
         return v && Math.abs(Number(v)-value)<.012;
-      }, p);
+      }, p).catch(async error => {
+        const status = await card.evaluate(el => ({
+          shot:el.style.getPropertyValue('--shot'), step:el.dataset.step, y:scrollY,
+          top:el.getBoundingClientRect().top, focus:document.activeElement?.innerText?.slice(0,60),
+          visible:el.checkVisibility(), open:el.closest('details')?.open
+        }));
+        await page.screenshot({path:path.join(out,'stone-focus-'+width+'.jpg')});
+        throw new Error('Stone view '+p+' at '+width+' '+JSON.stringify(status)+' '+error.message);
+      });
       await card.locator('.sg-chapters[data-ready="true"]').waitFor();
       await shot.waitFor();
       await card.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(img=>img.decode())));
@@ -88,16 +103,22 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       check(await link.evaluate(el=>el===document.activeElement),'Stone link retains keyboard focus');
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(()=>!document.querySelector('.sg-story').style.getPropertyValue('--shot'));
-      check(await page.locator('.sg-pause').isDisabled(),'System reduction overrides pause at '+width);
+      check(await playback.count()===0,'Unexpected playback controls with reduced motion at '+width);
       await view('Catalogue').press('Enter');
       await gotoShot(1);
       check(await view('Catalogue').getAttribute('aria-pressed')==='true','Reduced motion respects manual choice');
       await page.emulateMedia({reducedMotion:'no-preference'});
-      await page.getByRole('button',{name:'Pause motion',exact:true}).click();
-      await page.waitForFunction(()=>!document.querySelector('.sg-story').style.getPropertyValue('--shot'));
+      const directory = page.locator('#work > details[data-project-directory]');
+      if (await directory.count()) await page.locator('#work > details[data-project-directory]:not([open])').waitFor({state:'attached'});
+      await openGallery();
+      await gotoShot(.5);
+      await settled(.5);
+      check(await view('Catalogue').getAttribute('aria-pressed')==='true','Scroll restored after system motion change at '+width);
       await view('Website').press('Enter');
-      check(await view('Website').getAttribute('aria-pressed')==='true','Paused view at '+width);
-      report.interactions.push('Stone Pro scroll, reversal, pointer/touch, keyboard, focus, pause and reduced motion at '+width);
+      await settled(1);
+      check(await view('Website').getAttribute('aria-pressed')==='true','Manual view after scroll at '+width);
+      check(await playback.count()===0,'Playback controls returned with motion enabled at '+width);
+      report.interactions.push('Stone Pro scroll, reversal, pointer/touch, keyboard, focus and reduced motion without playback controls at '+width);
     } finally { await context.close(); }
   }
 };
