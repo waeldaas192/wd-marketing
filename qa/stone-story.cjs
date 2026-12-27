@@ -5,7 +5,7 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
   for (const width of [390, 1440]) {
     const mobile = width < 760;
     const height = mobile ? 844 : 920;
-    const context = await browser.newContext({viewport:{width,height}, reducedMotion:'no-preference'});
+    const context = await browser.newContext({viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'no-preference'});
     try {
       const page = await context.newPage();
       page.on('pageerror', e => report.failures.push('Stone Pro interaction: ' + e.message));
@@ -28,7 +28,9 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
         const v = document.querySelector('.sg-story').style.getPropertyValue('--shot');
         return v && Math.abs(Number(v)-value)<.012;
       }, p);
+      await card.locator('.sg-chapters[data-ready="true"]').waitFor();
       await shot.waitFor();
+      await card.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(img=>img.decode())));
       await gotoShot(.5);
       await settled(.5);
       check(await view('Catalogue').getAttribute('aria-pressed')==='true', 'Scroll to catalogue at '+width);
@@ -40,7 +42,20 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       await settled(.5);
       await gotoShot(0);
       await page.waitForFunction(()=>document.querySelector('.sg-story').dataset.step==='0');
+      await settled(await card.evaluate((node,mobile)=>{
+        const top = (mobile ? node.querySelector('.sg-device') : node).getBoundingClientRect().top;
+        const start = innerHeight * (mobile ? .93 : .73);
+        const end = mobile ? Math.min(innerHeight*.36,300) : Math.min(innerHeight*.18,148);
+        return Math.max(0,(start-top)/(start-end));
+      },mobile));
       await page.screenshot({path:path.join(out,'studio-entry-'+width+'.jpg'),quality:92});
+      await card.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+      const activate = locator => mobile ? locator.tap() : locator.click();
+      await activate(view('Samples'));
+      await settled(0);
+      await gotoShot(.5);
+      await settled(.5);
+      check(await view('Catalogue').getAttribute('aria-pressed')==='true','Scroll after manual choice at '+width);
       await card.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
       await view('Samples').press('Enter');
       await settled(0);
@@ -51,11 +66,21 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
         const box = await card.boundingBox();
         check(Math.abs(before.height-box.height)<1, 'Changing view shifted the project at '+width);
         check(await view(name).getAttribute('aria-pressed')==='true', 'Keyboard view '+name+' at '+width);
+        check(await card.evaluate((el,i)=>{
+          const opacity = selector => Number(getComputedStyle(el.querySelector(selector)).opacity);
+          return opacity('.sg-display') === Number(i>0) && opacity('.sg-handset') === Number(i===2)
+              && opacity('.sg-drawing') === Number(i===0)
+              && [...el.querySelectorAll('img')].every(img=>img.naturalWidth>0 && img.getBoundingClientRect().width>0);
+        },index),'Painted Stone Pro layers for '+name+' at '+width);
         await card.screenshot({path:path.join(out,'stone-'+width+'-'+index+'.jpg'),quality:94,animations:'allow'});
       }
       const link = card.getByRole('link',{name:/View project/});
-      await link.press('Enter');
       const study = page.locator('#work dialog[open]');
+      await activate(link);
+      await study.waitFor();
+      await page.keyboard.press('Escape');
+      await study.waitFor({state:'hidden'});
+      await link.press('Enter');
       await study.waitFor();
       check(await study.locator('a').first().getAttribute('href')==='/work/stone-pro-worktops','Stone case link');
       await page.keyboard.press('Escape');
@@ -63,6 +88,7 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       check(await link.evaluate(el=>el===document.activeElement),'Stone link retains keyboard focus');
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(()=>!document.querySelector('.sg-story').style.getPropertyValue('--shot'));
+      check(await page.locator('.sg-pause').isDisabled(),'System reduction overrides pause at '+width);
       await view('Catalogue').press('Enter');
       await gotoShot(1);
       check(await view('Catalogue').getAttribute('aria-pressed')==='true','Reduced motion respects manual choice');
@@ -71,7 +97,7 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       await page.waitForFunction(()=>!document.querySelector('.sg-story').style.getPropertyValue('--shot'));
       await view('Website').press('Enter');
       check(await view('Website').getAttribute('aria-pressed')==='true','Paused view at '+width);
-      report.interactions.push('Stone Pro scroll, reversal, keyboard, focus, pause and reduced motion at '+width);
+      report.interactions.push('Stone Pro scroll, reversal, pointer/touch, keyboard, focus, pause and reduced motion at '+width);
     } finally { await context.close(); }
   }
 };

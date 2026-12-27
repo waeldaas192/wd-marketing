@@ -89,6 +89,10 @@
   margin-right: -1%;
 }
 .sg-chapters[data-ready="false"] { visibility: hidden }
+.sg-story img[hidden] { display: none }
+.sg-story .sg-display:has(.sg-screen[hidden]) .sg-catalogue { clip-path: none }
+.sg-story .sg-display:has(.sg-screen[hidden]):has(.sg-catalogue[hidden]) { display: none }
+.sg-pause:disabled { cursor: default; background: transparent; color: var(--sg-mute); border-color: #c5bfbd }
 .sg-chapters button {
   --line: clamp(0, calc(2 * var(--shot)), 1);
   position: relative;

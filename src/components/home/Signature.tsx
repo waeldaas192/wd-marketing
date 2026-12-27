@@ -58,8 +58,10 @@ export function SignatureHero() {
     </div>
     <div className="sg-controls">
       <h2 id="work-heading"><span>Selected work</span></h2><i aria-hidden="true"/>
-      <button type="button" className="sg-pause" aria-pressed={paused} title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"} aria-label={paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
-        <Icon name={paused?"play":"pause"}/>
+      <button type="button" className="sg-pause" disabled={reduced} aria-pressed={reduced || paused}
+        title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"}
+        aria-label={reduced?"Motion off in device settings":paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
+        <Icon name={paused && !reduced?"play":"pause"}/>
       </button>
     </div>
   </section>;
@@ -73,7 +75,11 @@ const projects=[
 ];
 const filters=["All work","Websites","Systems","E-commerce"];
 function ordinaryClick(e:MouseEvent){return !e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
-const stoneSteps = ["Samples", "Catalogue", "Website"] as const;
+const stoneSteps = [
+  ["Samples", "Stone samples with different colours and veining."],
+  ["Catalogue", "A colour gallery for comparing kitchen worktops."],
+  ["Website", "The Stone Pro website on desktop and mobile."]
+] as const;
 
 function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
   const project = projects[0];
@@ -81,29 +87,27 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
   const card = useRef<HTMLElement>(null);
   const player = useRef<ReturnType<typeof playStoneStory> | null>(null);
   const [chapter, select] = useState(2);
-  const [ready, setReady] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     setHydrated(true);
+    // One slow or failed illustration must not block the other views.
     const images = Array.from(card.current!.querySelectorAll("img"));
-    let active = true;
-    // Keep the full website as a static poster until the artwork can be drawn.
-    Promise.all(images.map(img => img.decode().catch(() => {
-      if (!img.naturalWidth) throw new Error("Artwork unavailable");
-    }))).then(() => {
-      if (active) setReady(true);
-    }).catch(() => { /* Keep the fallback link and heading if a resource is missing. */ });
-    return () => { active = false; };
+    const onError = (event: Event) => { (event.currentTarget as HTMLImageElement).hidden = true; };
+    for (const img of images) {
+      img.addEventListener("error", onError);
+      if (img.complete && !img.naturalWidth) img.hidden = true;
+    }
+    return () => images.forEach(img => img.removeEventListener("error", onError));
   }, []);
 
   useEffect(() => {
     const node = card.current;
-    if (!node || !ready || !enabled || !window.IntersectionObserver || !window.ResizeObserver) return;
+    if (!node || !enabled || !window.IntersectionObserver || !window.ResizeObserver) return;
     const instance = playStoneStory(node, select);
     player.current = instance;
     return () => { instance.dispose(); player.current = null; };
-  }, [enabled, ready]);
+  }, [enabled]);
 
   return (
     <article ref={card} className="sg-card sg-story" data-case="stone" data-step={chapter} aria-labelledby="stone-name">
@@ -125,7 +129,7 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
             <div className="sg-display">
               <img className="sg-screen" alt="" decoding="async" width="1440" height="900"
                 src={"/images/projects/" + project.photo}/>
-              <img className="sg-catalogue" alt="" decoding="async" loading="lazy" width="1440" height="900"
+              <img className="sg-catalogue" alt="" decoding="async" fetchPriority="low" width="1440" height="900"
                 src="/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp"/>
             </div>
           </div>
@@ -143,14 +147,15 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
           <span>View project</span><Arrow/>
         </a>
       </div>
-      <div className="sg-chapters" role="group" aria-label="Stone Pro project views" data-ready={ready}>
-        {stoneSteps.map((label, i) => (
-          <button key={label} type="button" aria-pressed={chapter === i}
+      <div className="sg-chapters" role="group" aria-label="Stone Pro project views" data-ready={hydrated}>
+        {stoneSteps.map(([label], i) => (
+          <button key={label} type="button" aria-pressed={chapter === i} aria-describedby={"stone-view-" + i}
             onClick={() => player.current ? player.current.go(i) : select(i)}>
             <span aria-hidden="true">0{i + 1}</span>{label}
           </button>
         ))}
       </div>
+      {stoneSteps.map(([label, description], i) => <span key={label} id={"stone-view-" + i} hidden>{description}</span>)}
     </article>
   );
 }

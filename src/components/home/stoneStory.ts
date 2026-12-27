@@ -9,7 +9,7 @@ const ease = (a: number, b: number, value: number) => {
 export function playStoneStory(card: HTMLElement, select: (index: number) => void) {
   const stage = card.querySelector<HTMLElement>(".sg-device")!;
   let raf = 0, last = 0, value = -1, previousChapter = -1;
-  let manual: number | null = null;
+  let manual: number | null = null, chosenAt = 0;
   let visible = true, closed = false;
   const props = ["--shot", "--catalogue", "--site", "--phone", "--sketch", "--travel"];
 
@@ -50,6 +50,11 @@ export function playStoneStory(card: HTMLElement, select: (index: number) => voi
     else last = 0;
   }
 
+  function onScroll() {
+    // Ignore small scroll nudges after tapping. A deliberate scroll resumes the story.
+    if (manual !== null && Math.abs(window.scrollY - chosenAt) > 36) manual = null;
+    schedule();
+  }
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) {
@@ -62,13 +67,14 @@ export function playStoneStory(card: HTMLElement, select: (index: number) => voi
   observer.observe(card);
   const resize = new ResizeObserver(schedule);
   resize.observe(card);
-  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", schedule);
   document.addEventListener("visibilitychange", schedule);
   schedule();
 
   return {
     go(index: number) {
+      chosenAt = window.scrollY;
       manual = index / 2;
       schedule();
     },
@@ -79,7 +85,7 @@ export function playStoneStory(card: HTMLElement, select: (index: number) => voi
       resize.disconnect();
       document.removeEventListener("visibilitychange", schedule);
       window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
       props.forEach(prop => card.style.removeProperty(prop));
     }
   };
