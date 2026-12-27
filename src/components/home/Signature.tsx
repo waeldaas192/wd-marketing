@@ -83,7 +83,7 @@ export function SignatureHero() {
           <Link className="wd-action" href="/contact">Get a quote <Arrow/></Link>
         </div>
         {sceneWork.map((item,i)=><div key={item.key} className="wd-other wd-case" data-part={i+1} data-project-scene={item.key} data-size={item.title.join(" ").length > 19 ? "long" : item.title.join(" ").length>15?"medium":"short"}>
-          <div className="wd-label">Selected work &nbsp;/&nbsp; {String(i+1).padStart(2,"0")}</div>
+          <div className="wd-label">Selected work <span>/&nbsp; {String(i+1).padStart(2,"0")}</span></div>
           <h2 data-display><span>{item.title[0]}</span>{" "}<span>{item.title[1]}</span></h2>
           <p>{item.subtitle}</p>
           <Link className="wd-action wd-view" aria-label={"View project — "+item.title.join(" ")} href={item.link}>View project <Arrow/></Link>
