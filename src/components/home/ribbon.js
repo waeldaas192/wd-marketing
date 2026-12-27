@@ -541,7 +541,11 @@ export function mountRibbon(root){
  }
  function measure(){
    const w=stage.clientWidth,h=stage.clientHeight;
-   top=root.getBoundingClientRect().top+scrollY;
+   // PageMotion briefly translates and scales <main> as it enters. Reading a
+   // transformed client rect here would keep the first frame's offset after
+   // the animation has finished. The layout origin stays in document pixels.
+   top=0;
+   for(let node=root;node;node=node.offsetParent)top+=node.offsetTop;
    range=max(1,root.offsetHeight-h);
    const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*h)),2160/max(w,h));
    const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(h*scale));

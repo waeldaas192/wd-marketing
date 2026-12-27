@@ -76,6 +76,9 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
           report.notes.push(tag + 'WebGL 2 unavailable even in software. Testing fallback content.');
         }
         check(await frame.evaluate(el => getComputedStyle(el).position === 'sticky'), tag + 'sticky scene');
+        // Wait for the actual entrance animation before measuring pixel bounds.
+        await page.locator('main').evaluate(el => Promise.all(el.getAnimations()
+          .filter(a => a.id === 'wd-route-enter').map(a => a.finished.catch(() => {}))));
         for (const [name, time, project] of samples) {
           const range = await root.evaluate((node, progress) => {
             const travel = node.offsetHeight - node.querySelector('.wd-frame').offsetHeight;
@@ -91,7 +94,12 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
           await page.waitForFunction(target => {
             const value = document.querySelector('[data-ribbon]')?.dataset.time;
             return value != null && value !== '' && Math.abs(Number(value) - target) < .06;
-          }, time);
+          }, time).catch(async err => {
+            const debug = await root.evaluate(node => ({time: node.dataset.time, offset:scrollY,
+              top:node.getBoundingClientRect().top, height:node.offsetHeight,
+              stage: node.querySelector('.wd-frame').offsetHeight, render:node.dataset.render}));
+            throw new Error(name + ' at ' + time + ' ' + JSON.stringify(debug) + ' ' + err.message);
+          });
           const state = await frame.evaluate(el => {
             const box = el.getBoundingClientRect();
             const root = el.closest('[data-ribbon]');
