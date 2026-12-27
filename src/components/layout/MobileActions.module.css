@@ -42,3 +42,46 @@
   :global(body):has(.bar) :global(footer[data-studio-footer])::after { content: ""; display: block; height: max(var(--wd-actions-space), var(--wd-cookie-space, 0px)); }
 }
 @media print { .bar { display: none !important; } }
+
+@media screen and (max-width:760px) and (max-aspect-ratio:103/100) {
+  /* Reserve the same space throughout the reel so changing scenes cannot move the page. */
+  :global(html[data-wd-scroll]):has(.bar) {
+    --wd-project-edge: 5.65vw;
+    --dock-pad: clamp(10px, calc(10svh - 52px), 24px);
+    --dock-bottom: max(var(--dock-pad), env(safe-area-inset-bottom, 0px));
+    --wd-actions-space: calc(51px + var(--dock-pad) + var(--dock-bottom));
+  }
+  :global(html[data-wd-scroll]) .bar {
+    padding: var(--dock-pad) var(--wd-project-edge) var(--dock-bottom);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.71fr);
+    border-top: 0;
+  }
+  :global(html[data-wd-scroll]) .bar a { min-height: 51px; }
+  :global(html[data-wd-scroll][data-wd-project]) .bar { background: transparent; }
+  :global(html[data-wd-project]) .bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--wd-project-edge) auto;
+    height: 1px;
+    background: #ffffff42;
+  }
+  :global(html[data-wd-project]) .bar a {
+    font-size: clamp(15px, 4.23vw, 18px);
+    letter-spacing: -.02em;
+    font-weight: 500;
+  }
+  :global(html[data-wd-scroll][data-wd-project]) .bar .call {
+    border-color: #ffffffb8;
+    background: #ffffff0a;
+    color: #fffdf9;
+  }
+  :global(html[data-wd-project]) .bar .quote { background: #ac0052; gap: .72em; }
+  :global(html[data-wd-project]) .bar .quote::after {
+    content: "";
+    width: .72em;
+    height: .72em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 89% 100%, 89% 19%, 8% 100%, 0 92%, 81% 11%, 0 11%);
+  }
+  :global(html[data-wd-project]) .bar a:focus-visible { outline-color: #fff; }
+}

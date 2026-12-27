@@ -331,8 +331,10 @@ const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],Scale=(x,y=x,z=x)=>[x,0,0,0,0
 const Rx=a=>[1,0,0,0,0,cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1];
 const Ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1];
 const Rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
-function frame(g,W,H,t,tail=0){
- const ar=W/H, mobile=ar<1.03;
+function frame(g,W,H,t,tail=0,usable=1){
+ // Project onto the entire surface, keeping the mark and devices inside the UI above the dock.
+ const ar=W/H, contentAR=ar/usable, docked=usable<1;
+ const mobile=docked||ar<1.03;
  const f=1.05;
  const at=(x,y,d)=>T((x-.5)*ar*d/f,(.5-y)*d/f,-d)
  const viewport=[W,H,f,t+tail*2];
@@ -342,8 +344,8 @@ function frame(g,W,H,t,tail=0){
  const colour=(a,c)=>flat(4,'stone',full,[a,...c]);
  const shadow=(x,y,w,h,a,c=[0,0,0])=>flat(3,'stone',[x,y,w,h],[a,...c]);
  const matte=[.073,.054,.074],cream=[.986,.974,.941];
- const cx=mobile?.50:.709,cy=mobile?.565:.482;
- const lh=mobile?min(.859,.50/ar):min(.447,.87/ar);
+ const cx=mobile?.50:.709,cy=mobile?.565*usable:.482;
+ const lh=mobile?min(.859,.50/contentAR):min(.447,.87/ar);
  const rest=7.2*f/(lh*ar);
  const curveD=()=>{
    if(t<2.1)return rest*(1.024-.055*S(0,2.5,t));
@@ -384,8 +386,8 @@ function frame(g,W,H,t,tail=0){
  const sp=()=>{
   let c=S(6.93,8.64,t),h=S(7.24,8.92,t),rot=sin(1.8*(t-8.72)),exit=ease(10.03,11.0,t)
   if(mobile){
-   let x=.505+(1-c)*.24-.04*exit,y=.587+(1-c)*.88-.28*exit;
-   let w=min(.613,.251/ar)*(.92+.08*c);
+   let x=.505+(1-c)*.24-.04*exit,y=(docked?.65*usable:.587)+(1-c)*.88-.28*exit;
+   let w=min(.613,docked?.20/contentAR:.251/ar)*(.92+.08*c);
    shadow(x+.04,y+.015,w*2.2,.78,c*.85);
    screen('hand','phone',x,y,w,3,.34*(1-c)+.002,-1.32*(1-c)-.15+.085*rot,-.36*(1-c)+.035*rot,(t-7.5)*.73,0)
   }else{
@@ -401,11 +403,11 @@ function frame(g,W,H,t,tail=0){
  };
  const xp=()=>{
   let c=ease(12.58,14.23,t),h=ease(13.94,15.32,t),rot=sin(1.65*(t-14.));let exit=ease(15.6,16.92,t);
-  let x=mobile?.50:.69,y=(mobile?.572:.49)+.94*(1-c)+exit*.29,w=mobile?min(.836,.767/ar):min(.52,.96/ar);
+  let x=mobile?.50:.69,y=(mobile?min(.572,.644*usable):.49)+.94*(1-c)+exit*.29,w=mobile?min(.836,docked?.49/contentAR:.767/ar):min(.52,.96/ar);
   shadow(x,y+.047,w*1.65,w*ar*1.2,.9*c);
   screen('exp','shop',x,y,w,4,.36*(1-c)-.055,.65*(1-c)+.19-.084*rot,-.065*(1-c)-.019,(t-12.7)*.93,1,h);
   if(h>0){
-    let px=mix(mobile?.652:.787,mobile?.5:.722,h),py=mix(mobile?.604:.552,mobile?.612:.57,h)+exit*.29;
+    let px=mix(mobile?.652:.787,mobile?.5:.722,h),py=mix(mobile?.604:.552,mobile?min(.612,.675*usable):.57,h)+exit*.29;
     let fwidth=mix(mobile?.436:.259,mobile?.868:min(.432,.91/ar),h);
     screen('finder','finder',px,py,fwidth,1.55,-.055+.035*h,.19-.084*rot-.064*h,-.019+.024*rot*h,(t-14.08)*1.03,1,0,S(0,.18,h))
   }
@@ -418,7 +420,7 @@ function frame(g,W,H,t,tail=0){
    flat(2,'bunFacade',full,[1,zoom,.684-.148*pan,.565-.1*pan],[0,mobile?1:0,mobile?.82:.78,.26*open]);
    if(!open)return;
    if(mobile){
-     const w=min(.57,.248/ar),x=.5-.86*(1-open)-.013*drift,y=.58+.18*(1-open)-.25*leave;
+     const w=min(.57,docked?.20/contentAR:.248/ar),x=.5-.86*(1-open)-.013*drift,y=(docked?.65*usable:.58)+.18*(1-open)-.25*leave;
      shadow(x+.045,y+.03,w*1.9,.79,.82*open);
      screen('hand','bunPhone',x,y,w,2.95,.07-.08*open,1.23*(1-open)+.11-.1*drift,.36*(1-open)-.04*drift,(t-18.91)*.87,.29)
    }else{
@@ -438,15 +440,15 @@ function frame(g,W,H,t,tail=0){
    const drift=sin(1.41*(t-26.56)),zoom=1.055+.33*(1-pan)+.084*lift;
    flat(2,'ckRoom',full,[1,zoom,.774-.066*pan,.466+.088*pan],[0,mobile?1:0,mobile?.82:.64,.34*board]);
    if(!board)return;
-   const w=mobile?min(.855,.55/ar):min(.496,.88/ar);
+   const w=mobile?min(.855,docked?.52/contentAR:.55/ar):min(.496,.88/ar);
    const x=(mobile?.504:.687)-(mobile?.029:.011)*lift;
-   const y=(mobile?.56:.49)+1.12*(1-board)-(mobile?.065:.034)*lift-.14*leave;
+   const y=(docked?.635*usable:mobile?.56:.49)+1.12*(1-board)-(docked?.022:mobile?.065:.034)*lift-.14*leave;
    shadow(x,y+.064,w*1.64,w*ar*1.17,.82*board);
    screen('wide','ckBoard',x,y,w,4.5,.84*(1-board)+.078*lift,-.151-.06*drift+.76*(1-board),.025+.089*(1-board),(t-23.58)*1.08,.42,.17*lift);
    if(lift){
-     const width=mobile?min(.397,.21/ar):min(.128,.248/ar);
+     const width=mobile?min(.397,docked?.16/contentAR:.21/ar):min(.128,.248/ar);
      const px=(mobile?.679:.847)+.011*drift+(mobile?.82:.51)*(1-lift);
-     const py=(mobile?.646:.586)+.028*(1-lift)+.023*drift+.09*leave;
+     const py=(docked?.665*usable:mobile?.646:.586)+.028*(1-lift)+.023*drift+.09*leave;
      screen('hand','ckPhone',px,py,width,1.8,.028-.12*(1-lift),.12+.14*drift+1.27*(1-lift),-.098+.043*drift-.25*(1-lift),(t-25.8)*.95,.32)
    }
  }
@@ -494,16 +496,16 @@ function frame(g,W,H,t,tail=0){
      shadow(mobile?.42:.14,mobile?.13:.49,mobile?2.3:1.52,mobile?.89:2.78,.92,matte);
    }
    const x=(mobile?.5:.692)+turn*.305-.034*out+direction*.009*arc;
-   const y=(mobile?.558:.49)+(.62+.09*direction)*(1-inView)-.27*out+.008*arc;
-   const w=(mobile?min(.878,.69/ar):min(.504,.92/ar))*(.88+inView*.12-.08*out);
+   const y=(mobile?min(.558,.648*usable):.49)+(.62+.09*direction)*(1-inView)-.27*out+.008*arc;
+   const w=(mobile?min(.878,docked?.51/contentAR:.69/ar):min(.504,.92/ar))*(.88+inView*.12-.08*out);
    shadow(x+.01,y+.061,1.63*w,1.1*w*ar,.93*inView);
    screen('wide',sites[i],x,y,w,4,.42*(1-inView)-.032+.12*out,
      1.24*turn+direction*(.133-.104*arc-.39*out),-.092*turn+.02*direction,(u-.66)*.88,i%2)
  }
  function studio(){
    const light=S(2.03,2.71,tail),sign=S(6.1,6.91,tail),exit=S(7.04,8.04,tail);
-   const x=mobile?.5:.71,y=mobile?.48:.49;
-   const w=mobile?min(.78,.44/ar):min(.43,.86/ar);
+   const x=mobile?.5:.71,y=mobile?.48*usable:.49;
+   const w=mobile?min(.78,.44/contentAR):min(.43,.86/ar);
    const distance=7.2*f/(w*ar);
    colour(1,[.074,.048,.079]);
    shadow(.80,.61,1.8,2.1,.75,[.33,.039,.165]);
@@ -654,12 +656,12 @@ async function makeRenderer(canvas,signal,redraw){
    }
    for(const tex of Object.values(textures))gl.deleteTexture(tex);
    gl.deleteProgram(layer.p);gl.deleteProgram(solid.p);
- },render(t,tail){
+ },render(t,tail,usable){
    const required=t<16.7||tail>.235?[]:t<22.45?['bunFacade','bunPhone','bunSite']:t<28.3?['ckRoom','ckBoard','ckPhone']:[sites[min(9,Math.floor((t-28.3)/3.3))],'marbleRoom','polishRoom'];
    if(required.some(k=>!textures[k]))return false;
    gl.viewport(0,0,canvas.width,canvas.height);gl.depthMask(true);depth=undefined;current=null;
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   frame(g,canvas.width,canvas.height,t,tail);return true;
+   frame(g,canvas.width,canvas.height,t,tail,usable);return true;
  }}
 }
 
@@ -676,7 +678,7 @@ export function mountRibbon(root){
  const abort=new AbortController(),{signal}=abort;
  const listen=(node,name,fn)=>node.addEventListener(name,fn,{signal,passive:true});
  let renderer,previous=0,job=0,dirty=true,budget=1860000,slow=0;
- let t=0,target=0,range=1,top=0,height=1,landmarks=[],rows=[],previousTail=-1;
+ let t=0,target=0,range=1,top=0,height=1,usable=1,landmarks=[],rows=[],previousTail=-1;
  const request=()=>{if(!signal.aborted&&!document.hidden&&!job)job=requestAnimationFrame(paint)};
  const repaint=()=>{dirty=true;request()};
  const origin=node=>{
@@ -688,6 +690,14 @@ export function mountRibbon(root){
    target=sat((scrollY-top)/range)*lengthSec;
    request();
  }
+ function sizeSurface(w,h){
+   // Browser chrome can resize the visual without changing the distance through the reel.
+   const fullHeight=visual.clientHeight||h;
+   usable=h/fullHeight;
+   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*fullHeight)),2160/max(w,fullHeight));
+   const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(fullHeight*scale));
+   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
+ }
  function measure(){
    const w=stage.clientWidth,h=stage.clientHeight;
    if(!w||!h)return;
@@ -698,9 +708,7 @@ export function mountRibbon(root){
    const needed=stacked?cols[0]+cols[1]+(parseFloat(layout.rowGap)||0):max(...cols);
    journey.toggleAttribute('data-loose',needed>h-68);
    top=origin(root);range=max(1,root.offsetHeight-h);
-   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*h)),2160/max(w,h));
-   const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(h*scale));
-   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
+   sizeSurface(w,h);
    visual.dataset.layout=root.dataset.layout=w/h<1.03?'portrait':'wide';
    landmarks=[top+range];
    for(const el of sections){
@@ -763,9 +771,15 @@ export function mountRibbon(root){
    const chapter=t<5.65?0:t<10.84?1:t<16.7?2:t<22.45?3:t<28.3?4:min(14,5+Math.floor((t-28.3)/3.3));
    const start=[0,5.65,10.84,16.7,22.45][chapter]??(28.3+(chapter-5)*3.3);
    const phase=sat((t-start)/(chapter>=5?3.3:5.75));
+   const inProject=chapter>0&&tail<.12;
+   if(inProject!==(doc.dataset.wdProject!==undefined)){
+     if(inProject)doc.dataset.wdProject='';
+     else delete doc.dataset.wdProject;
+     sizeSurface(stage.clientWidth,height);
+   }
    const stamp=t.toFixed(3);
    if(renderer&&(dirty||canvas.dataset.at!==stamp||tail!==previousTail)){
-     const ok=renderer.render(t,tail);
+     const ok=renderer.render(t,tail,usable);
      canvas.dataset.at=ok?stamp:'';
      visual.dataset.render=root.dataset.render=ok?'webgl':'still';
    }
@@ -823,11 +837,11 @@ export function mountRibbon(root){
  doc.dataset.wdScroll='';
  visual.dataset.render=root.dataset.render='still';
  const watch=new ResizeObserver(measure);
- for(const el of [stage,root,page,...sections,...group.children])watch.observe(el);
+ for(const el of [stage,visual,root,page,...sections,...group.children])watch.observe(el);
  measure();init();
  return ()=>{
    abort.abort();watch.disconnect();cancelAnimationFrame(job);renderer?.dispose();
-   delete doc.dataset.wdScroll;delete journey.dataset.loose;
+   delete doc.dataset.wdScroll;delete doc.dataset.wdProject;delete journey.dataset.loose;
    for(const element of [visual,root]){delete element.dataset.render;delete element.dataset.layout}
    delete root.dataset.time;delete root.dataset.tail;delete visual.dataset.still;
    delete still.dataset.key;still.style.removeProperty('background-image');

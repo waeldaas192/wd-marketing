@@ -152,6 +152,51 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             if (mobile) await link.tap({trial:true});
             else await link.click({trial:true});
           }
+          if (mobile && name === 'intro') {
+            check(await frame.evaluate(el=>{
+              const visual = document.querySelector('main .wd-visual').getBoundingClientRect();
+              const dock = document.querySelector('nav[data-mobile-actions]').getBoundingClientRect();
+              return Math.abs(visual.top) <= 1 && Math.abs(visual.bottom-dock.top) <= 1 &&
+                Math.abs(el.getBoundingClientRect().bottom-dock.top) <= 1;
+            }), tag + 'intro meets the solid bar without clipping the canvas');
+          }
+          if (mobile && project) {
+            const layout = await frame.evaluate(el => {
+              const scene = el.querySelector('.wd-case.wd-current');
+              const visual = document.querySelector('main .wd-visual');
+              const bar = document.querySelector('nav[data-mobile-actions]');
+              const rect = node => node.getBoundingClientRect();
+              const onScreen = node => {
+                const b = rect(node);
+                return b.width > 0 && b.height > 0 && b.left >= -1 && b.right <= innerWidth + 1 &&
+                  b.top >= -1 && b.bottom <= innerHeight + 1 && getComputedStyle(node).visibility === 'visible';
+              };
+              const logo = el.querySelector('.wd-mini a[href="#home-title"]');
+              const extra = el.querySelector('.wd-mini a[href="/contact"]');
+              const counter = el.querySelector('.wd-counter');
+              const label = scene.querySelector('.wd-label');
+              const title = scene.querySelector('h2');
+              const subtitle = scene.querySelector('p');
+              const view = scene.querySelector('.wd-view');
+              const services = el.querySelector('.wd-index-link');
+              const call = bar.querySelector('a[href^="tel:"]');
+              const quote = bar.querySelector('a[href="/contact"]');
+              return {
+                cover: getComputedStyle(visual).position === 'fixed' && rect(visual).top <= 1 &&
+                  rect(visual).bottom >= innerHeight - 1 && rect(visual).width >= innerWidth - 1,
+                dock: getComputedStyle(bar).position === 'fixed' && Math.abs(rect(bar).bottom - innerHeight) <= 1 &&
+                  [call, quote].every(onScreen) && rect(call).right <= rect(quote).left + 1,
+                header: (!extra || !onScreen(extra)) && [logo, counter].every(onScreen) &&
+                  rect(logo).right <= rect(counter).left + 1 && Math.max(rect(logo).bottom, rect(counter).bottom) <= rect(label).top + 1,
+                heading: [label, title, subtitle].every(onScreen) && title.scrollWidth <= title.clientWidth + 2 &&
+                  rect(label).bottom <= rect(title).top + 1 && rect(title).bottom <= rect(subtitle).top + 1,
+                links: [view, services].every(onScreen) && rect(view).right <= rect(services).left + 1 &&
+                  rect(subtitle).bottom <= Math.min(rect(view).top, rect(services).top) + 1 &&
+                  Math.max(rect(view).bottom, rect(services).bottom) <= Math.min(rect(call).top, rect(quote).top) + 1
+              };
+            });
+            for (const [part, ok] of Object.entries(layout)) check(ok, tag + name + ' mobile ' + part + ' fits without gaps or overlap');
+          }
           if (captures.has(name)) await screenshot(name);
         }
         // The scene continues beyond the sticky frame. Tail progress is separate from film time.
@@ -190,17 +235,70 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
         report.interactions.push(tag + (supported ?
           'WebGL 2 scroll through 14 projects, link hit tests, reversal and continuing canvas to footer' :
           'fallback layout through footer'));
+        if (mobile) {
+          const [name, time] = projects[8];
+          try {
+            for (const [w, h] of [[390, 765], [320, 568], [430, 932]]) {
+              await page.setViewportSize({width:w, height:h});
+              await root.evaluate(async (node, progress) => {
+                await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+                const travel = node.offsetHeight - node.querySelector('.wd-frame').offsetHeight;
+                scrollTo({top:scrollY + node.getBoundingClientRect().top + travel * progress, behavior:'instant'});
+              }, time / duration);
+              await page.waitForFunction(({name, time, supported}) => {
+                const node = document.querySelector('[data-ribbon]');
+                const value = node.dataset.time;
+                return Math.abs(Number(value) - time) < .06 && node.querySelector('.wd-case.wd-current')?.dataset.projectScene === name &&
+                  (!supported || document.querySelector('main .wd-visual canvas')?.dataset.at === value);
+              }, {name, time, supported});
+              check(await frame.evaluate(el => {
+                const box = selector => document.querySelector(selector).getBoundingClientRect();
+                const visual = box('main .wd-visual');
+                const bar = box('nav[data-mobile-actions]');
+                const view = box('.wd-case.wd-current .wd-view');
+                const services = box('.wd-frame .wd-index-link');
+                const title = el.querySelector('.wd-case.wd-current h2');
+                return visual.top <= 1 && visual.bottom >= innerHeight - 1 && Math.abs(bar.bottom - innerHeight) <= 1 &&
+                  view.width > 0 && services.width > 0 && view.right <= services.left + 1 &&
+                  Math.max(view.bottom, services.bottom) <= box('nav[data-mobile-actions] a').top + 1 &&
+                  title.scrollWidth <= title.clientWidth + 2 && document.documentElement.scrollWidth <= innerWidth + 1;
+              }), tag + name + ' fills ' + w + 'x' + h + ' and clears the mobile controls');
+              await screenshot('polish-'+h);
+            }
+          } finally {
+            await page.setViewportSize({width, height});
+            await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+          }
+        }
         // A software renderer can pass the WebGL checks while the fallback
         // is unreadable. Exercise the real context-loss listener as well.
         if (supported) await canvas.dispatchEvent('webglcontextlost');
         await page.locator('[data-ribbon][data-render="still"]').waitFor({state:'attached'});
-        for (const [name,time] of projects.slice(4)) {
+        for (const [name,time] of projects.slice(mobile ? 0 : 4)) {
           await root.evaluate((el,progress)=>{
             const span = el.offsetHeight - el.querySelector('.wd-frame').offsetHeight;
             scrollTo({top:scrollY + el.getBoundingClientRect().top + span*progress,behavior:'instant'});
           }, time / duration);
           const title = frame.locator('[data-project-scene="'+name+'"] h2');
           await title.waitFor({state:'visible'});
+          if (time < projects[4][1]) {
+            const fits = await title.evaluate(async el=>{
+              const photo = document.querySelector('.wd-visual[data-still="photo"] picture');
+              if (!photo) return false;
+              const style = getComputedStyle(photo, '::after');
+              const image = new Image();
+              image.src = style.backgroundImage.slice(5,-2);
+              await image.decode();
+              // Embedded devices in the portrait stills span 31–88% of the image.
+              const y = parseFloat(style.top), h = parseFloat(style.height);
+              const scene = el.closest('.wd-case');
+              return y + h*.30 > scene.querySelector('p').getBoundingClientRect().bottom &&
+                y + h*.89 < scene.querySelector('.wd-view').getBoundingClientRect().top;
+            });
+            check(fits, tag + name + ' fallback device clears the text and project links');
+            if (name === 'bunyan' || name === 'classic') await screenshot('fallback-'+name);
+            continue;
+          }
           const readable = await title.evaluate(el=>{
             const background = getComputedStyle(document.querySelector('.wd-visual'));
             const colors = [background.backgroundColor,...(background.backgroundImage.match(/rgb\([^)]+\)/g)||[])];
