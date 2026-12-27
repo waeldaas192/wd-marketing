@@ -41,8 +41,9 @@
   .wd-visual[data-render=still] picture{background-size:100% 100%;background-repeat:no-repeat}
   .wd-visual[data-still=intro] picture{transform-origin:75% 47%;scale:calc(1 + var(--phase,0) * .34)}
   .wd-visual[data-still=photo] picture{scale:calc(1.028 + var(--phase,0) * .026)}
-  .wd-visual[data-still=dark]{background:radial-gradient(ellipse at 85% 64%,#6d2045,#180e1a 71%)}
-  .wd-visual[data-still=project]{background:radial-gradient(ellipse at 76% 45%,#693342,#2b1727 42%,#14101a 87%)}
+  /* Keep the project copy readable if WebGL is missing or lost mid-scroll. */
+  html[data-wd-scroll] .wd-visual[data-still=dark]{background:#180e1a radial-gradient(ellipse at 85% 64%,#6d2045,#180e1a 71%)}
+  html[data-wd-scroll] .wd-visual[data-still=project]{background:#14101a radial-gradient(ellipse at 76% 45%,#693342,#2b1727 42%,#14101a 87%)}
   html:not([data-motion=paused]) .wd-visual[data-still=project] picture{
     position:absolute;top:49%;left:69%;width:min(51%,89svh);height:auto;aspect-ratio:1.5;
     border:clamp(3px,.45vw,6px) solid #231e24;border-radius:1.45vw;overflow:hidden;

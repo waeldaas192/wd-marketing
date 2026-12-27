@@ -190,6 +190,37 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
         report.interactions.push(tag + (supported ?
           'WebGL 2 scroll through 14 projects, link hit tests, reversal and continuing canvas to footer' :
           'fallback layout through footer'));
+        // A software renderer can pass the WebGL checks while the fallback
+        // is unreadable. Exercise the real context-loss listener as well.
+        if (supported) await canvas.dispatchEvent('webglcontextlost');
+        await page.locator('[data-ribbon][data-render="still"]').waitFor({state:'attached'});
+        for (const [name,time] of projects.slice(4)) {
+          await root.evaluate((el,progress)=>{
+            const span = el.offsetHeight - el.querySelector('.wd-frame').offsetHeight;
+            scrollTo({top:scrollY + el.getBoundingClientRect().top + span*progress,behavior:'instant'});
+          }, time / duration);
+          const title = frame.locator('[data-project-scene="'+name+'"] h2');
+          await title.waitFor({state:'visible'});
+          const readable = await title.evaluate(el=>{
+            const background = getComputedStyle(document.querySelector('.wd-visual'));
+            const colors = [background.backgroundColor,...(background.backgroundImage.match(/rgb\([^)]+\)/g)||[])];
+            const luminance = value => value.match(/[\d.]+/g).slice(0,3).reduce((sum,v,i)=>{
+              const c=Number(v)/255;
+              return sum + [0.2126,0.7152,0.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+            },0);
+            const ink=luminance(getComputedStyle(el).color);
+            return background.backgroundImage.includes('radial-gradient') &&
+              colors.every(color=>(ink+.05)/(luminance(color)+.05)>=4.5);
+          });
+          check(readable,tag + name + ' has readable fallback project text');
+          if(name==='naranj')await screenshot('fallback-project');
+        }
+        await page.locator('#services').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+        const dark = page.locator('.wd-visual[data-still="dark"]');
+        await dark.waitFor({state:'attached'});
+        check(await dark.evaluate(el=>getComputedStyle(el).backgroundImage.includes('radial-gradient')),
+          tag + 'retains a dark background behind services without WebGL');
+        report.interactions.push(tag + 'fallback project contrast and service background without WebGL');
       } catch (error) {
         report.failures.push('Ribbon ' + width + ': ' + error.message);
       } finally {
