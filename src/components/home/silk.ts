@@ -103,20 +103,28 @@ export function animateSilk(host:HTMLElement){
   document.removeEventListener("visibilitychange",resume)
   area.removeEventListener("pointermove",move);area.removeEventListener("pointerleave",reset)
   host.style.removeProperty("--sg-scroll")
+  host.style.removeProperty("--sg-fold")
   for(const parent of [front,back]){parent.classList.remove("sg-live");parent.querySelector("canvas")?.remove()}
  }
  let rear:ReturnType<typeof gpu>,above:ReturnType<typeof gpu>
- function render(t:number,phase:number){
-  const rect=host.getBoundingClientRect(),cfg=ribbon.wide,[w,h]=cfg.frame
+ function render(t:number,phase:number,width:number){
+  const cfg=ribbon.wide,[w,h]=cfg.frame
   const shape=mesh(cfg.track,cfg.m??1,t,phase,density)
-  rear.draw(shape,w,h,rect.width,scale);above.draw(shape,w,h,rect.width,scale)
+  rear.draw(shape,w,h,width,scale);above.draw(shape,w,h,width,scale)
  }
  function frame(now:number){
   raf=0;if(closed||!visible||document.hidden)return
   const dt=last<0?1/60:Math.min(.075,(now-last)/1000);last=now
   clock+=dt;dx+=(px-dx)*(1-exp(-dt/TAU))
-  const start=performance.now(),r=host.getBoundingClientRect(),progress=clamp(-r.top/r.height)
-  try{render(clock,.4*dx+.67*progress);host.style.setProperty("--sg-scroll",r.height*progress*.08+"px")}catch{stop();return}
+  const start=performance.now(),r=host.getBoundingClientRect()
+  // Draw the fold tighter as the work enters, without moving the headline or buttons.
+  const distance=clamp(-area.getBoundingClientRect().top/Math.max(1,r.height*.68))
+  const progress=distance*distance*(3-2*distance)
+  try{
+   render(clock,.4*dx+1.48*progress,r.width)
+   host.style.setProperty("--sg-scroll",r.height*progress*.08+"px")
+   host.style.setProperty("--sg-fold",progress.toFixed(4))
+  }catch{stop();return}
   slow=performance.now()-start>27?slow+1:0
   if(slow>=4){
    slow=0

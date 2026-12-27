@@ -5,7 +5,9 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { toggleMotionPreference, useMotionPreference } from "@/lib/motion-preferences";
 import { Icon } from "@/components/ui/Icons";
 import { LibraryIcon } from "@/components/ui/LibraryIcon";
+import { playStoneStory } from "./stoneStory";
 import "./signature.css";
+import "./stoneStory.css";
 
 function Arrow() {
   return <svg className="sg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>;
@@ -56,8 +58,10 @@ export function SignatureHero() {
     </div>
     <div className="sg-controls">
       <h2 id="work-heading"><span>Selected work</span></h2><i aria-hidden="true"/>
-      <button type="button" className="sg-pause" aria-pressed={paused} title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"} aria-label={paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
-        <Icon name={paused?"play":"pause"}/>
+      <button type="button" className="sg-pause" disabled={reduced} aria-pressed={reduced || paused}
+        title={reduced?"Motion follows your device settings":paused?"Resume motion":"Pause motion"}
+        aria-label={reduced?"Motion off in device settings":paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}>
+        <Icon name={paused && !reduced?"play":"pause"}/>
       </button>
     </div>
   </section>;
@@ -71,10 +75,102 @@ const projects=[
 ];
 const filters=["All work","Websites","Systems","E-commerce"];
 function ordinaryClick(e:MouseEvent){return !e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
+const stoneSteps = [
+  ["Samples", "Stone samples with different colours and veining."],
+  ["Catalogue", "A colour gallery for comparing kitchen worktops."],
+  ["Website", "The Stone Pro website on desktop and mobile."]
+] as const;
+
+function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
+  const project = projects[0];
+  const { enabled } = useMotionPreference();
+  const card = useRef<HTMLElement>(null);
+  const player = useRef<ReturnType<typeof playStoneStory> | null>(null);
+  const [chapter, select] = useState(2);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+    // One slow or failed illustration must not block the other views.
+    const images = Array.from(card.current!.querySelectorAll("img"));
+    const onError = (event: Event) => { (event.currentTarget as HTMLImageElement).hidden = true; };
+    for (const img of images) {
+      img.addEventListener("error", onError);
+      if (img.complete && !img.naturalWidth) img.hidden = true;
+    }
+    return () => images.forEach(img => img.removeEventListener("error", onError));
+  }, []);
+
+  useEffect(() => {
+    const node = card.current;
+    if (!node || !enabled || !window.IntersectionObserver || !window.ResizeObserver) return;
+    const instance = playStoneStory(node, select);
+    player.current = instance;
+    return () => { instance.dispose(); player.current = null; };
+  }, [enabled]);
+
+  return (
+    <article ref={card} className="sg-card sg-story" data-case="stone" data-step={chapter} aria-labelledby="stone-name">
+      <div className="sg-image" data-project="stone" aria-hidden="true">
+        <img alt="" className="sg-bg" decoding="async" width="1440" height="956"
+          srcSet="/images/studio/stone-small.webp 720w, /images/studio/stone.webp 1440w"
+          sizes="(max-width: 760px) 105vw, 92vw" src="/images/studio/stone.webp"/>
+        <div className="sg-device">
+          <div className="sg-frame">
+            <svg className="sg-drawing" viewBox="0 0 480 300" fill="none" stroke="currentColor" aria-hidden="true">
+              <path className="sg-marks" d="M0 24V0H24M456 0H480V24M480 276V300H456M24 300H0V276M230 150H250M240 140V160"/>
+              <g className="sg-wire">
+                <rect pathLength="1" x="1" y="1" width="478" height="298" rx="5"/>
+                <path pathLength="1" d="M1 42H479M1 209H479M1 246H479M23 21H74M266 21H334M347 21H385M399 21H456M23 77H148M23 100H211M23 121H171M23 146H153"/>
+                <rect pathLength="1" x="23" y="164" width="72" height="22" rx="2"/>
+                <path pathLength="1" d="M24 298V260H124V298M135 298V260H235V298M246 298V260H346V298M357 298V260H457V298"/>
+              </g>
+            </svg>
+            <div className="sg-display">
+              <img className="sg-screen" alt="" decoding="async" width="1440" height="900"
+                src={"/images/projects/" + project.photo}/>
+              <img className="sg-catalogue" alt="" decoding="async" fetchPriority="low" width="1440" height="900"
+                src="/images/projects/stone-pro/stone-pro-worktops-colour-gallery.webp"/>
+            </div>
+          </div>
+          <img className="sg-handset" src="/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp"
+            alt="" decoding="async" width="390" height="844"/>
+        </div>
+      </div>
+      <div className="sg-meta">
+        <span className="sg-caption">
+          <small>{project.label}</small><b id="stone-name">{project.name}</b>
+          <span className="sg-caseNote">{project.note}</span>
+        </span>
+        <a className="sg-openCase" href={"/work/" + project.slug} aria-haspopup={hydrated ? "dialog" : undefined}
+          aria-label={"View project: " + project.name} onClick={open}>
+          <span>View project</span><Arrow/>
+        </a>
+      </div>
+      <div className="sg-chapters" role="group" aria-label="Stone Pro project views" data-ready={hydrated}>
+        {stoneSteps.map(([label], i) => (
+          <button key={label} type="button" aria-pressed={chapter === i} aria-describedby={"stone-view-" + i}
+            onClick={() => player.current ? player.current.go(i) : select(i)}>
+            <span aria-hidden="true">0{i + 1}</span>{label}
+          </button>
+        ))}
+      </div>
+      {stoneSteps.map(([label, description], i) => <span key={label} id={"stone-view-" + i} hidden>{description}</span>)}
+    </article>
+  );
+}
+
 export function SignatureWork(){
   const [filter,setFilter]=useState(filters[0]);
   const [item,select]=useState(projects[0]);
   const dialog=useRef<HTMLDialogElement>(null);
+  const openProject = (e: MouseEvent, project: typeof projects[number]) => {
+    if (!ordinaryClick(e) || !dialog.current?.showModal) return;
+    e.preventDefault();
+    select(project);
+    dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+  };
   const current=projects.filter(p=>filter===filters[0]||p.type===filter);
   return <section id="work" className="sg-work" data-cta-position="case_study" aria-labelledby="work-heading">
     <div className="sg-filters" role="group" aria-label="Filter projects">
@@ -82,15 +178,13 @@ export function SignatureWork(){
     </div>
     <div className="sr-only" role="status">{current.length} {current.length===1?"project":"projects"}</div>
     <div className="sg-gallery" data-count={current.length}>
-    {current.map((p,i)=><a key={p.slug} className="sg-card" data-case={p.key} href={"/work/"+p.slug} aria-haspopup="dialog" data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>{
-      if(!ordinaryClick(e)||!dialog.current?.showModal)return;
-      e.preventDefault();select(p);dialog.current.showModal();dialog.current.scrollTop=0;
-    }}>
+    {current.map((p,i)=>p.key==="stone" ? (
+      <StoneFeature key={p.slug} open={e=>openProject(e,p)}/>
+    ) : <a key={p.slug} className="sg-card" data-case={p.key} href={"/work/"+p.slug} aria-haspopup="dialog" data-reveal="" data-reveal-media="true" data-reveal-order={i%2} onClick={e=>openProject(e,p)}>
       <span className="sg-image" data-project={p.key}>
         <img alt="" className="sg-bg" loading={i===0?"eager":"lazy"} decoding="async" srcSet={"/images/studio/"+p.key+"-small.webp 600w, /images/studio/"+p.key+".webp 1440w"} sizes={i===0?"92vw":"(max-width: 760px) 90vw, 30vw"} src={"/images/studio/"+p.key+".webp"} width="1440" height="956"/>
         {i===0 && <span className="sg-device">
           <img className="sg-screen" src={"/images/projects/"+p.photo} alt="" decoding="async"/>
-          {p.key==="stone" && <img className="sg-handset" src="/images/projects/stone-pro/stone-pro-worktops-mobile-experience.webp" alt="" width="390" height="844"/>}
         </span>}
       </span>
       <span className="sg-meta">
