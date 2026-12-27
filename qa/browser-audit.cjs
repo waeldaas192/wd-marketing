@@ -381,6 +381,7 @@ async function axe(page,label) {
   try {
     await checkWithdrawal(browser);
     await checkMobileActions(browser);
+    await require('./stone-story.cjs')(browser, {ready, check, out, report});
     for (const width of [320,360,375,390,430,640,768,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await ready(page);
