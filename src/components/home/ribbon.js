@@ -333,8 +333,8 @@ const Ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1];
 const Rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
 function frame(g,W,H,t,tail=0,usable=1){
  // Project onto the entire surface, keeping the mark and devices inside the UI above the dock.
- const ar=W/H, contentAR=ar/usable, mobile=contentAR<1.03||usable<1;
- const docked=mobile&&usable<1;
+ const ar=W/H, contentAR=ar/usable, docked=usable<1;
+ const mobile=docked||ar<1.03;
  const f=1.05;
  const at=(x,y,d)=>T((x-.5)*ar*d/f,(.5-y)*d/f,-d)
  const viewport=[W,H,f,t+tail*2];
@@ -690,6 +690,14 @@ export function mountRibbon(root){
    target=sat((scrollY-top)/range)*lengthSec;
    request();
  }
+ function sizeSurface(w,h){
+   // Browser chrome can resize the visual without changing the distance through the reel.
+   const fullHeight=visual.clientHeight||h;
+   usable=h/fullHeight;
+   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*fullHeight)),2160/max(w,fullHeight));
+   const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(fullHeight*scale));
+   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
+ }
  function measure(){
    const w=stage.clientWidth,h=stage.clientHeight;
    if(!w||!h)return;
@@ -700,12 +708,7 @@ export function mountRibbon(root){
    const needed=stacked?cols[0]+cols[1]+(parseFloat(layout.rowGap)||0):max(...cols);
    journey.toggleAttribute('data-loose',needed>h-68);
    top=origin(root);range=max(1,root.offsetHeight-h);
-   // Browser chrome can resize the visual without changing the distance through the reel.
-   const fullHeight=visual.clientHeight||h;
-   usable=h/fullHeight;
-   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*fullHeight)),2160/max(w,fullHeight));
-   const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(fullHeight*scale));
-   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
+   sizeSurface(w,h);
    visual.dataset.layout=root.dataset.layout=w/h<1.03?'portrait':'wide';
    landmarks=[top+range];
    for(const el of sections){
@@ -768,6 +771,12 @@ export function mountRibbon(root){
    const chapter=t<5.65?0:t<10.84?1:t<16.7?2:t<22.45?3:t<28.3?4:min(14,5+Math.floor((t-28.3)/3.3));
    const start=[0,5.65,10.84,16.7,22.45][chapter]??(28.3+(chapter-5)*3.3);
    const phase=sat((t-start)/(chapter>=5?3.3:5.75));
+   const inProject=chapter>0&&tail<.12;
+   if(inProject!==(doc.dataset.wdProject!==undefined)){
+     if(inProject)doc.dataset.wdProject='';
+     else delete doc.dataset.wdProject;
+     sizeSurface(stage.clientWidth,height);
+   }
    const stamp=t.toFixed(3);
    if(renderer&&(dirty||canvas.dataset.at!==stamp||tail!==previousTail)){
      const ok=renderer.render(t,tail,usable);
@@ -784,11 +793,6 @@ export function mountRibbon(root){
      S(start+.20,start+.72,t)*(chapter===14?1:1-S(start+2.75,start+3.13,t));
    if(fallback)alpha=chapter===0?1-S(4.64,5.6,t):S(.0,.09,phase)*(chapter===14?1:1-S(.88,.973,phase));
    alpha*=1-S(.01,.22,tail);
-   const inProject=chapter>0&&tail<.12;
-   if(inProject!==(doc.dataset.wdProject!==undefined)){
-     if(inProject)doc.dataset.wdProject='';
-     else delete doc.dataset.wdProject;
-   }
    root.dataset.chapter=String(chapter);
    root.dataset.time=stamp;
    root.dataset.tail=tail.toFixed(3);

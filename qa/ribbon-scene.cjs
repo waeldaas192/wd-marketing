@@ -152,6 +152,14 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             if (mobile) await link.tap({trial:true});
             else await link.click({trial:true});
           }
+          if (mobile && name === 'intro') {
+            check(await frame.evaluate(el=>{
+              const visual = document.querySelector('main .wd-visual').getBoundingClientRect();
+              const dock = document.querySelector('nav[data-mobile-actions]').getBoundingClientRect();
+              return Math.abs(visual.top) <= 1 && Math.abs(visual.bottom-dock.top) <= 1 &&
+                Math.abs(el.getBoundingClientRect().bottom-dock.top) <= 1;
+            }), tag + 'intro meets the solid bar without clipping the canvas');
+          }
           if (mobile && project) {
             const layout = await frame.evaluate(el => {
               const scene = el.querySelector('.wd-case.wd-current');
@@ -255,7 +263,7 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
                   Math.max(view.bottom, services.bottom) <= box('nav[data-mobile-actions] a').top + 1 &&
                   title.scrollWidth <= title.clientWidth + 2 && document.documentElement.scrollWidth <= innerWidth + 1;
               }), tag + name + ' fills ' + w + 'x' + h + ' and clears the mobile controls');
-              if (w === 390) await screenshot('polish-765');
+              await screenshot('polish-'+h);
             }
           } finally {
             await page.setViewportSize({width, height});
@@ -266,13 +274,31 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
         // is unreadable. Exercise the real context-loss listener as well.
         if (supported) await canvas.dispatchEvent('webglcontextlost');
         await page.locator('[data-ribbon][data-render="still"]').waitFor({state:'attached'});
-        for (const [name,time] of projects.slice(4)) {
+        for (const [name,time] of projects.slice(mobile ? 0 : 4)) {
           await root.evaluate((el,progress)=>{
             const span = el.offsetHeight - el.querySelector('.wd-frame').offsetHeight;
             scrollTo({top:scrollY + el.getBoundingClientRect().top + span*progress,behavior:'instant'});
           }, time / duration);
           const title = frame.locator('[data-project-scene="'+name+'"] h2');
           await title.waitFor({state:'visible'});
+          if (time < projects[4][1]) {
+            const fits = await title.evaluate(async el=>{
+              const photo = document.querySelector('.wd-visual[data-still="photo"] picture');
+              if (!photo) return false;
+              const style = getComputedStyle(photo, '::after');
+              const image = new Image();
+              image.src = style.backgroundImage.slice(5,-2);
+              await image.decode();
+              // Embedded devices in the portrait stills span 31–88% of the image.
+              const y = parseFloat(style.top), h = parseFloat(style.height);
+              const scene = el.closest('.wd-case');
+              return y + h*.30 > scene.querySelector('p').getBoundingClientRect().bottom &&
+                y + h*.89 < scene.querySelector('.wd-view').getBoundingClientRect().top;
+            });
+            check(fits, tag + name + ' fallback device clears the text and project links');
+            if (name === 'bunyan' || name === 'classic') await screenshot('fallback-'+name);
+            continue;
+          }
           const readable = await title.evaluate(el=>{
             const background = getComputedStyle(document.querySelector('.wd-visual'));
             const colors = [background.backgroundColor,...(background.backgroundImage.match(/rgb\([^)]+\)/g)||[])];

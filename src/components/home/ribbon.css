@@ -420,10 +420,29 @@ html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>#
   @supports (height:100dvh) {
     html[data-wd-scroll] [data-home-page] {--screen-height:100dvh}
   }
-  html[data-wd-scroll] [data-home-page]>.wd-visual {height:var(--screen-height)}
-  html[data-wd-scroll] .wd-visual[data-still=intro] picture {height:var(--scene-window)}
+  /* Only draw behind the transparent dock. Outside the projects, the opaque
+     contact bar closes the bottom of the scene and needs no canvas beneath it. */
+  html[data-wd-scroll][data-wd-project] [data-home-page]>.wd-visual {height:var(--screen-height)}
   html[data-wd-scroll] .wd-visual[data-layout=portrait][data-still=project] picture {
     top:min(55.8%,calc(var(--scene-window)*.648));width:min(87.8%,calc(var(--scene-window)*.51));
+  }
+  /* The first four fallback photos already include the hardware. Fit the sharp
+     image between the title and links, extending its colours to all four edges. */
+  html[data-wd-project] .wd-visual[data-still=photo] picture {
+    background-size:0 0;background-color:#130f13;scale:none;
+  }
+  html[data-wd-project] .wd-visual[data-still=photo] picture::before,
+  html[data-wd-project] .wd-visual[data-still=photo] picture::after {
+    content:"";position:absolute;inset:0;background-image:inherit;background-position:center;
+    background-repeat:no-repeat;background-size:cover;
+  }
+  html[data-wd-project] .wd-visual[data-still=photo] picture::before {filter:blur(22px);opacity:.52}
+  html[data-wd-project] .wd-visual[data-still=photo] picture::after {
+    top:calc(var(--scene-window) * .18);bottom:auto;margin-inline:auto;
+    height:calc(var(--scene-window) * .78);width:min(100%,calc(var(--scene-window) * .43875));
+    background-size:100% 100%;scale:calc(1 + var(--phase,0) * .018);
+    mask-image:linear-gradient(transparent,#000 25% 89%,transparent),linear-gradient(to right,transparent,#000 6% 94%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
   }
   html[data-wd-project] .wd-visual::after {
     content:"";position:absolute;inset:0;
