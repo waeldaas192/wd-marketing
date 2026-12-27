@@ -523,6 +523,7 @@ export function mountRibbon(root){
  const abort=new AbortController(),{signal}=abort;
  const listen=(target,event,callback)=>target.addEventListener(event,callback,{signal,passive:true});
  let renderer,playing=false,previous=0,ownScroll=-1,job=0;
+ let budget=1860000,slow=0;
  let t=0,target=0,range=1,top=0,first=true,dirty=true,inFrame=true;
  const request=()=>{if(!signal.aborted&&!document.hidden&&!job)job=requestAnimationFrame(paint)};
  function stop(){
@@ -542,7 +543,7 @@ export function mountRibbon(root){
    const w=stage.clientWidth,h=stage.clientHeight;
    top=root.getBoundingClientRect().top+scrollY;
    range=max(1,root.offsetHeight-h);
-   const scale=min(devicePixelRatio||1,Math.sqrt(1860000/(w*h)),2160/max(w,h));
+   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*h)),2160/max(w,h));
    const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(h*scale));
    if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
    root.dataset.layout=w/h<1.03?'portrait':'wide';
@@ -551,14 +552,21 @@ export function mountRibbon(root){
  function paint(now){
    job=0;
    if(!inFrame||signal.aborted||document.hidden)return;
-   const dt=previous?min(.09,(now-previous)/1000):1/60;
+   const dt=previous?min(.35,(now-previous)/1000):1/60;
+   // Keep HTML crisp at native resolution. Ease the canvas workload only after
+   // repeatedly missing the frame budget during continuous scroll or playback.
+   if(renderer && previous && dt>.055)slow++;else slow=0;
+   if(slow>=3 && budget>470000){
+     budget=max(470000,Math.round(canvas.width*canvas.height*.58));slow=0;
+     measure();
+   }
    previous=now;
    if(playing){
      target=t=min(lengthSec,t+dt);
      scrollToTime(t);
      if(t>=lengthSec)stop();
-   }else if(!renderer||abs(target-t)<.015||abs(target-t)>5.5)t=target;
-   else t+=(target-t)*(1-Math.exp(-14*dt));
+   }else if(!renderer||dt>.06||abs(target-t)<.015||abs(target-t)>1.35)t=target;
+   else t+=(target-t)*(1-Math.exp(-19*dt));
    const chapter=t<5.65?0:t<10.84?1:t<16.7?2:3;
    const alpha=!renderer?1:[1-S(1.77,2.4,t),windowed(t,6.04,6.79,10.07,10.67),windowed(t,11.47,12.15,15.97,16.54),S(17.16,17.92,t)][chapter];
    root.dataset.chapter=String(chapter);

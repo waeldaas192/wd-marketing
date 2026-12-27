@@ -17,7 +17,7 @@
     background:#faf9f6;color:var(--ink);line-height:1.1;
     font-family:var(--font-body),Arial,sans-serif;
   }
-  html[data-motion=running] .wd-track,html:not([data-motion=paused]) .wd-track[data-render]{height:calc(var(--window) + 455svh)}
+  html:not([data-motion=paused]) .wd-track[data-render]{height:calc(var(--window) + 455svh)}
   html:not([data-motion=paused]) .wd-track .wd-frame{
     position:sticky;top:0;height:var(--window);isolation:isolate;
     overflow:clip;container-type:size;container-name:wd-frame;
