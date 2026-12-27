@@ -18,15 +18,34 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname)) {
     throw new Error('Ribbon audit requires a loopback Worker preview');
   }
-  const duration = 19.5;
+  const duration = 61.3;
+  // Independent expectations. Reordering the rendered case studies should fail the audit.
+  const projects = [
+    ['stone', 9.4, 'stone-pro-worktops'],
+    ['exp', 15.44, 'exp-auto-parts'],
+    ['bunyan', 21.15, 'bunyan-london'],
+    ['classic', 26.96, 'classic-kitchens-bathrooms-crm'],
+    ['floor', 30.15, 'floor-care-london'],
+    ['london', 33.45, 'london-marble-stone'],
+    ['sma', 36.75, 'sma-marble'],
+    ['mb', 40.05, 'mb-legacy-roofing'],
+    ['polish', 43.35, 'marble-stone-polishing'],
+    ['amici', 46.65, 'amici-executive-assistants'],
+    ['capital', 49.95, 'km-capital-roofing'],
+    ['tim', 53.25, 'tim-paints-tiles'],
+    ['prestige', 56.55, 'prestige-painters'],
+    ['naranj', 59.85, 'naranj-glasgow']
+  ];
   const samples = [
     ['intro', 0],
     ['passage', 4.4],
-    ['stone', 9.4, 'stone-pro-worktops'],
-    ['exp', 15.44, 'exp-auto-parts'],
-    ['contact', 19.48],
-    ['reverse', 9.4, 'stone-pro-worktops']
+    ...projects,
+    ['end', duration],
+    ['reverse', projects[0][1], projects[0][2]]
   ];
+  const captures = new Set(['intro', 'passage', 'stone', 'exp', 'bunyan', 'classic',
+    'floor', 'polish', 'amici', 'naranj', 'end', 'reverse']);
+  const sections = ['services', 'industries', 'journey', 'about', 'faq', 'start-a-project', 'footer'];
   let runner = browser;
   try {
     let supported = await hasWebGL2(browser);
@@ -53,13 +72,21 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
         });
         await ready(page);
         await page.getByRole('button', {name:'Reject analytics', exact:true}).click();
-        const root = page.locator('[data-ribbon]');
+        const main = page.locator('main');
+        const root = main.locator('[data-ribbon]');
         const frame = root.locator('.wd-frame');
-        const canvas = frame.locator('canvas');
+        const canvas = main.locator('.wd-visual canvas');
+        const screenshot = name => page.screenshot({
+          path:path.join(out, 'ribbon-' + width + '-' + name + '.jpg'), quality:94
+        });
+        const playback = main.getByRole('button', {name:/\b(play|pause|replay|resume|playback)\b/i});
         await frame.waitFor({state:'visible'});
         await frame.locator('h1').waitFor({state:'visible'});
         check(await page.locator('main h1').count() === 1, tag + 'single HTML headline');
-        check(await canvas.count() === 1, tag + 'one scene canvas');
+        check(await canvas.count() === 1 && await root.locator('.wd-visual').count() === 0,
+          tag + 'one shared scene canvas outside the sticky track');
+        check(await main.locator('[data-play], .wd-play, .sg-pause, [data-journey-control], video[controls], audio[controls]').count() === 0,
+          tag + 'no showreel, pause or native media controls');
         if (supported) {
           await page.locator('[data-ribbon][data-render="webgl"]').waitFor({state:'attached', timeout:25000});
           await canvas.waitFor({state:'visible'});
@@ -77,7 +104,7 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
         }
         check(await frame.evaluate(el => getComputedStyle(el).position === 'sticky'), tag + 'sticky scene');
         // Wait for the actual entrance animation before measuring pixel bounds.
-        await page.locator('main').evaluate(el => Promise.all(el.getAnimations()
+        await main.evaluate(el => Promise.all(el.getAnimations()
           .filter(a => a.id === 'wd-route-enter').map(a => a.finished.catch(() => {}))));
         for (const [name, time, project] of samples) {
           const range = await root.evaluate((node, progress) => {
@@ -87,14 +114,16 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             return travel;
           }, time / duration);
           if (range <= 0 && !supported) {
-            await page.screenshot({path:path.join(out, 'ribbon-' + width + '-fallback.jpg'), quality:92});
+            await screenshot('fallback');
             break;
           }
           check(range > 0, tag + 'positive scroll distance');
-          await page.waitForFunction(target => {
-            const value = document.querySelector('[data-ribbon]')?.dataset.time;
-            return value != null && value !== '' && Math.abs(Number(value) - target) < .06;
-          }, time).catch(async err => {
+          await page.waitForFunction(({time, supported}) => {
+            const node = document.querySelector('[data-ribbon]');
+            const value = node?.dataset.time;
+            return value != null && value !== '' && Math.abs(Number(value) - time) < .06 &&
+              (!supported || (node.dataset.render === 'webgl' && document.querySelector('main .wd-visual canvas')?.dataset.at === value));
+          }, {time, supported}).catch(async err => {
             const debug = await root.evaluate(node => ({time: node.dataset.time, offset:scrollY,
               top:node.getBoundingClientRect().top, height:node.offsetHeight,
               stage: node.querySelector('.wd-frame').offsetHeight, render:node.dataset.render}));
@@ -104,7 +133,7 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             const box = el.getBoundingClientRect();
             const root = el.closest('[data-ribbon]');
             return {time:root.dataset.time, renderer:root.dataset.render,
-              painted:el.querySelector('canvas')?.dataset.at,
+              painted:document.querySelector('main .wd-visual canvas')?.dataset.at,
               pinned:Math.abs(box.top) < 2 && box.bottom <= innerHeight + 2,
               fits:box.left >= -1 && box.right <= innerWidth + 1 &&
                 document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1};
@@ -113,16 +142,54 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
           check(state.pinned && state.fits, tag + name + ' fits the viewport without overflow');
           check(!supported || (state.renderer === 'webgl' && state.painted === state.time),
             tag + name + ' paints the current scroll position in WebGL');
+          check(await playback.count() === 0, tag + name + ' has no playback button');
           if (project) {
+            check(await frame.locator('a[href^="/work/"]:visible').count() === 1,
+              tag + name + ' exposes only the active project');
             const link = frame.locator('a[href="/work/' + project + '"]:visible');
             await link.waitFor({state:'visible'});
             // Playwright performs all hit tests but sends no click or navigation.
             if (mobile) await link.tap({trial:true});
             else await link.click({trial:true});
           }
-          await page.screenshot({path:path.join(out, 'ribbon-' + width + '-' + name + '.jpg'), quality:94});
+          if (captures.has(name)) await screenshot(name);
         }
-        report.interactions.push(tag + (supported ? 'WebGL 2 scroll, project links and reversal' : 'fallback layout'));
+        // The scene continues beyond the sticky frame. Tail progress is separate from film time.
+        for (const name of sections) {
+          const section = page.locator(name === 'footer' ? 'footer[data-studio-footer]' : '#' + name);
+          await section.waitFor({state:'visible'});
+          await section.evaluate(async el => {
+            const box = el.getBoundingClientRect();
+            scrollTo({top:scrollY + box.top + (box.height - innerHeight) / 2, behavior:'instant'});
+            // Let scroll listeners and their scheduled canvas draw finish.
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
+          if (supported) {
+            await page.waitForFunction(() => Number(document.querySelector('[data-ribbon]')?.dataset.tail) > 0);
+            const state = await canvas.evaluate(el => {
+              const gl = el.getContext('webgl2');
+              const box = el.getBoundingClientRect();
+              const track = document.querySelector('[data-ribbon]');
+              return {tail:Number(track.dataset.tail), renderer:track.dataset.render,
+                painted:el.dataset.at, live:!!gl && !gl.isContextLost() &&
+                  gl.drawingBufferWidth > 0 && gl.drawingBufferHeight > 0,
+                onScreen:box.top < innerHeight && box.bottom > 0 && box.left < innerWidth && box.right > 0};
+            });
+            console.log(tag + name, state);
+            check(state.renderer === 'webgl' && state.live && state.onScreen && await canvas.isVisible(),
+              tag + name + ' retains a visible WebGL drawing buffer');
+          }
+          check(await section.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            return box.top < innerHeight && box.bottom > 0 &&
+              document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+          }), tag + name + ' is in view without horizontal overflow');
+          check(await playback.count() === 0, tag + name + ' has no playback button');
+          await screenshot(name);
+        }
+        report.interactions.push(tag + (supported ?
+          'WebGL 2 scroll through 14 projects, link hit tests, reversal and continuing canvas to footer' :
+          'fallback layout through footer'));
       } catch (error) {
         report.failures.push('Ribbon ' + width + ': ' + error.message);
       } finally {

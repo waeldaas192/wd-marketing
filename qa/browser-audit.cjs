@@ -466,14 +466,16 @@ async function axe(page,label) {
     report.interactions.push('Desktop disclosure: Enter, Tab order, Shift+Tab, ArrowDown, Escape and dismissal');
 
     const engine = page.locator('[data-growth-engine]');
-    // The playback action is separate; only the five stage buttons are mutually exclusive.
+    const playback = page.getByRole('button',{name:/^(play|pause|resume|stop)(\s|$)/i});
+    check(await playback.count()===0,'Reduced homepage must have no playback controls');
+    check(await engine.getAttribute('data-animate')==='off','System reduction must disable journey motion');
     const stageList = engine.getByRole('list', { name: 'Customer journey stages', exact: true });
     check(await stageList.getByRole('button').count()===5, 'Growth journey must expose five stages');
     for (const name of ['Search','Traffic','Experience','Enquiry','Revenue']) {
       const button=stageList.getByRole('button',{name,exact:true}); await button.click();
       check(await button.getAttribute('aria-pressed')==='true', `Growth stage ${name} not selected`);
       check(await stageList.getByRole('button',{pressed:true}).count()===1,'Growth engine needs one selected stage');
-      check(await engine.getByRole('button',{name:'Play journey',exact:true}).isVisible(),'Manual stage selection must offer an explicit Play journey action');
+      check(await engine.getByRole('button').count()===5,'Choosing a stage must leave only the five stage buttons');
       check(await engine.getByRole('region',{name,exact:true}).isVisible(),`Growth stage ${name} not described`);
       const link=engine.getByRole('region',{name,exact:true}).getByRole('link');
       check(await link.count()===1,'Only the current description link is exposed to assistive technology');
@@ -485,7 +487,7 @@ async function axe(page,label) {
     check(await engine.getByRole('button',{name:'Revenue',exact:true}).getAttribute('aria-pressed')==='true','Growth End key failed');
     await page.keyboard.press('Home');
     await axe(page,'growth-engine-interactive');
-    report.interactions.push('Five growth stages, independent playback action, service links, pressed states and arrow/Home/End keys');
+    report.interactions.push('Five manually selectable growth stages, service links, pressed states and arrow/Home/End keys');
 
     await page.emulateMedia({reducedMotion:'no-preference'});
     // Test the real transition as well as the instant reduced-motion path.
@@ -500,22 +502,39 @@ async function axe(page,label) {
     await page.waitForFunction(() => document.getElementById('sg-panel2').getBoundingClientRect().height < 1);
     await checkSign(animatedRow, false, 'Animated service after closing');
     report.interactions.push('Service panel opens and closes fully with motion enabled');
-    await page.getByRole('button',{name:'Pause motion',exact:true}).click();
-    check(await page.evaluate(()=>document.documentElement.dataset.motion==='paused'),'Motion pause control failed');
-    check(await page.locator('[data-hero-stone="hero"] [data-vein]').first().evaluate(el=>getComputedStyle(el).animationName==='none'),'Decorative hero motion not stopped when paused');
-    await page.waitForFunction(()=>document.querySelector('[data-growth-engine]').dataset.animate==='off');
-    await page.reload({waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>document.documentElement.dataset.uiReady==='true');
-    await page.getByRole('button',{name:'Resume motion',exact:true}).waitFor({state:'visible'});
-    check(await page.getByRole('button',{name:'Resume motion',exact:true}).count()===1,'Pause preference lost on reload');
-    await page.getByRole('button',{name:'Resume motion',exact:true}).click();
-    await engine.scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>document.querySelector('[data-growth-engine]').dataset.animate==='on');
-    await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+    check(await playback.count()===0,'Animated homepage must have no playback controls');
+    const journey = page.locator('#journey');
+    const scrollJourney = async (progress,index) => {
+      const sticky = await journey.evaluate((section,progress)=>{
+        const frame = section.firstElementChild;
+        const span = section.offsetHeight - frame.offsetHeight;
+        scrollTo({top:scrollY+section.getBoundingClientRect().top+span*progress,behavior:'instant'});
+        return span>0 && getComputedStyle(frame).position==='sticky';
+      },progress);
+      check(sticky,'The journey should pin when the five stages fit at 1440×1000');
+      await page.waitForFunction(i=>{
+        const engine = document.querySelector('[data-growth-engine]');
+        return engine.dataset.animate==='on' && Number(engine.dataset.selected)===i;
+      },index);
+      check(await stageList.getByRole('button').nth(index).getAttribute('aria-pressed')==='true','Journey scroll stage '+index);
+    };
+    for (const index of [0,1,2,3,4,2]) await scrollJourney((index+.5)/5,index);
+    await stageList.getByRole('button',{name:'Revenue',exact:true}).press('Enter');
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    check(await engine.getAttribute('data-selected')==='4','Manual choice must hold at rest');
+    await scrollJourney(.52,2);
+    await scrollJourney(.1,0);
+    check(await playback.count()===0 && await engine.getByRole('button').count()===5,'Journey playback controls appeared after scrolling');
+    await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
     await page.waitForFunction(()=>document.querySelector('[data-growth-engine]').dataset.animate==='off');
     await page.emulateMedia({reducedMotion:'reduce'});
+    await engine.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('[data-growth-engine]').dataset.animate==='off');
     check(await page.locator('[data-hero-stone="hero"] [data-vein]').first().evaluate(el=>getComputedStyle(el).animationName==='none'),'Reduced motion ignored');
-    report.interactions.push('Pause persistence, resume, offscreen suspension and system reduced motion');
+    await stageList.getByRole('button',{name:'Experience',exact:true}).press('Enter');
+    await page.evaluate(()=>scrollBy({top:100,behavior:'instant'}));
+    check(await engine.getAttribute('data-selected')==='2','Reduced motion must keep the manual stage after scrolling');
+    report.interactions.push('Reversible journey scroll, manual selection, offscreen suspension and reduced motion without playback controls');
 
     await page.setViewportSize({width:390,height:844}); await ready(page);
     await checkDisclosures(page, 390);

@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { connectionFrames, connectionPort, JOURNEY_MOTION, type JourneyPoint } from "@/lib/journey-motion";
+import { connectionPort, JOURNEY_MOTION, type JourneyPoint } from "@/lib/journey-motion";
 import { useMotionPreference } from "@/lib/motion-preferences";
-import { ArrowIcon, Icon } from "./Icons";
+import { ArrowIcon } from "./Icons";
 import styles from "./GrowthEngine.module.css";
 
 const stages = [
@@ -23,17 +23,13 @@ function StageIcon({ name }: { name: IconName }) {
     {name === "revenue" && <><path data-glyph-part="trend" d="M3 17 9 11l4 3 8-10m-6 0h6v6"/><path d="M3 21h18"/></>}
   </svg>;
 }
-const { dwell: READ_MS, transfer: TRANSFER_MS, slide: SLIDE_MS, settle: SETTLE_MS } = JOURNEY_MOTION;
+const { slide: SLIDE_MS, settle: SETTLE_MS } = JOURNEY_MOTION;
 export function GrowthEngine() {
   const id = useId();
   const figure = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
-  const pulse = useRef<SVGGElement>(null);
-  const marker = useRef<SVGGElement>(null);
-  const markerShape = useRef<SVGGElement>(null);
   const settledIcon = useRef(0);
   const receiver = useRef<SVGRectElement>(null);
-  const drop = useRef<SVGEllipseElement>(null);
   const detail = useRef<HTMLDivElement>(null);
   const slides = useRef<(HTMLDivElement | null)[]>([]);
   const prior = useRef(0);
@@ -45,13 +41,10 @@ export function GrowthEngine() {
   const [selected, setSelected] = useState(0);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [travelling, setTravelling] = useState(false);
+  const manualY = useRef<number | null>(null);
+  const travelling = receiving !== null;
   const { enabled } = useMotionPreference();
   const sceneEnabled = enabled && inView && pageVisible;
-  const auto = sceneEnabled && playing && !hovered && !focused;
   const vertical = points.length > 1 && Math.abs(points[1].y-points[0].y) > Math.abs(points[1].x-points[0].x);
   const dock = points[selected] ? connectionPort(points[selected], vertical) : null;
   useEffect(() => {
@@ -78,62 +71,86 @@ export function GrowthEngine() {
     visibility(); document.addEventListener('visibilitychange', visibility);
     return () => { observer.disconnect(); resize.disconnect(); document.removeEventListener('visibilitychange', visibility); };
   }, []);
+  // Native scrolling is the only timeline. Keep the marker tied to the page,
+  // including when the visitor reverses direction or skips several stages.
   useEffect(() => {
-    if (!auto || points.length !== stages.length || !pulse.current?.animate) {
-      setTravelling(false); setReceiving(null); return;
+    const engine = figure.current, track = rail.current;
+    const section = engine?.closest<HTMLElement>("#journey");
+    const frame = section?.firstElementChild;
+    if (!sceneEnabled || !engine || !track || !section || !(frame instanceof HTMLElement) || points.length !== stages.length) {
+      setReceiving(null);
+      return;
     }
-    let cancelled = false;
-    const animations: Animation[] = [];
-    const timer = window.setTimeout(() => {
-      const next = (selected + 1) % stages.length;
-      const from = points[selected], to = points[next];
-      const vx = to.x - from.x, vy = to.y - from.y;
-      const distance = Math.max(1, Math.hypot(vx, vy));
-      const angle = vertical ? 90 : 0;
-      const duration = next === 0 ? JOURNEY_MOTION.returnTransfer : TRANSFER_MS;
-      setReceiving(next); setTravelling(true);
-      const surface = receiver.current;
-      if (surface) {
-        surface.setAttribute("x", String(to.x - to.size / 2));
-        surface.setAttribute("y", String(to.y - to.size / 2));
-        surface.setAttribute("width", String(to.size));
-        surface.setAttribute("height", String(to.size));
-        surface.setAttribute("rx", String(to.size < 54 ? 18 : 20));
+    let raf = 0;
+    let lastStage = -1;
+    let lastTarget: number | null | undefined;
+    const clamp = (value: number) => Math.max(0, Math.min(1, value));
+    const render = () => {
+      raf = 0;
+      if (manualY.current !== null && Math.abs(window.scrollY - manualY.current) < 3) return;
+      if (detail.current?.contains(document.activeElement)) return;
+      if (manualY.current !== null) {
+        lastStage = -1;
+        lastTarget = null;
+        manualY.current = null;
       }
-      const frames = connectionFrames(from, to, vertical, next === 0);
-      const options = { duration, easing: "linear", fill: "both" as FillMode };
-      const animation = pulse.current!.animate(frames, { ...options, id: "wd-journey-pulse" });
-      animations.push(animation);
-      // A crisp companion core is outside the goo filter and above icon surfaces.
-      // It remains visible at the input port during the dwell, hover and pause.
-      if (marker.current) animations.push(marker.current.animate(frames, { ...options, id: "wd-connection-core" }));
-      const shapeFrames = [
-        { transform: `rotate(${angle}deg) scale(.72)`, offset: 0 },
-        { transform: `rotate(${angle}deg) scale(1.08,1)`, offset: .2 },
-        { transform: `rotate(${angle}deg) scale(1.08,1)`, offset: .65 },
-        { transform: `rotate(${angle}deg) scale(1.48,.85)`, offset: .87 },
-        { transform: `rotate(${angle}deg) scale(.82)`, offset: 1 },
-      ];
-      if (drop.current) animations.push(drop.current.animate(shapeFrames, { ...options, id: "wd-liquid-stretch" }));
-      if (markerShape.current) animations.push(markerShape.current.animate(shapeFrames, { ...options, id: "wd-connection-stretch" }));
-      if (surface) animations.push(surface.animate([
-        { opacity: 0, offset: 0 }, { opacity: 0, offset: .55 },
-        { opacity: .85, offset: .78 }, { opacity: 1, offset: 1 },
-      ], { ...options, id: "wd-liquid-merge" }));
-      const target = buttons.current[next]?.querySelector<HTMLElement>("[data-stage-icon]");
-      if (target) animations.push(target.animate([
-        { transform: "none", offset: 0 }, { transform: "none", offset: .6 },
-        { transform: `translate(${-vx / distance * 5}px,${-vy / distance * 5}px) scale(1.065)`, offset: .86 },
-        { transform: "scale(1.045)", offset: 1 },
-      ], { ...options, id: "wd-icon-attraction" }));
-      animation.finished.then(() => {
-        if (cancelled) return;
-        // Description activation is gated by real arrival, not a parallel timer.
-        setTravelling(false); setReceiving(null); setSelected(next);
-      }).catch(() => { /* Interruption retains the last completed stage. */ });
-    }, READ_MS);
-    return () => { cancelled = true; window.clearTimeout(timer); animations.forEach(animation => animation.cancel()); };
-  }, [auto, selected, points, vertical]);
+      const travel = section.offsetHeight - frame.offsetHeight;
+      const fixed = travel > 0 && getComputedStyle(frame).position === "sticky";
+      const box = engine.getBoundingClientRect();
+      const progress = clamp(fixed
+        ? -section.getBoundingClientRect().top / travel
+        : (innerHeight * .8 - box.top) / (innerHeight * .6 + box.height * .5));
+      // Five equal reading intervals, separated by short, reversible transfers.
+      const stage = Math.min(stages.length - 1, Math.floor(progress * stages.length));
+      const position = progress * stages.length - .5;
+      const left = Math.max(0, Math.min(stages.length - 2, Math.floor(position)));
+      const raw = clamp((position - left - .28) / .44);
+      const blend = raw * raw * (3 - 2 * raw);
+      const target = raw > 0 && raw < 1 ? left + 1 : null;
+      if (stage !== lastStage) {
+        lastStage = stage;
+        setSelected(stage);
+      }
+      if (target !== lastTarget) {
+        lastTarget = target;
+        setReceiving(target);
+      }
+      const a = connectionPort(points[left], vertical);
+      const b = connectionPort(points[left + 1], vertical);
+      const x = a.x + (b.x - a.x) * blend;
+      const y = a.y + (b.y - a.y) * blend;
+      const stretch = 4 * blend * (1 - blend);
+      const markerPosition = `translate(${x}px,${y}px)`;
+      const markerForm = `rotate(${vertical ? 90 : 0}deg) scale(${.72 + .7 * stretch},${.72 + .13 * stretch})`;
+      track.style.setProperty("--marker-position", markerPosition);
+      track.style.setProperty("--marker-form", markerForm);
+      const surface = receiver.current;
+      if (surface && target !== null) {
+        const point = points[target];
+        surface.setAttribute("x", String(point.x - point.size / 2));
+        surface.setAttribute("y", String(point.y - point.size / 2));
+        surface.setAttribute("width", String(point.size));
+        surface.setAttribute("height", String(point.size));
+        surface.setAttribute("rx", String(point.size / 2));
+        surface.style.opacity = String(clamp((blend - .45) / .45));
+      }
+    };
+    const update = () => { if (!raf) raf = requestAnimationFrame(render); };
+    const observer = new ResizeObserver(update);
+    observer.observe(section);
+    observer.observe(frame);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      track.style.removeProperty("--marker-position");
+      track.style.removeProperty("--marker-form");
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [sceneEnabled, points, vertical]);
 
   useLayoutEffect(() => {
     const changed = settledIcon.current !== selected;
@@ -149,10 +166,6 @@ export function GrowthEngine() {
       { transform: "none", offset: 1 },
     ], { duration: SETTLE_MS, easing: "cubic-bezier(.22,.7,.3,1)", id: "wd-icon-settle" });
     animations.push(settle);
-    if (markerShape.current) animations.push(markerShape.current.animate([
-      { transform: "scale(.82)" }, { transform: "scale(.56)", offset: .35 },
-      { transform: "scale(.76)", offset: .7 }, { transform: "scale(.72)" },
-    ], { duration: SETTLE_MS, easing: "ease-out", id: "wd-connection-settle" }));
     const glyph = target.querySelector<SVGSVGElement>("[data-icon-glyph]");
     if (glyph) animations.push(glyph.animate([
       { transform: "scale(.91)" }, { transform: "scale(1.035)", offset: .6 }, { transform: "none" },
@@ -191,19 +204,26 @@ export function GrowthEngine() {
     outgoing.dataset.exiting = "true";
     if (detail.current) detail.current.dataset.sliderState = "moving";
     const options = { duration: SLIDE_MS, easing: "cubic-bezier(.65,0,.35,1)", fill: "both" as FillMode };
+    const direction = selected > previous ? 1 : -1;
     const exit = outgoing.animate([
       { transform: "translateX(0)", opacity: 1 },
-      { transform: "translateX(-104%)", opacity: .25 },
+      { transform: `translateX(${-104 * direction}%)`, opacity: .25 },
     ], { ...options, id: "wd-description-exit" });
     const enter = incoming.animate([
-      { transform: "translateX(104%)", opacity: .25 },
+      { transform: `translateX(${104 * direction}%)`, opacity: .25 },
       { transform: "translateX(0)", opacity: 1 },
     ], { ...options, id: "wd-description-enter" });
     slideAnimations.current = [exit, enter];
     Promise.all([exit.finished, enter.finished]).then(() => { if (!cancelled) clear(); }).catch(() => {});
     return () => { cancelled = true; clear(); };
   }, [selected, sceneEnabled]);
-  function choose(index: number) { setPlaying(false); setTravelling(false); setSelected(index); }
+  function choose(index: number) {
+    manualY.current = window.scrollY;
+    setReceiving(null);
+    setSelected(index);
+    rail.current?.style.removeProperty("--marker-position");
+    rail.current?.style.removeProperty("--marker-form");
+  }
   function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
     if (event.key==='ArrowRight'||event.key==='ArrowDown') next=(index+1)%stages.length;
@@ -211,13 +231,17 @@ export function GrowthEngine() {
     else if(event.key==='Home') next=0;
     else if(event.key==='End') next=stages.length-1;
     else return;
-    event.preventDefault(); choose(next); buttons.current[next]?.focus();
+    event.preventDefault(); choose(next); buttons.current[next]?.focus({preventScroll:true});
   }
   const start = points[0], end = points[points.length-1];
   const path = start && end ? `M ${start.x} ${start.y} L ${end.x} ${end.y}` : '';
-  return <figure ref={figure} className={styles.engine} aria-label="WD growth system overview" data-growth-engine data-transfer-ms={TRANSFER_MS} data-dwell-ms={READ_MS} data-settle-ms={SETTLE_MS} data-selected={selected} data-phase={travelling?'travelling':auto?'reading':'paused'} data-animate={sceneEnabled?'on':'off'} onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={event=>{if(!(event.target as HTMLElement).closest('[data-journey-control]'))setFocused(true); if(detail.current?.contains(event.target as Node)){slideAnimations.current.forEach(animation=>animation.finish());}}} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}>
-    <div className={styles.top}><strong>Sample journey</strong><button data-journey-control type="button" className={styles.play} aria-label={playing?'Pause journey':'Play journey'} onClick={()=>{setFocused(false);setPlaying(value=>!value);}}><span>{playing?'Pause journey':'Play journey'}</span><Icon name={playing?'pause':'play'}/></button></div>
-    
+  return <figure ref={figure} className={styles.engine} aria-label="WD growth system overview"
+    data-growth-engine data-selected={selected} data-phase={travelling ? 'travelling' : 'reading'}
+    data-animate={sceneEnabled ? 'on' : 'off'} onFocusCapture={event=>{
+      if (detail.current?.contains(event.target as Node)) slideAnimations.current.forEach(animation=>animation.finish());
+    }}>
+    <div className={styles.top}><strong>Sample journey</strong><span aria-hidden="true">0{selected + 1} / 05</span></div>
+
     <div ref={rail} className={styles.rail}>
       <svg className={styles.connections} aria-hidden="true" focusable="false"><path d={path}/></svg>
       <svg className={styles.liquid} aria-hidden="true" focusable="false" data-liquid-layer data-active={travelling}>
@@ -227,12 +251,12 @@ export function GrowthEngine() {
         </filter></defs>
         <g filter={`url(#${filterId})`}>
           <rect ref={receiver} className={styles.receiver}/>
-          <g ref={pulse} className={styles.pulse} style={dock ? {transform:`translate(${dock.x}px,${dock.y}px)`}:undefined}><ellipse ref={drop} rx="11" ry="9" className={styles.drop}/></g>
+          <g className={styles.pulse} style={dock ? {transform:`var(--marker-position, translate(${dock.x}px,${dock.y}px))`}:undefined}><ellipse rx="11" ry="9" className={styles.drop}/></g>
         </g>
       </svg>
       <svg className={styles.signal} aria-hidden="true" focusable="false" data-connection-signal data-ready={!!dock}>
-        <g ref={marker} data-connection-marker className={styles.marker} style={dock ? {transform:`translate(${dock.x}px,${dock.y}px)`}:undefined}>
-          <g ref={markerShape} className={styles.markerShape} data-connection-shape>
+        <g data-connection-marker className={styles.marker} style={dock ? {transform:`var(--marker-position, translate(${dock.x}px,${dock.y}px))`}:undefined}>
+          <g className={styles.markerShape} data-connection-shape>
             <circle r="11" className={styles.markerHalo}/><circle r="8" className={styles.markerCore}/>
             <circle cx="-2" cy="-2.4" r="1.7" className={styles.markerShine}/>
           </g>
@@ -242,7 +266,7 @@ export function GrowthEngine() {
         {stages.map((item,index)=><li key={item.title} className={styles.stage}><button ref={element=>{buttons.current[index]=element;}} type="button" id={`${id}-stage-${index}`} aria-pressed={selected===index} aria-controls={`${id}-detail`} className={styles.stageButton} onClick={()=>choose(index)} onKeyDown={event=>onKey(event,index)}><span data-stage-icon data-receiving={receiving===index} className={styles.number}><StageIcon name={item.icon}/></span><span className={styles.stageTitle}>{item.title}</span></button></li>)}
       </ol>
     </div>
-    <div ref={detail} className={styles.detail} id={`${id}-detail`} role="region" aria-labelledby={`${id}-stage-${selected}`} aria-live={auto?'off':'polite'} aria-atomic="true" data-journey-detail>
+    <div ref={detail} className={styles.detail} id={`${id}-detail`} role="region" aria-labelledby={`${id}-stage-${selected}`} aria-live={sceneEnabled?'off':'polite'} aria-atomic="true" data-journey-detail>
       <div className={styles.detailViewport}><div className={styles.detailStack}>{stages.map((item,index)=><div key={item.title} ref={element=>{slides.current[index]=element;}} className={styles.detailSlide} data-current={index===selected} aria-hidden={index!==selected} inert={index!==selected}>
         <span className={styles.detailIcon}><StageIcon name={item.icon}/></span>
         <div><p className={styles.detailIndex}>0{index+1} / {item.title}</p><p className={styles.detailHeading}>{item.heading}</p><p className={styles.detailCopy}>{item.copy}</p>
