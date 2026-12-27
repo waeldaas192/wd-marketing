@@ -8,6 +8,7 @@ import { LibraryIcon } from "@/components/ui/LibraryIcon";
 import { playStoneStory } from "./stoneStory";
 import "./signature.css";
 import "./stoneStory.css";
+import "./ribbon.css";
 
 function Arrow() {
   return <svg className="sg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>;
@@ -15,45 +16,83 @@ function Arrow() {
 function Mark() {
   return <svg className="sg-icon" aria-hidden="true" viewBox="0 0 20 14"><path strokeWidth="3.2" d="m2 2 5 10M9 5l3.5 7M13 2l5 10"/></svg>;
 }
-function SilkLayer({front=false}:{front?: boolean}) {
-  const layer=front?"front":"back";
-  return <div aria-hidden="true" data-hero-stone="hero" className={front?"sg-art sg-front":"sg-art sg-back"}>
-    <picture data-vein="">
-      <img src={`/images/signature/silk-fold-wide-${layer}.webp`} width="2160" height="1350" alt="" fetchPriority="high"/>
-    </picture>
-  </div>;
-}
+const sceneWork = [
+  { key: "stone", title: ["Stone Pro", "Worktops"], subtitle: "Web design & product catalogue", link: "/work/stone-pro-worktops" },
+  { key: "exp", title: ["EXP Auto", "Parts"], subtitle: "E-commerce & parts search", link: "/work/exp-auto-parts" }
+];
 
 export function SignatureHero() {
   const {paused,enabled,reduced}=useMotionPreference();
-  const host=useRef<HTMLDivElement>(null);
+  const track=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    const section=host.current;
-    if(!section||!enabled)return;
+    const node=track.current;
+    if(!node || !enabled) return;
+    const media=window.matchMedia("(min-height: 480px) and (forced-colors: none)");
     let dispose:(()=>void)|undefined;
-    let stopped=false;
-    import("./silk").then(({animateSilk})=>{
-      if(!stopped) dispose=animateSilk(section);
-    }).catch(()=>{/* Static responsive layers stay visible if graphics are unavailable. */});
-    return ()=>{stopped=true;dispose?.()};
+    let unmounted=false;
+    function sync() {
+      if(!media.matches){dispose?.();dispose=undefined;return;}
+      import("./ribbon").then(({mountRibbon})=>{
+        if(!unmounted && media.matches && node && !dispose) dispose=mountRibbon(node);
+      }).catch(()=>{ /* The initial artwork and direct links work without WebGL. */ });
+    }
+    sync();
+    media.addEventListener("change",sync);
+    return ()=>{unmounted=true;media.removeEventListener("change",sync);dispose?.()};
   },[enabled]);
-  return <section className="sg-hero" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
-    <div ref={host} className="sg-sculpture" aria-hidden="true">
-      <SilkLayer/><SilkLayer front/>
-    </div>
-    <div className="sg-mast">
-      <div>
-        <div className="sg-kicker sg-heroKicker"><span/>Web design, SEO &amp; paid ads agency in London</div>
-        <h1 id="home-title" className="sg-headline" data-display>
-          <span>Be the one</span>{" "}<span>they call<em>.</em></span>
-        </h1>
-      </div>
-      <div className="sg-lead">
-        <p>Web design, SEO and paid advertising for UK service businesses, led by <span>Wael Al-Daas.</span></p>
-        <div className="sg-heroActions">
-          <Link className="sg-cta" href="/contact">Get a quote <i><Arrow/></i></Link>
-          <a className="sg-textLink" href="#work"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
+
+  return <section className="sg-hero wd-opening" data-cta-position="hero" data-home-hero aria-labelledby="home-title">
+    <div ref={track} className="wd-track" data-ribbon="" data-chapter="0">
+      <div className="wd-frame">
+        <div className="wd-visual" data-hero-stone="hero" aria-hidden="true">
+          <picture data-vein="">
+            <source media="(max-aspect-ratio: 103/100)" srcSet="/wd-scene-v1/mobile-intro.webp"/>
+            <img src="/wd-scene-v1/desktop-intro.webp" width="1440" height="810" fetchPriority="high" alt=""/>
+          </picture>
+          <canvas />
         </div>
+        <div className="sg-mast wd-intro" data-part="0">
+          <div className="wd-title">
+            <div className="sg-kicker sg-heroKicker"><span/><b>London, UK</b><i>Web design, SEO &amp; paid ads agency in London</i></div>
+            <h1 id="home-title" className="sg-headline" data-display>
+              <span>Be the one</span>{" "}<span>they call<em>.</em></span>
+            </h1>
+          </div>
+          <div className="sg-lead">
+            <p>Web design, SEO and paid ads<br className="wd-break"/> for UK service businesses.</p>
+            <div className="sg-heroActions">
+              <Link className="sg-cta" href="/contact">Get a quote <i><Arrow/></i></Link>
+              <a className="sg-textLink" href="#work" data-seek="9.4"><span>Explore our work</span><i className="sg-down"><Arrow/></i></a>
+            </div>
+          </div>
+        </div>
+        <div className="wd-other wd-mini" data-part="123">
+          <a href="#home-title" data-seek="0" aria-label="WD Marketing home"><img width="720" height="356" alt="" src="/images/brand/wd-marketing-ribbon-mark.png"/>WD Marketing</a>
+          <Link className="wd-action" href="/contact">Get a quote <Arrow/></Link>
+        </div>
+        {sceneWork.map((item,i)=><div key={item.key} className="wd-other wd-case" data-part={i+1}>
+          <div className="wd-label">Selected work &nbsp;/&nbsp; 0{i+1}</div>
+          <h2 data-display><span>{item.title[0]}</span>{" "}<span>{item.title[1]}</span></h2>
+          <p>{item.subtitle}</p>
+          <Link className="wd-action wd-view" aria-label={"View project — "+item.title.join(" ")} href={item.link}>View project <Arrow/></Link>
+          {i===0 ? <a href="#work" className="wd-next" data-seek="15.45">↓ &nbsp; Explore our work</a> :
+          <a href="#work" className="wd-next">↓ &nbsp; All projects</a>}
+        </div>)}
+        <div className="wd-other wd-finale" data-part="3">
+          <div className="wd-label">Contact</div>
+          <h2 data-display><span>Let’s talk<em>.</em></span></h2>
+          <a className="wd-email" href="mailto:hello@wdmarketing.co.uk">hello@wdmarketing.co.uk</a>
+          <Link className="wd-action" href="/contact">Start a project <Arrow/></Link>
+          <a className="wd-next" href="#home-title" data-seek="0">↑ &nbsp; Back to top</a>
+        </div>
+        <button className="wd-other wd-play" data-play="off" type="button" aria-label="Play showreel">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M5 3L17 10L5 17Z"/><path d="M4 3H8V17H4ZM12 3H16V17H12Z"/>
+          </svg>
+        </button>
+        <a className="wd-other wd-counter" href="#work" aria-label="Skip to all projects">
+          <span aria-hidden="true"/><i aria-hidden="true"/>04
+        </a>
       </div>
     </div>
     <div className="sg-controls">
