@@ -713,7 +713,11 @@ export function mountRibbon(root){
  function updatePage(){
    let i=0;
    while(i<landmarks.length-2&&scrollY>landmarks[i+1])i++;
-   const progress=i+sat((scrollY-landmarks[i])/(landmarks[i+1]-landmarks[i]));
+   // Finish the final wipe as the work index enters, including when it expands.
+   const distance=landmarks[i+1]-landmarks[i];
+   const progress=i===0
+     ? sat((scrollY-landmarks[0])/min(height,distance))
+     : i+sat((scrollY-landmarks[i])/distance);
    if(progress!==0||previousTail!==0||dirty){
      for(const row of rows){
        const offset=scrollY+height-row.y;

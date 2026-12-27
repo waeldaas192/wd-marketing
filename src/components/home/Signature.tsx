@@ -186,7 +186,15 @@ function StoneFeature({ open }: { open: (e: MouseEvent) => void }) {
       <div className="sg-chapters" role="group" aria-label="Stone Pro project views" data-ready={hydrated}>
         {stoneSteps.map(([label], i) => (
           <button key={label} type="button" aria-pressed={chapter === i} aria-describedby={"stone-view-" + i}
-            onClick={() => player.current ? player.current.go(i) : select(i)}>
+            onClick={(event) => {
+              // Keyboard focus can scroll a button out from under the mobile
+              // action bar. Finish that move before recording the manual step.
+              if (event.detail === 0) {
+                event.currentTarget.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+              }
+              if (player.current) player.current.go(i);
+              else select(i);
+            }}>
             <span aria-hidden="true">0{i + 1}</span>{label}
           </button>
         ))}

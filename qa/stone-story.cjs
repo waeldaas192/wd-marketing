@@ -34,7 +34,15 @@ module.exports = async function checkStoneStory(browser, {ready, check, out, rep
       const settled = p => page.waitForFunction(value => {
         const v = document.querySelector('.sg-story').style.getPropertyValue('--shot');
         return v && Math.abs(Number(v)-value)<.012;
-      }, p);
+      }, p).catch(async error => {
+        const status = await card.evaluate(el => ({
+          shot:el.style.getPropertyValue('--shot'), step:el.dataset.step, y:scrollY,
+          top:el.getBoundingClientRect().top, focus:document.activeElement?.innerText?.slice(0,60),
+          visible:el.checkVisibility(), open:el.closest('details')?.open
+        }));
+        await page.screenshot({path:path.join(out,'stone-focus-'+width+'.jpg')});
+        throw new Error('Stone view '+p+' at '+width+' '+JSON.stringify(status)+' '+error.message);
+      });
       await card.locator('.sg-chapters[data-ready="true"]').waitFor();
       await shot.waitFor();
       await card.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(img=>img.decode())));
