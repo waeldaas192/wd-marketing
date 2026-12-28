@@ -343,6 +343,7 @@ export function SignatureClose(){
     <span className="wd-sign-off">London, UK</span>
     <h2 id="sg-talk" data-display data-reveal=""><span>Let’s talk.</span></h2>
     <p>Which jobs would you like more of?</p>
+    <div className="wd-sign-slot" aria-hidden="true"/>
     <a className="wd-direct" href="mailto:hello@wdmarketing.co.uk">hello@wdmarketing.co.uk</a>
     <button type="button" aria-haspopup="dialog" aria-describedby="enquiry-next" className="sg-cta" onClick={()=>{setPosition("closing");setService("help");dialog.current?.showModal()}}>Start a project <i><Arrow/></i></button>
     <small id="enquiry-next">Choose a service and send a short brief. Wael replies directly.</small>

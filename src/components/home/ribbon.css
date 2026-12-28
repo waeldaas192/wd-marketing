@@ -11,7 +11,7 @@
 @media(max-aspect-ratio:103/100),(max-width:1100px){.wd-visual picture{display:none}}
 [data-home-page]{position:relative;isolation:isolate;--scene-window:calc(100svh - var(--wd-actions-space,0px))}
 [data-home-page] .wd-opening{background:transparent}
-.wd-index>details>summary,.wd-sign-off{display:none}
+.wd-index>details>summary,.wd-sign-off,.wd-sign-slot{display:none}
 .wd-direct{display:inline-block;font-weight:500;min-height:44px;padding-block:10px;text-decoration:underline;text-underline-offset:5px}
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (min-height:480px) {
   html:not([data-motion=paused]) .wd-opening{padding:0}
@@ -396,6 +396,15 @@ html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project {
   padding:clamp(28px,5svh,64px) var(--page-inset) calc(var(--wd-actions-space,0px) + 5svh);
   text-align:center;align-content:center;
 }
+html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>.wd-sign-slot {
+  display:block;grid-row:4;place-self:stretch;pointer-events:none;
+}
+/* The still must travel with the same grid row as the live mark. */
+html[data-wd-scroll] .wd-visual[data-layout=portrait][data-render=still]~#start-a-project>.wd-sign-slot {
+  background:url("/wd-scene-v1/mobile-contact.webp") center 56.5% / min(91vw,calc(var(--scene-window) * .53)) auto no-repeat;
+  mask-image:linear-gradient(transparent,#000 10% 90%,transparent),linear-gradient(to right,transparent,#000 5% 95%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
 html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>.wd-sign-off {margin-bottom:clamp(12px,1.85svh,26px)}
 html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>#sg-talk {font-size:clamp(3.25rem,min(18.7vw,11svh),8rem);margin:0}
 html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>p {margin:clamp(10px,1.6svh,24px) 0 0;font-size:clamp(1.06rem,4.6vw,1.55rem)}
@@ -423,6 +432,11 @@ html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>#
   /* Only draw behind the transparent dock. Outside the projects, the opaque
      contact bar closes the bottom of the scene and needs no canvas beneath it. */
   html[data-wd-scroll][data-wd-project] [data-home-page]>.wd-visual {height:var(--screen-height)}
+  /* The dock stays transparent during the last project. Keep the incoming
+     disclosure beneath it out of both paint and hit testing. */
+  html[data-wd-project] .wd-index {
+    clip-path:inset(0 0 max(0px,calc(100% - var(--work-visible,0px))) 0);
+  }
   html[data-wd-scroll] .wd-visual[data-layout=portrait][data-still=project] picture {
     top:min(55.8%,calc(var(--scene-window)*.648));width:min(87.8%,calc(var(--scene-window)*.51));
   }
