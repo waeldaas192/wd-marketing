@@ -104,6 +104,8 @@ void main(){
     norm=normalize(vec3(-.7*cos(a+.8)+.21*sin(a)*sin(b),-1.6*sin(b)-.27*cos(a),1.));
   }
   gl_Position=vec4(wp.x*(2.*viewport.y/viewport.x)*viewport.z,wp.y*(2.*viewport.z),-1.00020002*wp.z-.020002,-wp.z);
+  // Shift the closing mark in screen space so scrolling never changes its perspective.
+  if(mode==0)gl_Position.y+=param.x*gl_Position.w;
 }
 `,
 "scene.frag": `#version 300 es
@@ -331,7 +333,7 @@ const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],Scale=(x,y=x,z=x)=>[x,0,0,0,0
 const Rx=a=>[1,0,0,0,0,cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1];
 const Ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1];
 const Rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
-function frame(g,W,H,t,tail=0,usable=1){
+function frame(g,W,H,t,tail=0,usable=1,slot=null){
  // Project onto the entire surface, keeping the mark and devices inside the UI above the dock.
  const ar=W/H, contentAR=ar/usable, docked=usable<1;
  const mobile=docked||ar<1.03;
@@ -504,8 +506,8 @@ function frame(g,W,H,t,tail=0,usable=1){
  }
  function studio(){
    const light=S(2.03,2.71,tail),sign=S(6.1,6.91,tail),exit=S(7.04,8.04,tail);
-   const x=mobile?.5:.71,y=mobile?.48*usable:.49;
-   const w=mobile?min(.78,.44/contentAR):min(.43,.86/ar);
+   const x=mobile ? .5 : .71,y=slot ? slot.y : mobile ? .48*usable : .49;
+   const w=slot ? min(.78,1.45*slot.h/ar) : mobile ? min(.78,.44/contentAR) : min(.43,.86/ar);
    const distance=7.2*f/(w*ar);
    colour(1,[.074,.048,.079]);
    shadow(.80,.61,1.8,2.1,.75,[.33,.039,.165]);
@@ -520,9 +522,10 @@ function frame(g,W,H,t,tail=0,usable=1){
    flat(1,'stone',full,[light*(.897+.103*sign),0,0,0],[x,y+.312*w*ar,w*.52,.055]);
    if(light&&!sign)colour(light*(1-S(5.8,6.15,tail))*.69,cream);
    if(tail>6.1){
-     const model=M(at(x+(1-sign)*.38,y+(1-sign)*.56-.24*exit,distance*(1+.45*(1-sign)+.16*exit)),
+     const modelY=slot ? .5 : y+(1-sign)*.56-.24*exit;
+     const model=M(at(x+(1-sign)*(slot ? .10 : .38),modelY,distance*(1+.45*(1-sign)+.16*exit)),
        Rz(-.31+.364*sign-.21*exit),Ry(1.27-1.45*sign-.76*exit),Rx(.19*sign+.2*exit));
-     draw(0,'mark','stone',model);
+     draw(0,'mark','stone',model,[slot?1-2*y:0,0,0,0]);
    }
  }
  // Tail progress uses actual section positions, so disclosures can grow.
@@ -656,12 +659,16 @@ async function makeRenderer(canvas,signal,redraw){
    }
    for(const tex of Object.values(textures))gl.deleteTexture(tex);
    gl.deleteProgram(layer.p);gl.deleteProgram(solid.p);
- },render(t,tail,usable){
+ },render(t,tail,view,slot){
    const required=t<16.7||tail>.235?[]:t<22.45?['bunFacade','bunPhone','bunSite']:t<28.3?['ckRoom','ckBoard','ckPhone']:[sites[min(9,Math.floor((t-28.3)/3.3))],'marbleRoom','polishRoom'];
    if(required.some(k=>!textures[k]))return false;
+   // A buffer resize clears WebGL. Commit it only with a frame ready to draw,
+   // never in a resize observer between two paints.
+   if(canvas.width!==view.rw)canvas.width=view.rw;
+   if(canvas.height!==view.rh)canvas.height=view.rh;
    gl.viewport(0,0,canvas.width,canvas.height);gl.depthMask(true);depth=undefined;current=null;
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   frame(g,canvas.width,canvas.height,t,tail,usable);return true;
+   frame(g,view.w,view.h,t,tail,view.usable,slot);return true;
  }}
 }
 
@@ -674,11 +681,13 @@ export function mountRibbon(root){
  const parts=[...stage.querySelectorAll('[data-part]')],counter=stage.querySelector('.wd-counter span');
  const sections=['#services','#industries','#journey','#about','#faq','[data-guides]','#start-a-project','footer[data-studio-footer]'].map(id=>document.querySelector(id));
  const journey=sections[2],group=journey.firstElementChild;
+ const signSlot=sections[6].querySelector('.wd-sign-slot');
  const animated=[...sections,...page.querySelectorAll('.sg-row,#industries nav a,#faq details,[data-guides] a')];
  const abort=new AbortController(),{signal}=abort;
  const listen=(node,name,fn)=>node.addEventListener(name,fn,{signal,passive:true});
  let renderer,previous=0,job=0,dirty=true,budget=1860000,slow=0;
- let t=0,target=0,range=1,top=0,height=1,usable=1,landmarks=[],rows=[],previousTail=-1;
+ let t=0,target=0,range=1,top=0,height=1,landmarks=[],rows=[],previousTail=-1;
+ let view,slotTop=0,slotHeight=0;
  const request=()=>{if(!signal.aborted&&!document.hidden&&!job)job=requestAnimationFrame(paint)};
  const repaint=()=>{dirty=true;request()};
  const origin=node=>{
@@ -691,12 +700,13 @@ export function mountRibbon(root){
    request();
  }
  function sizeSurface(w,h){
-   // Browser chrome can resize the visual without changing the distance through the reel.
-   const fullHeight=visual.clientHeight||h;
-   usable=h/fullHeight;
-   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*fullHeight)),2160/max(w,fullHeight));
-   const rw=max(1,Math.round(w*scale)),rh=max(1,Math.round(fullHeight*scale));
-   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;dirty=true}
+   // Project using the live CSS size, but keep the same pixel grid while Safari's
+   // toolbar changes height. The original GPU budget still caps the allocation.
+   const visible=visual.clientHeight||h;
+   const raster=w<=760?max(visible,min(window.screen.height,2.6*w)):visible;
+   const scale=min(devicePixelRatio||1,Math.sqrt(budget/(w*raster)),2160/max(w,raster));
+   view={w,h:visible,usable:h/visible,rw:max(1,Math.round(w*scale)),rh:max(1,Math.round(raster*scale))};
+   dirty=true;
  }
  function measure(){
    const w=stage.clientWidth,h=stage.clientHeight;
@@ -710,6 +720,8 @@ export function mountRibbon(root){
    top=origin(root);range=max(1,root.offsetHeight-h);
    sizeSurface(w,h);
    visual.dataset.layout=root.dataset.layout=w/h<1.03?'portrait':'wide';
+   slotHeight=signSlot.offsetHeight;
+   slotTop=slotHeight?origin(signSlot):0;
    landmarks=[top+range];
    for(const el of sections){
      const centre=origin(el)+(el.offsetHeight-h)*.5;
@@ -740,7 +752,8 @@ export function mountRibbon(root){
  }
  function useStill(chapter,tail,phase){
    const prefix=visual.dataset.layout==='portrait'?'mobile':'desktop';
-   const scene=tail>.23?(tail>6.42?'contact':tail<2.37?'dark':'paper'):chapter;
+   // The mobile fallback mark belongs to the document, not the fixed background.
+   const scene=tail>.23?(tail>6.42&&!slotHeight?'contact':tail<2.37?'dark':'paper'):chapter;
    const key=prefix+'-'+scene;
    if(still.dataset.key!==key){
      still.dataset.key=key;
@@ -771,15 +784,16 @@ export function mountRibbon(root){
    const chapter=t<5.65?0:t<10.84?1:t<16.7?2:t<22.45?3:t<28.3?4:min(14,5+Math.floor((t-28.3)/3.3));
    const start=[0,5.65,10.84,16.7,22.45][chapter]??(28.3+(chapter-5)*3.3);
    const phase=sat((t-start)/(chapter>=5?3.3:5.75));
-   const inProject=chapter>0&&tail<.12;
-   if(inProject!==(doc.dataset.wdProject!==undefined)){
-     if(inProject)doc.dataset.wdProject='';
-     else delete doc.dataset.wdProject;
+   const project=chapter>0&&tail<.12?(chapter===14?'last':''):undefined;
+   if(project!==doc.dataset.wdProject){
+     if(project===undefined)delete doc.dataset.wdProject;
+     else doc.dataset.wdProject=project;
      sizeSurface(stage.clientWidth,height);
    }
    const stamp=t.toFixed(3);
    if(renderer&&(dirty||canvas.dataset.at!==stamp||tail!==previousTail)){
-     const ok=renderer.render(t,tail,usable);
+     const slot=slotHeight&&tail>6.1?{y:(slotTop+slotHeight*.5-scrollY)/view.h,h:slotHeight/view.h}:null;
+     const ok=renderer.render(t,tail,view,slot);
      canvas.dataset.at=ok?stamp:'';
      visual.dataset.render=root.dataset.render=ok?'webgl':'still';
    }
@@ -837,7 +851,7 @@ export function mountRibbon(root){
  doc.dataset.wdScroll='';
  visual.dataset.render=root.dataset.render='still';
  const watch=new ResizeObserver(measure);
- for(const el of [stage,visual,root,page,...sections,...group.children])watch.observe(el);
+ for(const el of [stage,visual,root,page,signSlot,...sections,...group.children])watch.observe(el);
  measure();init();
  return ()=>{
    abort.abort();watch.disconnect();cancelAnimationFrame(job);renderer?.dispose();

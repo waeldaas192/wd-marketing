@@ -270,6 +270,87 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
           }
         }
+        if (mobile) {
+          // Revisit the collisions from the iPhone recording in both directions.
+          const align = async (selector, fraction) => page.locator(selector).evaluate(async (el, f) => {
+            const dock = document.querySelector('[data-mobile-actions]').getBoundingClientRect();
+            const box = el.getBoundingClientRect();
+            const target = f === null ? (dock.top + dock.bottom) / 2 : dock.top * f;
+            scrollTo({top:scrollY + box.top + box.height / 2 - target, behavior:'instant'});
+            const tick = () => new Promise(done => requestAnimationFrame(done));
+            await tick(); await tick(); await tick();
+          }, fraction);
+          for (const direction of ['down', 'up']) {
+            const summary = '#work > details > summary';
+            await align(summary, direction === 'up' ? .76 : 1.24);
+            await align(summary, null);
+            check(await page.locator(summary).evaluate(el => {
+              const bar = document.querySelector('[data-mobile-actions]');
+              const dock = bar.getBoundingClientRect(), box = el.getBoundingClientRect();
+              return box.top < dock.bottom && box.bottom > dock.top &&
+                getComputedStyle(bar).backgroundColor.startsWith('rgb(');
+            }), tag + 'work heading passes behind an opaque contact bar going ' + direction);
+            await screenshot('handoff-' + direction);
+          }
+          const slot = '#start-a-project .wd-sign-slot';
+          for (const [name, fraction] of [['enter',.72], ['centre',.5], ['leave',.27], ['return',.68]]) {
+            await align(slot, fraction);
+            const shot = await screenshot('contact-' + name);
+            // Measure the actual rendered pink highlights. The HTML alone did
+            // not reveal the logo crossing the email when the page was moving.
+            const bounds = await page.locator(slot).evaluate(async (el, encoded) => {
+              const box = el.getBoundingClientRect(), contact = el.closest('section');
+              const above = contact.querySelector('p').getBoundingClientRect().bottom;
+              const below = contact.querySelector('.wd-direct').getBoundingClientRect().top;
+              const image = await createImageBitmap(new Blob([Uint8Array.from(atob(encoded), c => c.charCodeAt(0))]));
+              const ctx = new OffscreenCanvas(innerWidth,innerHeight).getContext('2d');
+              ctx.drawImage(image,0,0,innerWidth,innerHeight);
+              image.close();
+              const pixels = ctx.getImageData(0,0,innerWidth,innerHeight).data;
+              const count = new Uint16Array(innerHeight);
+              let first = Infinity, last = -1;
+              for (let i=0; i<pixels.length; i+=4) {
+                if (pixels[i] < 220 || pixels[i+1] > 105 || pixels[i+2] < 72) continue;
+                const y = Math.floor(i / (4 * innerWidth));
+                if (++count[y] < 6) continue; // Ignore isolated JPEG fringe pixels.
+                first = Math.min(first,y);
+                last = y;
+              }
+              return {top:box.top, bottom:box.bottom, above, below, first, last};
+            }, shot.toString('base64'));
+            check(bounds.top >= bounds.above-1 && bounds.bottom <= bounds.below+1 &&
+              (!supported || (bounds.last > bounds.first && bounds.first >= bounds.top-2 && bounds.last <= bounds.bottom+2)),
+              tag + name + ' contact mark stays between heading and email ' + JSON.stringify(bounds));
+          }
+        }
+        if (mobile && supported) {
+          // Repeat a toolbar collapse and reversal. The CSS surface must follow the
+          // browser without ever clearing the WebGL buffer between two frames.
+          const resize = await canvas.evaluate(async el => {
+            const home = el.closest('[data-home-page]');
+            const tick = () => new Promise(resolve => requestAnimationFrame(resolve));
+            const samples = [];
+            scrollTo({top:0,behavior:'instant'});
+            await tick(); await tick(); await tick();
+            let clears = 0;
+            const observer = new MutationObserver(records => { clears += records.length; });
+            observer.observe(el,{attributeFilter:['width','height']});
+            try {
+              for (const height of [806,765,787,844]) {
+                home.style.setProperty('--screen-height',height+'px');
+                await tick(); await tick(); await tick();
+                samples.push(el.clientHeight);
+              }
+              return {clears,samples,ready:el.dataset.at === home.querySelector('[data-ribbon]').dataset.time};
+            } finally {
+              observer.disconnect();
+              home.style.removeProperty('--screen-height');
+            }
+          });
+          check(resize.clears === 0 && resize.ready && new Set(resize.samples).size === 4,
+            tag + 'toolbar resizing preserves the active drawing buffer ' + JSON.stringify(resize));
+          await screenshot('resized-intro');
+        }
         // A software renderer can pass the WebGL checks while the fallback
         // is unreadable. Exercise the real context-loss listener as well.
         if (supported) await canvas.dispatchEvent('webglcontextlost');
@@ -312,6 +393,14 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
           });
           check(readable,tag + name + ' has readable fallback project text');
           if(name==='naranj')await screenshot('fallback-project');
+        }
+        if (mobile) {
+          const slot = page.locator('#start-a-project .wd-sign-slot');
+          await slot.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+          await page.locator('.wd-visual[data-still="paper"]').waitFor({state:'attached'});
+          check(await slot.evaluate(el=>getComputedStyle(el).backgroundImage.includes('mobile-contact.webp')),
+            tag + 'fallback logo travels in the contact grid');
+          await screenshot('fallback-contact');
         }
         await page.locator('#services').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
         const dark = page.locator('.wd-visual[data-still="dark"]');
