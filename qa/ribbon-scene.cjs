@@ -287,11 +287,16 @@ module.exports = async function checkRibbonScene(browser, {ready, check, out, re
             check(await page.locator(summary).evaluate(el => {
               const bar = document.querySelector('[data-mobile-actions]');
               const dock = bar.getBoundingClientRect(), box = el.getBoundingClientRect();
-              return box.top < dock.bottom && box.bottom > dock.top &&
-                getComputedStyle(bar).backgroundColor.startsWith('rgb(');
-            }), tag + 'work heading passes behind an opaque contact bar going ' + direction);
+              const middle = (dock.top + dock.bottom) / 2;
+              const layers = document.elementsFromPoint(box.left + 40, middle);
+              return box.top < middle && box.bottom > middle &&
+                !layers.some(layer => el.contains(layer)) && getComputedStyle(bar).backgroundColor === 'rgba(0, 0, 0, 0)';
+            }), tag + 'work heading stays clipped behind the transparent dock going ' + direction);
             await screenshot('handoff-' + direction);
           }
+          await align('#work > details > summary',.67);
+          await page.locator('#work > details > summary').tap({trial:true});
+          await screenshot('work-revealed');
           const slot = '#start-a-project .wd-sign-slot';
           for (const [name, fraction] of [['enter',.72], ['centre',.5], ['leave',.27], ['return',.68]]) {
             await align(slot, fraction);

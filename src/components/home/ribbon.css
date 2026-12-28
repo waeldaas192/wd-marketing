@@ -432,6 +432,11 @@ html[data-wd-scroll] :where(.wd-visual[data-layout=portrait])~#start-a-project>#
   /* Only draw behind the transparent dock. Outside the projects, the opaque
      contact bar closes the bottom of the scene and needs no canvas beneath it. */
   html[data-wd-scroll][data-wd-project] [data-home-page]>.wd-visual {height:var(--screen-height)}
+  /* The dock stays transparent during the last project. Keep the incoming
+     disclosure beneath it out of both paint and hit testing. */
+  html[data-wd-project] .wd-index {
+    clip-path:inset(0 0 max(0px,calc(100% - var(--work-visible,0px))) 0);
+  }
   html[data-wd-scroll] .wd-visual[data-layout=portrait][data-still=project] picture {
     top:min(55.8%,calc(var(--scene-window)*.648));width:min(87.8%,calc(var(--scene-window)*.51));
   }

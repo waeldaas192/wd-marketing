@@ -681,7 +681,7 @@ export function mountRibbon(root){
  const parts=[...stage.querySelectorAll('[data-part]')],counter=stage.querySelector('.wd-counter span');
  const sections=['#services','#industries','#journey','#about','#faq','[data-guides]','#start-a-project','footer[data-studio-footer]'].map(id=>document.querySelector(id));
  const journey=sections[2],group=journey.firstElementChild;
- const signSlot=sections[6].querySelector('.wd-sign-slot');
+ const signSlot=sections[6].querySelector('.wd-sign-slot'),index=document.querySelector('#work');
  const animated=[...sections,...page.querySelectorAll('.sg-row,#industries nav a,#faq details,[data-guides] a')];
  const abort=new AbortController(),{signal}=abort;
  const listen=(node,name,fn)=>node.addEventListener(name,fn,{signal,passive:true});
@@ -784,11 +784,16 @@ export function mountRibbon(root){
    const chapter=t<5.65?0:t<10.84?1:t<16.7?2:t<22.45?3:t<28.3?4:min(14,5+Math.floor((t-28.3)/3.3));
    const start=[0,5.65,10.84,16.7,22.45][chapter]??(28.3+(chapter-5)*3.3);
    const phase=sat((t-start)/(chapter>=5?3.3:5.75));
-   const project=chapter>0&&tail<.12?(chapter===14?'last':''):undefined;
-   if(project!==doc.dataset.wdProject){
-     if(project===undefined)delete doc.dataset.wdProject;
-     else doc.dataset.wdProject=project;
+   const inProject=chapter>0&&tail<.12;
+   if(inProject!==(doc.dataset.wdProject!==undefined)){
+     if(inProject)doc.dataset.wdProject='';
+     else delete doc.dataset.wdProject;
      sizeSurface(stage.clientWidth,height);
+   }
+   // The summary first reaches the top of the dock at the end of the pinned track.
+   // Reveal only the portion above that line, including when scrolling backwards.
+   if(inProject&&(tail>0||previousTail>0)){
+     index.style.setProperty('--work-visible',max(0,scrollY-landmarks[0])+'px');
    }
    const stamp=t.toFixed(3);
    if(renderer&&(dirty||canvas.dataset.at!==stamp||tail!==previousTail)){
@@ -856,6 +861,7 @@ export function mountRibbon(root){
  return ()=>{
    abort.abort();watch.disconnect();cancelAnimationFrame(job);renderer?.dispose();
    delete doc.dataset.wdScroll;delete doc.dataset.wdProject;delete journey.dataset.loose;
+   index.style.removeProperty('--work-visible');
    for(const element of [visual,root]){delete element.dataset.render;delete element.dataset.layout}
    delete root.dataset.time;delete root.dataset.tail;delete visual.dataset.still;
    delete still.dataset.key;still.style.removeProperty('background-image');

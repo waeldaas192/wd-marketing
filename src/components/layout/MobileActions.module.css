@@ -58,8 +58,6 @@
   }
   :global(html[data-wd-scroll]) .bar a { min-height: 51px; }
   :global(html[data-wd-scroll][data-wd-project]) .bar { background: transparent; }
-  /* The work index first crosses the contact area while the final scene is still pinned. */
-  :global(html[data-wd-scroll][data-wd-project="last"]) .bar { background: #1b111e; }
   :global(html[data-wd-project]) .bar::before {
     content: "";
     position: absolute;
