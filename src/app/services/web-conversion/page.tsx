@@ -132,7 +132,7 @@ export default function WebDesignPage() {
             <p className={styles.pricingNote}><Link href="/insights/website-cost-uk">Compare first-year website costs</Link> for a one-off build and both monthly plans.</p>
           </div>
           <div className={pricing.shell} data-cta-position="pricing"><PricingPlans plans={plans} /></div>
-          <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link>.</p>
+          <p className={styles.pricingNote}>Hosting is not included in the monthly plans. Ecommerce, migrations, integrations and sites over five pages are quoted after a written scope. <Link href="/pricing">See all prices</Link> or <Link href="/website-cost-calculator">compare two website quotes</Link>.</p>
         </div>
       </section>
 

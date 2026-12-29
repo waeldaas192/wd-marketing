@@ -53,6 +53,7 @@ export default function PricingPage() {
         <SectionHeading id="pricing-marketing" kicker="Monthly management" title="Ads and social media management." intro="Monthly management for Google Ads, Meta Ads and social media. Prices exclude ad spend, which you pay directly to Google or Meta."/>
         <PricingPlans plans={marketingEnquiries}/>
         <ul className={styles.facts}>{facts.map(fact => <li key={fact.title}><span className={styles.factIcon} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">{fact.icon}</svg></span><span><strong>{fact.title}</strong>{fact.copy}</span></li>)}</ul>
+        <p className={styles.note}>For regular posts and content planning, see <Link href="/services/social-media-management">what social media management includes</Link>.</p>
         <p className={styles.note}>Choosing where to spend your budget? <Link href="/insights/google-ads-vs-meta-ads-uk">Compare Google Ads and Meta Ads</Link> or <Link href="/insights/google-ads-management-cost-uk">work out the full cost of Google Ads</Link>.</p>
         <p className={styles.note}>Need SEO, tracking or a larger build? These are scoped individually. See <Link href="/services/seo">SEO</Link> and <Link href="/services/growth-infrastructure">tracking and growth infrastructure</Link>.</p>
       </div>

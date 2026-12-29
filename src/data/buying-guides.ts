@@ -1,3 +1,4 @@
+import type { ServiceId } from "../lib/enquiry-options";
 import type { InsightSection } from "./insight-content";
 
 export const buyingGuides = [
@@ -293,6 +294,10 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
         {
           "label": "See the EXP Auto Parts product journey",
           "href": "/services/ecommerce-web-design#shop-example"
+        },
+        {
+          "label": "Read the EXP Auto Parts case study",
+          "href": "/work/exp-auto-parts"
         }
       ]
     },
@@ -393,7 +398,7 @@ export const buyingGuideContent: Record<string,InsightSection[]> = {
   ]
 };
 
-export const guideEnquiries:Record<string,string> = {
+export const guideEnquiries: Partial<Record<string, ServiceId>> = {
   "seo-that-generates-leads": "seo",
   "technical-seo-audit-checklist-london": "technical-seo",
   "why-google-is-not-indexing-my-website": "technical-seo",
@@ -404,5 +409,5 @@ export const guideEnquiries:Record<string,string> = {
   "google-ads-management-cost-uk": "google-ads",
   "wordpress-vs-custom-coded-websites": "website",
   "ecommerce-website-cost-uk": "ecommerce",
-  "google-ads-vs-meta-ads-uk": "meta-ads"
+  "google-ads-vs-meta-ads-uk": "help"
 };
