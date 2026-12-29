@@ -56,9 +56,6 @@
 @keyframes iconDraw{from{stroke-dasharray:0 64}to{stroke-dasharray:64 0}}
 @media(prefers-reduced-motion:reduce){.serviceGrid label.serviceOption,.serviceIcon,.serviceTick,.budgetChips span{transition:none}.serviceOption:hover,.budgetChips label:hover span,.serviceOption:hover .serviceIcon{transform:none}.serviceOption .serviceIcon :global(svg) :is(path,rect,circle){animation:none!important}}
 :global(html[data-motion=paused]) .serviceOption .serviceIcon :global(svg) :is(path,rect,circle){animation:none!important}
-/* The enquiry card uses paper and dark ink in either theme. */
-.form{--ink:var(--wd-ink);--accent:var(--wd-berry)}
-
 .form .steps{margin-bottom:14px}.form .progressTrack{margin-block:8px}.form .intro{margin-bottom:16px}
 .form .serviceGrid label{align-items:center;padding:12px;gap:10px;min-height:52px;font-weight:500;line-height:1.35}
 .form .serviceGrid input{appearance:auto;position:static;opacity:1;width:17px;height:17px;margin:0;flex:none;accent-color:var(--accent)}
@@ -74,7 +71,12 @@
 .form .budgetChips label:focus-within,.form .serviceGrid label:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.form .actions{flex-wrap:wrap}.form .progressTop{font-size:.8rem}.form .steps{gap:8px}}
 
-.form{color-scheme:light;--accent:#5741b4;--ink:#20232e;}
+/* Keep action contrast on the light enquiry card in either theme. */
+.form {
+  color-scheme:light;
+  --ink:var(--wd-ink); --text:var(--wd-ink); --accent:var(--wd-berry);
+  --bg:#fffefa; --surface:#fffefa; --line:#ded8d7; --muted:var(--wd-muted);
+}
 .form .steps button:disabled{opacity:1;color:#575a69}
 .form .serviceGrid .other select{max-width:100%;min-width:0}
 @media(max-width:640px){

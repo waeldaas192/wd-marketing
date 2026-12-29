@@ -148,13 +148,28 @@ module.exports = async function checkInnerMotion(browser, {ready, check, out, re
       await page.locator('#project-message').focus();
       check(await page.locator('#project-message').evaluate(el => el===document.activeElement),
         'Brief stays usable after switching to reduced motion at '+width);
+      const nextStep = page.locator('.project-form button[type=submit]');
+      const palette = () => nextStep.evaluate(el => {
+        const card = el.closest('form');
+        return [getComputedStyle(el).backgroundColor, getComputedStyle(el).color,
+          getComputedStyle(card.querySelector('[role=progressbar] span')).backgroundColor];
+      });
+      const light = await palette();
+      await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+      await page.waitForFunction(()=>document.documentElement.dataset.colorScheme==='dark');
+      await nextStep.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+      await capture('contact-dark');
+      const dark = await palette();
+      check(light[0]!==light[1] && light.every((v,i)=>v===dark[i]),
+        'Contact card retains its action and progress colours in dark mode at '+width);
+      await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
       if (phone) {
         // Exercise each project beyond the index and check the alternate mobile poses.
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.setViewportSize({width:375,height:740});
         const map = await (await context.request.get(base.origin+'/sitemap.xml')).text();
-        const cases = Array.from(map.matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname)
-          .filter(url=>url.startsWith('/work/'));
+        const routes = Array.from(map.matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname);
+        const cases = routes.filter(url=>url.startsWith('/work/'));
         check(cases.length===14,'All fourteen case studies are reachable');
         for (const path of cases) {
           await ready(page,path);
@@ -172,6 +187,20 @@ module.exports = async function checkInnerMotion(browser, {ready, check, out, re
             && poseA.every((v,i)=>Math.abs(v-poseC[i])<.01), path+': reversible device view at 375');
         }
         report.interactions.push('Each case study at 375px, forward and reverse');
+        // Include every other interior URL, even those sharing a template.
+        const covered = new Set(['/', '/contact', ...cases, ...examples.map(([url])=>url)]);
+        for (const route of routes.filter(url=>!covered.has(url))) {
+          await ready(page,route);
+          await active.waitFor({state:'attached'});
+          const first = await scroll(page,0);
+          const mid = await scroll(page,550);
+          const back = await scroll(page,0);
+          check(!await controls.count() && !await page.locator('video[controls],audio[controls]').count(),
+            route+': motion has no playback UI at 375');
+          check(first.progress===0 && mid.progress>0 && Math.abs(mid.progress-mid.expected)<.03
+            && mid.overflow<=1 && back.progress===0, route+': native scroll and reversal at 375');
+        }
+        report.interactions.push('Motion enabled across all '+(routes.length-1)+' interior routes at phone width');
       }
       report.interactions.push('Internal routes '+width+': reversible scroll, no playback controls, keyboard SEO link and reduced motion');
     } catch (error) {
