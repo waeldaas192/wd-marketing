@@ -14,3 +14,13 @@
   .heroCopy>p:first-of-type{margin-top:20px;line-height:1.52}
   .heroCopy .actions{margin-top:22px}
 }
+
+.page.page{--ink:var(--studio-dark);--accent:var(--wd-berry)}
+.page .hero{background:var(--bg)}
+.page .hero .heroCopy h1{color:var(--text);letter-spacing:-.055em}
+.page .hero .heroCopy>p:first-of-type{color:var(--muted);line-height:1.55}
+.page .hero .primary{background:var(--studio-dark);box-shadow:none;border-radius:90px}
+.page .primary:hover{background:var(--wd-berry)}
+.page :is(.outcomeBand,.qualitySection,.finalCta){background:var(--studio-dark)}
+:global(html[data-color-scheme=dark]) .page .hero{--accent:#ffb7da}
+:global(html[data-color-scheme=dark]) .hero .textLink{color:var(--text)}

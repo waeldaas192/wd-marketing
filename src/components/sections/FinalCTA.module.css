@@ -17,3 +17,20 @@
 .primary,.secondary { transition: transform .32s var(--ease), box-shadow .32s var(--ease); }
 .primary:hover,.secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #17213814; }
 .primary:active,.secondary:active { transform: scale(.98); }
+
+.section[data-studio-section]{background:none;padding-block:var(--wd-space)}
+.section .panel{
+  display:grid;align-items:center;grid-template-columns:1fr .64fr;gap:var(--wd-column);
+  background:none;border:0;overflow:visible;
+}
+.panel .inner{grid-row:1;grid-column:1;padding:0}
+.panel [data-studio-cta-scene]{
+  grid-column:2;aspect-ratio:1.7;background:url(/images/brand/wd-marketing-ribbon-mark.png) center/90% auto no-repeat;
+  transform:perspective(900px) rotateY(calc((var(--wd-reel,.5) - .5) * 118deg)) rotateZ(calc((var(--wd-reel,.5) - .5) * 22deg));
+}
+.panel .primary{background:var(--studio-dark);color:white}
+.panel .secondary{background:none;color:var(--text)}
+@media(max-width:760px){
+ .section .panel{grid-template-columns:1fr;gap:32px}
+ .panel [data-studio-cta-scene]{grid-column:1;width:min(64vw,260px);justify-self:center}
+}

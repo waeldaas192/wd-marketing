@@ -547,8 +547,20 @@ function frame(g,W,H,t,tail=0,usable=1,slot=null){
  if(tail>0)panels(lengthSec+.235,true,.20);
 }
 
-async function makeRenderer(canvas,signal,redraw){
- const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance',stencil:false});
+// Inner-page covers share the actual geometry, material and cached mesh with
+// the main sequence. No project textures or queue are needed on these pages.
+export async function createPageMark(canvas,signal){
+ const renderer=await makeRenderer(canvas,signal,()=>{},true);
+ if(!renderer)return null;
+ return {dispose:renderer.dispose,draw(p){
+   const w=canvas.clientWidth,h=canvas.clientHeight;
+   if(!w||!h)return;
+   const ratio=min(devicePixelRatio||1,2,Math.sqrt(720000/(w*h)));
+   renderer.render(p,0,{w,h,rw:Math.round(w*ratio),rh:Math.round(h*ratio)});
+ }};
+}
+async function makeRenderer(canvas,signal,redraw,markOnly=false){
+ const gl=canvas.getContext('webgl2',{alpha:markOnly,antialias:true,depth:true,powerPreference:markOnly?'default':'high-performance',stencil:false});
  if(!gl||!('DecompressionStream' in window))return null;
  function shader(type,key){
    const sh=gl.createShader(type);
@@ -567,7 +579,7 @@ async function makeRenderer(canvas,signal,redraw){
    gl.useProgram(p);gl.uniform1i(locations.img,0);
    return locations
  }
- const layer=program('layer'),solid=program('scene');
+ const layer=markOnly?null:program('layer'),solid=program('scene');
  const pieces={},textures={};let lastTex;
  async function loadGeometry(){
    const response=await fetch(archive.meshURL,{signal});
@@ -576,6 +588,7 @@ async function makeRenderer(canvas,signal,redraw){
    const blob=await new Response(stream).arrayBuffer();
    signal.throwIfAborted();
    for(const [key,[vcount,count,offset]] of Object.entries(archive.meshes)){
+   if(markOnly&&key!=='mark')continue;
    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
    const verts=gl.createBuffer();
    gl.bindBuffer(gl.ARRAY_BUFFER,verts);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(blob,offset,vcount*8),gl.STATIC_DRAW);
@@ -611,9 +624,15 @@ async function makeRenderer(canvas,signal,redraw){
    gl.texImage2D(target,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.generateMipmap(target);
    textures[key]=tex;lastTex=undefined;redraw()
  }
- await Promise.all([loadGeometry(),...Object.entries(archive.imgs).map(makeTexture)]);
+ if(markOnly){
+   await loadGeometry();
+   // Keep the shared shader's unused sampler complete.
+   textures.stone=gl.createTexture();
+   gl.bindTexture(gl.TEXTURE_2D,textures.stone);
+   gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,1,1);
+ }else await Promise.all([loadGeometry(),...Object.entries(archive.imgs).map(makeTexture)]);
  // Start drawing the approved opening without waiting for the remaining images.
- const queue=Object.entries(additional);
+ const queue=markOnly?[]:Object.entries(additional);
  async function warm(){
    while(queue.length&&!signal.aborted){
      const next=queue.shift();
@@ -621,7 +640,7 @@ async function makeRenderer(canvas,signal,redraw){
    }
  }
  void warm();void warm();
- gl.clearColor(0,0,0,1);gl.clearDepth(1);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+ gl.clearColor(0,0,0,markOnly?0:1);gl.clearDepth(1);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  if(gl.getError()!==gl.NO_ERROR)throw Error('Surface setup failed');
  let current,depth,blended,lastMesh;
@@ -658,7 +677,7 @@ async function makeRenderer(canvas,signal,redraw){
      gl.deleteVertexArray(item.vao);gl.deleteBuffer(item.verts);gl.deleteBuffer(item.ids);
    }
    for(const tex of Object.values(textures))gl.deleteTexture(tex);
-   gl.deleteProgram(layer.p);gl.deleteProgram(solid.p);
+   if(layer)gl.deleteProgram(layer.p);gl.deleteProgram(solid.p);
  },render(t,tail,view,slot){
    const required=t<16.7||tail>.235?[]:t<22.45?['bunFacade','bunPhone','bunSite']:t<28.3?['ckRoom','ckBoard','ckPhone']:[sites[min(9,Math.floor((t-28.3)/3.3))],'marbleRoom','polishRoom'];
    if(required.some(k=>!textures[k]))return false;
@@ -668,7 +687,15 @@ async function makeRenderer(canvas,signal,redraw){
    if(canvas.height!==view.rh)canvas.height=view.rh;
    gl.viewport(0,0,canvas.width,canvas.height);gl.depthMask(true);depth=undefined;current=null;
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   frame(g,view.w,view.h,t,tail,view.usable,slot);return true;
+   if(markOnly){
+     // A broadside hold at reading height, then the edge turns towards the viewer.
+     const enter=1-S(.02,.37,t),leave=S(.48,1,t),phase=leave-enter;
+     const ar=view.w/view.h, f=1.05;
+     const width=min(.88,1.39/ar)*(1-.16*phase*phase);
+     const model=M(T(0,0,-7.2*f/(width*ar)),Rz(.066-.19*phase),Ry(-.21+1.36*phase),Rx(.15+.27*phase));
+     g.form(0,'mark','stone',model,[0,0,0,0],[view.w,view.h,f,5*t-2],false);
+   }else frame(g,view.w,view.h,t,tail,view.usable,slot);
+   return true;
  }}
 }
 

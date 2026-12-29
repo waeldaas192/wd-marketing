@@ -44,7 +44,7 @@ const outerBrands: OrbitBrand[] = [
   { name: "Messenger", angle: 300, icon: <MessengerIcon/>, className: styles.messenger },
 ];
 
-function OrbitItem({ brand, reverse = false }: { brand: OrbitBrand; reverse?: boolean }) {
+function OrbitItem({ brand }: { brand: OrbitBrand }) {
   const style = {
     "--angle": brand.angle + "deg",
     "--angle-reset": -brand.angle + "deg",
@@ -53,7 +53,7 @@ function OrbitItem({ brand, reverse = false }: { brand: OrbitBrand; reverse?: bo
   return (
     <span className={styles.orbitItem} style={style}>
       <span className={styles.angleReset}>
-        <span className={[styles.counterSpin, reverse ? styles.counterSpinReverse : ""].filter(Boolean).join(" ")}>
+        <span className={styles.counterSpin}>
           <span className={[styles.logoCard, brand.className].join(" ")}>{brand.icon}</span>
         </span>
       </span>
@@ -63,8 +63,8 @@ function OrbitItem({ brand, reverse = false }: { brand: OrbitBrand; reverse?: bo
 
 export function MetaAdsNetwork() {
   return (
-    <div className={styles.shell} data-meta-network role="img" aria-label="WD Marketing at the centre of a connected Meta advertising ecosystem">
-      <div className={styles.topline} aria-hidden="true"><span>CONNECTED META ECOSYSTEM</span><i/><i/><i/></div>
+    <div className={styles.shell} data-meta-network data-wd-illustration role="img" aria-label="WD Marketing at the centre of a connected Meta advertising ecosystem">
+      <div className={styles.topline} aria-hidden="true"><span>CONNECTED META ECOSYSTEM</span></div>
       <div className={styles.stage}>
         <span className={[styles.decorRing, styles.decorRingOne].join(" ")} aria-hidden="true"/>
         <span className={[styles.decorRing, styles.decorRingTwo].join(" ")} aria-hidden="true"/>
@@ -76,11 +76,10 @@ export function MetaAdsNetwork() {
         </div>
 
         <div data-meta-orbit="outer" className={[styles.orbit, styles.outerOrbit].join(" ")} aria-hidden="true">
-          {outerBrands.map((brand) => <OrbitItem key={brand.name} brand={brand} reverse/>)}
+          {outerBrands.map((brand) => <OrbitItem key={brand.name} brand={brand}/>)}
         </div>
 
         <div className={styles.center}>
-          <span className={styles.centerGlow} aria-hidden="true"/>
           <Image
             src="/images/brand/wd-marketing-transparent.webp"
             alt="WD Marketing"

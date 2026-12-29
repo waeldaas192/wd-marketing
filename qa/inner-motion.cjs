@@ -1,0 +1,151 @@
+// Check both scroll directions in the verified Worker, with outbound requests blocked.
+const path = require('node:path');
+
+const examples = [
+  ['/about', '[data-wd-scene]'],
+  ['/services', '[data-wd-scene]'],
+  ['/pricing', '[data-wd-scene]'],
+  ['/insights', '[data-wd-scene]'],
+  ['/work', '[data-project-reel]', '[data-device]'],
+  ['/work/floor-care-london', '[data-project-reel]', '[data-device]'],
+  ['/work/stone-pro-worktops', '[data-project-reel]', '[data-device]'],
+  ['/work/mb-legacy-roofing', '[data-roofing-system]'],
+  ['/services/meta-ads', '[data-meta-network]', '[data-meta-orbit]'],
+  ['/industries/stone-worktops'],
+  ['/insights/seo-that-generates-leads'],
+  ['/website-cost-calculator'],
+  ['/privacy'],
+  ['/services/seo', '#seo-growth figure[data-wd-illustration]', '[data-chart-clip]']
+];
+
+async function scroll(page, top) {
+  return page.evaluate(async top => {
+    scrollTo({top, behavior:'instant'});
+    for (let i=0; i<4; i++) await new Promise(requestAnimationFrame);
+    const root = document.querySelector('main');
+    return {
+      y:scrollY,
+      progress:parseFloat(getComputedStyle(root).getPropertyValue('--wd-progress')),
+      expected:scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight),
+      overflow:document.documentElement.scrollWidth - innerWidth
+    };
+  }, top);
+}
+
+async function pose(target, part) {
+  return target.evaluate((el, part) => {
+    if (!part) return [parseFloat(getComputedStyle(el).getPropertyValue('--wd-reel'))];
+    if (part === '[data-chart-clip]') return [el.querySelector(part).width.baseVal.value];
+    return [...el.querySelectorAll(part)].filter(node => node.getClientRects().length).flatMap(node => {
+      const matrix = getComputedStyle(node).transform;
+      return Array.from(new DOMMatrixReadOnly(matrix==='none' ? undefined : matrix).toFloat64Array());
+    });
+  }, part);
+}
+
+module.exports = async function checkInnerMotion(browser, {ready, check, out, report}) {
+  const base = new URL(process.env.QA_BASE_URL || 'http://localhost:3000');
+  if (!['127.0.0.1','localhost','[::1]'].includes(base.hostname)) throw Error('Motion audit needs a local Worker');
+  for (const [width,height] of [[390,765], [1440,900]]) {
+    const phone = width === 390;
+    const context = await browser.newContext({viewport:{width,height}, isMobile:phone,
+      hasTouch:phone, reducedMotion:'no-preference', serviceWorkers:'block'});
+    try {
+      await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ?
+        route.continue() : route.abort());
+      const page = await context.newPage();
+      page.setDefaultTimeout(8000);
+      page.on('pageerror', error => report.failures.push(page.url() + ': ' + error.message));
+      const active = page.locator('#main-content[data-wd-scroll-page]');
+      const controls = page.getByRole('button', {name:/^(play|pause|resume|replay|stop|playback)\b/i});
+      const capture = async name => {
+        await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(img => {
+          const b = img.getBoundingClientRect();
+          return !b.width || !b.height || b.bottom<=0 || b.top>=innerHeight ||
+            b.left>=innerWidth || b.right<=0 || img.complete;
+        }));
+        await page.screenshot({quality:88, path:path.join(out, 'inner-'+width+'-'+name+'.jpg')});
+      };
+      for (const [route, selector, part] of examples) {
+        const label = route + ' at ' + width + ': ';
+        const stem = route.split('/').at(-1);
+        await ready(page, route);
+        if (route === '/about') await page.getByRole('button',{name:'Reject analytics',exact:true}).click();
+        await active.waitFor({state:'attached'});
+        const start = await scroll(page,0);
+        check(start.y===0 && Math.abs(start.progress)<.01 && start.overflow<=1, label+'initial position');
+        check(!await controls.count() && !await page.locator('video[controls],audio[controls]').count(), label+'no playback UI');
+        if (route === '/work') {
+          const links = await active.locator('[data-studio-card]').evaluateAll(cards => cards.map(card =>
+            card.querySelector('[data-project-reel]') && card.querySelector('a[href^="/work/"]')?.getAttribute('href')));
+          check(links.length>=14 && links.every(Boolean) && new Set(links).size===links.length,
+            label+'each project has its own visual and case study link');
+        }
+        check(await active.locator('h1').evaluate(el => {
+          const b = el.getBoundingClientRect();
+          return b.width>0 && b.height>0 && b.left>=-1 && b.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+2;
+        }), label+'heading fits');
+        await capture(stem+'-entry');
+        const target = selector ? active.locator(selector).first() : null;
+        const centre = target && await target.evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return scrollY + box.top + box.height/2;
+        });
+        const initial = await scroll(page, target ? centre-height*.76 : 0);
+        const before = target && await pose(target, part);
+        const next = await scroll(page, target ? centre-height*.22 : height*.7);
+        const after = target && await pose(target, part);
+        check(next.y>initial.y && next.progress>initial.progress && Math.abs(next.progress-next.expected)<.03
+          && next.overflow<=1, label+'page tracks native scroll');
+        if (target) {
+          // Centre diagrams for review, keeping the partially departed cover visible on the studio pages.
+          if (selector !== '[data-wd-scene]') await scroll(page,centre-height*.45);
+          await capture(stem+'-scroll');
+        }
+        const back = await scroll(page, initial.y);
+        check(back.y===initial.y && Math.abs(back.progress-initial.progress)<.01, label+'scroll reversal');
+        if (target) {
+          const reversed = await pose(target, part);
+          check(before.some((v,i)=>Math.abs(v-after[i])>.001), label+selector+' moves');
+          check(reversed.length===before.length && before.every((v,i)=>Math.abs(v-reversed[i])<.01),
+            label+selector+' returns to its original pose');
+        }
+      }
+
+      // A runtime preference change must also restore the complete static illustration.
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await active.waitFor({state:'detached'});
+      check(await page.locator('#seo-growth').evaluate(el => el.dataset.complete==='true' &&
+        el.querySelector('[data-seo-metric]').textContent==='120,000'),
+        'SEO illustration reaches its static state at '+width);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await active.waitFor({state:'attached'});
+
+      // Follow a real Next link from the SEO page. Never submit a brief.
+      const link = active.locator('a[data-cta-position="hero"][href="/contact?service=seo"]');
+      await link.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+      await link.focus();
+      check(await link.evaluate(el => {
+        const b = el.getBoundingClientRect();
+        return el===document.activeElement && el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+      }), 'SEO link accessible above the contact bar at '+width);
+      await page.keyboard.press('Enter');
+      await page.waitForURL('**/contact?service=seo');
+      await active.locator('#project-message').waitFor({state:'visible'});
+      await scroll(page,0);
+      await capture('contact-entry');
+      check(!await controls.count() && !await page.locator('[data-mobile-actions]').isVisible(),
+        'No playback controls or duplicate contact bar at '+width);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await active.waitFor({state:'detached'});
+      await page.locator('#project-message').focus();
+      check(await page.locator('#project-message').evaluate(el => el===document.activeElement),
+        'Brief stays usable after switching to reduced motion at '+width);
+      report.interactions.push('Internal routes '+width+': reversible scroll, no playback controls, keyboard SEO link and reduced motion');
+    } catch (error) {
+      report.failures.push('Internal motion '+width+': '+error.stack);
+    } finally {
+      await context.close();
+    }
+  }
+};

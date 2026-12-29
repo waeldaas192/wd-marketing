@@ -69,3 +69,12 @@
   .metrics > div { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 12px; container-type: normal; }
   .metrics dd { font-size: clamp(1rem, 6cqi, 1.35rem); }
 }
+
+.challengeGrid .challenge,.services .service{border:none;border-top:1px solid var(--line);border-radius:0;padding:24px 0;background:none}
+.challengeGrid .number,.services .number{color:var(--accent);font:500 .84rem/1.4 ui-monospace,monospace}
+.projectGrid .project{border-radius:0;border:0;background:transparent}
+.project .projectCopy{padding-inline:0}
+.cta[data-wd-band]{background:var(--studio-dark);--text:#fffaf7;--muted:#eadfe5;color:var(--text);border-radius:0;position:relative}
+.cta[data-wd-band] .eyebrow{color:#ffbed9}
+.cta[data-wd-band]::before{content:"";height:4px;position:absolute;inset:0 0 auto;background:#c01a66;transform-origin:left;transform:scaleX(clamp(0,calc(var(--wd-reel,.6) * 2),1))}
+.cta[data-wd-band] a{--bg:#21191f}

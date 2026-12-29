@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { type PointerEvent } from "react";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { useMotionPreference } from "@/lib/motion-preferences";
 import { DrawnCheck, PlanIcon, type PlanIconName } from "./PlanIcon";
@@ -21,23 +21,10 @@ export type Plan = {
 };
 
 // Content is fully rendered and visible without JavaScript or motion.
-// Motion only adds a cursor-follow light, a one-time entrance cue and hover details.
+// Motion only adds a cursor-follow light, scroll-linked highlights and hover details.
 export function PricingPlans({ plans }: { plans: Plan[] }) {
-  const grid = useRef<HTMLDivElement>(null);
   const { enabled } = useMotionPreference();
 
-  useEffect(() => {
-    const element = grid.current;
-    if (!element || !enabled || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        element.dataset.inview = "true";
-        observer.disconnect();
-      }
-    }, { threshold: 0.2 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [enabled]);
 
   const track = (event: PointerEvent<HTMLElement>) => {
     if (!enabled || event.pointerType !== "mouse") return;
@@ -47,11 +34,10 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
     card.style.setProperty("--my", `${event.clientY - box.top}px`);
   };
 
-  return <div ref={grid} className={styles.grid}>
-    {plans.map((plan, index) => <article
-      key={plan.name}
+  return <div className={styles.grid}>
+    {plans.map(plan => <article
+      key={plan.name} data-wd-band
       className={`${styles.plan} ${plan.featured ? styles.featured : ""}`}
-      style={{ "--i": index } as React.CSSProperties}
       onPointerMove={track}
     >
       <span className={styles.spotlight} aria-hidden="true"/>
@@ -67,7 +53,7 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
       </p>
       <p className={styles.summary}>{plan.summary}</p>
       <ul className={styles.includes}>
-        {plan.includes.map((item, itemIndex) => <li key={item} style={{ "--j": itemIndex } as React.CSSProperties}><DrawnCheck/><span>{item}</span></li>)}
+        {plan.includes.map(item => <li key={item}><DrawnCheck/><span>{item}</span></li>)}
         {plan.notes?.map(note => <li key={note} className={styles.noteItem}><svg className={styles.check} viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="1.2"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg><span>{note}</span></li>)}
       </ul>
       <Link className={styles.cta} href={plan.href}>

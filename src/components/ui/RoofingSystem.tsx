@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import styles from "./RoofingSystem.module.css";
 
 const stages = [
@@ -11,19 +9,7 @@ const stages = [
 ];
 
 export function RoofingSystem() {
-  const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return <section ref={ref} className={styles.system} aria-labelledby="roofing-system-title" data-roofing-system data-running={visible && !paused}>
-    <div className={styles.top}><p>WD / Connected platform</p><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>Pause animation <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span></button></div>
+  return <section className={styles.system} aria-labelledby="roofing-system-title" data-roofing-system data-wd-illustration>
     <header className={styles.intro}><p className={styles.eyebrow}>MB Legacy Roofing</p><h2 id="roofing-system-title">A roofing platform built as<br className={styles.break}/> <span>one connected system.</span></h2><p>Fast pages, structured search coverage and protected enquiries at the edge.</p></header>
     <ol className={styles.stages}>{stages.map((stage, index) => <li key={stage.label} className={styles.stage} style={{ "--step": index } as CSSProperties}>
       <div className={styles.card}>
@@ -33,6 +19,6 @@ export function RoofingSystem() {
       {index < stages.length - 1 && <span className={styles.connection} aria-hidden="true"><i/></span>}
     </li>)}</ol>
     <footer className={styles.safeguards}><p>Migration safeguards</p><ul>{["Unique metadata", "Structured data", "Canonical URLs", "Legacy redirects", "Protected forms"].map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></footer>
-    <p className={styles.caption}>A view of the implemented platform — animation illustrates the flow, not live activity.</p>
+    <p className={styles.caption}>The diagram shows how the platform works. It does not display live activity.</p>
   </section>;
 }

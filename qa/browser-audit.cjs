@@ -383,6 +383,7 @@ async function axe(page,label) {
     await checkMobileActions(browser);
     await require('./stone-story.cjs')(browser, {ready, check, out, report});
     await require('./ribbon-scene.cjs')(browser, {ready, check, out, report});
+    await require('./inner-motion.cjs')(browser, {ready, check, out, report});
     for (const width of [320,360,375,390,430,640,768,1024,1280,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await ready(page);
@@ -466,7 +467,7 @@ async function axe(page,label) {
     report.interactions.push('Desktop disclosure: Enter, Tab order, Shift+Tab, ArrowDown, Escape and dismissal');
 
     const engine = page.locator('[data-growth-engine]');
-    const playback = page.getByRole('button',{name:/^(play|pause|resume|stop)(\s|$)/i});
+    const playback = page.getByRole('button',{name:/^(play|pause|resume|replay|stop|playback)\b/i});
     check(await playback.count()===0,'Reduced homepage must have no playback controls');
     check(await engine.getAttribute('data-animate')==='off','System reduction must disable journey motion');
     const stageList = engine.getByRole('list', { name: 'Customer journey stages', exact: true });
@@ -593,6 +594,8 @@ async function axe(page,label) {
     await page.setViewportSize({width:1280,height:900});
     for (const route of routes) {
       const response=await ready(page,route);
+      check(await playback.count()===0 && !await page.locator('video[controls],audio[controls],main[data-wd-scroll-page]').count(),
+        `${route}: reduced motion must keep playback controls and the scroll controller off`);
       const item={route,status:response.status(),title:await page.title(),description:await page.locator('meta[name="description"]').getAttribute('content'),h1:await page.locator('main h1').count(),canonical:await page.locator('link[rel="canonical"]').count()};
       report.routes.push(item); check(item.status===200,`${route}: not HTTP 200`);check(item.title.length>0,`${route}: missing title`);check(!!item.description,`${route}: missing description`);check(item.h1===1,`${route}: needs exactly one main H1`);
       check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${route}: desktop overflow`);
@@ -863,15 +866,14 @@ async function axe(page,label) {
       check(await brandIcons.evaluateAll(nodes=>nodes.every(node=>node.tagName.toLowerCase()==='svg')),`${label}: brand icons must render as SVG`);
       const orbits=page.locator('[data-meta-orbit]');
       check(await orbits.count()===2,`${label}: expected two circular orbit tracks`);
-      if (!await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        check(await orbits.evaluateAll(nodes=>nodes.every(node=>getComputedStyle(node).animationName!=='none')),`${label}: orbit animation is not active`);
-      }
+      check(await orbits.evaluateAll(nodes=>nodes.every(node=>!node.getAnimations().length)),
+        `${label}: no timed orbit animations under reduced motion`);
       const networkText=await network.textContent();
       check(!/[☎✉∞◎↳↗]/u.test(networkText||''),`${label}: emoji-like network marks remain`);
       check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
       await axe(page,label);
       await page.screenshot({path:path.join(out,`${label}.png`),fullPage:true});
-      report.interactions.push(`${label}: six SVG brand icons, two animated orbit tracks, no emoji-like marks, no horizontal overflow`);
+      report.interactions.push(`${label}: six SVG brand icons, two static orbit tracks under reduced motion, no emoji-like marks, no horizontal overflow`);
     }
 
     const configResponse=await context.request.get(base+'/api/contact/config');

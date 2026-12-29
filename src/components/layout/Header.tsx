@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { assets } from "@/data/assets";
 import { Icon, ArrowIcon } from "@/components/ui/Icons";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
-import { initialiseMotionPreference, toggleMotionPreference, useMotionPreference } from "@/lib/motion-preferences";
+import { initialiseMotionPreference, useMotionPreference } from "@/lib/motion-preferences";
 import styles from "./Header.module.css";
 
 const services = [
@@ -102,7 +102,7 @@ export function Header() {
   }, []);
 
   return <>
-    <header className={styles.header} data-tone={pathname === "/" ? "daylight" : undefined}>
+    <header className={styles.header} data-tone={pathname === "/" ? "daylight" : "studio"}>
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.brand} aria-label="WD Marketing home" onClick={closeForNavigation}>
           <Image src={assets.brand.logo.src} alt="" width={assets.brand.logo.width} height={assets.brand.logo.height} className={styles.logo} priority />
@@ -131,10 +131,10 @@ export function Header() {
           </div>
           {(pathname==="/"?[{label:"About",href:"/about"},{label:"Pricing",href:"/pricing"}]:links.slice(1)).map(item => <Link key={item.href} href={item.href} onClick={closeForNavigation} aria-current={active(item.href) ? "page" : undefined} className={`${styles.link} ${active(item.href) ? styles.active : ""}`}>{item.label}</Link>)}
         </nav>
-        <div className={styles.actions}>{pathname!=="/" && <><ThemeSwitcher/><button type="button" className={styles.motion} aria-label={paused?"Resume motion":"Pause motion"} aria-pressed={paused} title={reduced?"Reduced motion follows your device settings":paused?"Resume motion":"Pause motion"} onClick={toggleMotionPreference}><Icon name={paused?"play":"pause"}/></button></>}{pathname==="/" ? <a href="#start-a-project" className={styles.cta} aria-haspopup="dialog" onClick={event=>{
+        <div className={styles.actions}>{pathname!=="/" && <ThemeSwitcher/>}{pathname==="/" ? <a href="#start-a-project" className={styles.cta} aria-haspopup="dialog" onClick={event=>{
           if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
           event.preventDefault();closeForNavigation();window.dispatchEvent(new Event("wd-brief"));
-        }}>Start a project <i><ArrowIcon direction="up-right"/></i></a> : <Link href="/contact" className={styles.cta+" liquid-cta"} onClick={closeForNavigation}>Start a project <ArrowIcon/></Link>}<button ref={mobileTrigger} type="button" className={`${styles.menu} ${mobileOpen ? styles.menuOpen : ""}`} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={event => { setPointerOpen(event.detail > 0); restoreMobileFocus.current = true; setMegaOpen(false); setMobileOpen(value => !value); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
+        }}>Start a project <i><ArrowIcon direction="up-right"/></i></a> : <Link href="/contact" className={styles.cta} onClick={closeForNavigation}>Start a project <i><ArrowIcon direction="up-right"/></i></Link>}<button ref={mobileTrigger} type="button" className={`${styles.menu} ${mobileOpen ? styles.menuOpen : ""}`} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={event => { setPointerOpen(event.detail > 0); restoreMobileFocus.current = true; setMegaOpen(false); setMobileOpen(value => !value); }}><span className={styles.menuGlyph} aria-hidden="true"><i/><i/></span></button></div>
       </div>
     </header>
     <dialog ref={dialogRef} id="mobile-navigation" aria-label="Mobile navigation" className={styles.dialog} data-pointer-open={pointerOpen} onKeyDown={event => {

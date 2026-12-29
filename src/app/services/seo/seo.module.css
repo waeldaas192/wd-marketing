@@ -221,3 +221,14 @@
   .agencyNav a:last-child { grid-column: 1 / -1; border-left: 0; }
   .agencyProjects { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Studio service openings, shared by search, paid acquisition and web design. */
+.page.page {--seo-blue:var(--accent)}
+.page .hero .heroCopy h1{letter-spacing:-.055em;line-height:1.025}
+.page .hero .heroCopy h1>span{font:500 .86rem/1.55 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+.page .hero .primaryButton,.page .section .primaryButton{
+  background:var(--studio-dark);border-radius:50px;color:#fff;box-shadow:none;
+}
+.page .primaryButton:hover{background:var(--wd-berry)}
+.page .perspective{background:var(--studio-dark)}
+.page .hero .intro{line-height:1.55}
