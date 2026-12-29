@@ -20,7 +20,7 @@ main:not(:has([data-home-page])) .button-primary:hover{background:var(--wd-berry
 main .breadcrumbs.container{width:calc(100% - 2 * var(--wd-edge));padding-top:clamp(14px,1.5vw,24px)}
 .breadcrumbs ol li:last-child{min-width:0;overflow-wrap:anywhere}
 .breadcrumbs ol li a:hover {color:var(--accent)}
-main .eyebrow,.wd-enquiry .contact-aside span,.wd-cover-title .eyebrow {
+main p.eyebrow,.wd-enquiry .contact-aside span,.wd-cover-title .eyebrow {
   font-family:ui-monospace,"SFMono-Regular",monospace;font-size:.795rem;
   font-weight:500;line-height:1.45;letter-spacing:.075em;text-transform:uppercase;
 }
@@ -126,15 +126,24 @@ main .wd-enquiry h1{letter-spacing:-.056em}
 main .wd-enquiry .contact-aside{border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:0;background:none}
 main .wd-enquiry .contact-aside span{color:var(--accent)}
 main .wd-enquiry .direct-shortcuts a{min-height:44px;color:var(--accent)}
-main .wd-enquiry .project-form{background:var(--surface);border-color:var(--line);box-shadow:none}
+main .wd-enquiry .project-form{background:#fffefa;border-color:var(--line);box-shadow:none}
 
 /* Keep the stationary type and links legible throughout the crossing. */
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
   [data-wd-scroll-page] [data-wd-entry]:not(:focus-within){
     translate:0 var(--wd-rise,0px);
   }
+  [data-wd-scroll-page] [data-wd-photo=cover]>img,
   [data-wd-scroll-page] :is(.article-media,.resource-card,.about-grid) [data-media-state=image]>img {
     transform:translateY(calc((var(--wd-reel,.5) - .5) * 12%)) scale(1.075);
+  }
+  /* Keep the full interface visible in evidence thumbnails and stop moving on focus. */
+  [data-wd-scroll-page] [data-wd-photo=contain]>img,
+  [data-wd-scroll-page] [data-case-gallery] button:not(:focus-within) [data-media-state=image]>img,
+  [data-wd-scroll-page] .page-hero[data-wd-cover=project]~section article [data-media-state=image]>img{
+    transform:perspective(1200px)
+      rotateY(calc(clamp(-.45,(var(--wd-reel,.5) - .5),.45) * -16deg))
+      scale(clamp(.92,calc(.92 + var(--wd-reel,.5) * .16),1));
   }
   [data-wd-scroll-page] :is(.article-media,.resource-card) [data-media-state=image] {
     clip-path:inset(0 clamp(0%,calc((.40 - var(--wd-reel,.5)) * 18%),8%) 0 0);

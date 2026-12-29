@@ -91,7 +91,7 @@ html[data-color-scheme="dark"] .featured .check { color: #0b0e14; }
 .factIcon svg { width: 20px; height: 20px; }
 
 .note { max-width: 760px; margin: 0; color: var(--muted); line-height: var(--body-leading); }
-.note a { color: var(--accent); text-underline-offset: 4px; }
+.note a { color: var(--accent); text-decoration:underline; text-underline-offset:4px; }
 
 @media (max-width: 1020px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } .jump { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .jump a { flex: 0 0 auto; padding: 0 14px; } }

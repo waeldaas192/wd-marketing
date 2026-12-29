@@ -690,7 +690,8 @@ async function makeRenderer(canvas,signal,redraw,markOnly=false){
    if(markOnly){
      // A broadside hold at reading height, then the edge turns towards the viewer.
      const enter=1-S(.02,.37,t),leave=S(.48,1,t),phase=leave-enter;
-     const ar=view.w/view.h, f=1.05;
+     // A longer lens keeps the near edge inside the frame throughout the turn.
+     const ar=view.w/view.h, f=2.6;
      const width=min(.88,1.39/ar)*(1-.16*phase*phase);
      const model=M(T(0,0,-7.2*f/(width*ar)),Rz(.066-.19*phase),Ry(-.21+1.36*phase),Rx(.15+.27*phase));
      g.form(0,'mark','stone',model,[0,0,0,0],[view.w,view.h,f,5*t-2],false);

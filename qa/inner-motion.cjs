@@ -11,8 +11,8 @@ const examples = [
   ['/work/stone-pro-worktops', '[data-project-reel]', '[data-device]'],
   ['/work/mb-legacy-roofing', '[data-roofing-system]'],
   ['/services/meta-ads', '[data-meta-network]', '[data-meta-orbit]'],
-  ['/industries/stone-worktops'],
-  ['/insights/seo-that-generates-leads'],
+  ['/industries/stone-worktops', '[data-project-reel]', '[data-device]'],
+  ['/insights/seo-that-generates-leads','.article-media [data-media-state=image]','img'],
   ['/website-cost-calculator'],
   ['/privacy'],
   ['/services/seo', '#seo-growth figure[data-wd-illustration]', '[data-chart-clip]']
@@ -85,6 +85,13 @@ module.exports = async function checkInnerMotion(browser, {ready, check, out, re
           const b = el.getBoundingClientRect();
           return b.width>0 && b.height>0 && b.left>=-1 && b.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+2;
         }), label+'heading fits');
+        if (route === '/about') {
+          await active.locator('[data-wd-scene=mark][data-ready]').waitFor({state:'attached'});
+          const surface = await active.locator('[data-wd-scene] canvas').evaluate(el =>
+            [el.width,el.height,el.getBoundingClientRect().width,el.getBoundingClientRect().height]);
+          check(surface[0] > 0 && surface[1] > 0 && surface[0]*surface[1] <= 724000
+            && Math.abs(surface[0]/surface[1]-surface[2]/surface[3])<.02, label+'3D cover resolution');
+        }
         await capture(stem+'-entry');
         const target = selector ? active.locator(selector).first() : null;
         const centre = target && await target.evaluate(el => {
@@ -141,6 +148,31 @@ module.exports = async function checkInnerMotion(browser, {ready, check, out, re
       await page.locator('#project-message').focus();
       check(await page.locator('#project-message').evaluate(el => el===document.activeElement),
         'Brief stays usable after switching to reduced motion at '+width);
+      if (phone) {
+        // Exercise each project beyond the index and check the alternate mobile poses.
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.setViewportSize({width:375,height:740});
+        const map = await (await context.request.get(base.origin+'/sitemap.xml')).text();
+        const cases = Array.from(map.matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname)
+          .filter(url=>url.startsWith('/work/'));
+        check(cases.length===14,'All fourteen case studies are reachable');
+        for (const path of cases) {
+          await ready(page,path);
+          const target = active.locator('[data-case-study] [data-project-reel]').first();
+          await target.waitFor({state:'visible'});
+          const centre = await target.evaluate(el=>el.getBoundingClientRect().top+scrollY+el.offsetHeight/2);
+          const first = await scroll(page,centre-520);
+          const poseA = await pose(target,'[data-device]');
+          const mid = await scroll(page,centre-330);
+          await capture('case-'+path.split('/').at(-1));
+          const poseB = await pose(target,'[data-device]');
+          const final = await scroll(page,first.y);
+          const poseC = await pose(target,'[data-device]');
+          check(mid.overflow<=1 && final.y===first.y && poseA.some((v,i)=>Math.abs(v-poseB[i])>.001)
+            && poseA.every((v,i)=>Math.abs(v-poseC[i])<.01), path+': reversible device view at 375');
+        }
+        report.interactions.push('Each case study at 375px, forward and reverse');
+      }
       report.interactions.push('Internal routes '+width+': reversible scroll, no playback controls, keyboard SEO link and reduced motion');
     } catch (error) {
       report.failures.push('Internal motion '+width+': '+error.stack);
