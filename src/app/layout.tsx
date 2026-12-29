@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./completion.css";
 import "@/styles/studio-theme.css";
+import "@/styles/inner-studio.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActions } from "@/components/layout/MobileActions";

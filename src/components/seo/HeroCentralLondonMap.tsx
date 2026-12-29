@@ -1,21 +1,23 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import styles from "./HeroCentralLondonMap.module.css";
 
 const areas = [
-  { id: "marylebone", name: "Marylebone", left: "28%", top: "16%", delay: "0.30s", path: "M500 310 Q405 220 280 96" },
-  { id: "mayfair", name: "Mayfair", left: "47%", top: "24%", delay: "0.48s", path: "M500 310 Q480 250 470 165" },
-  { id: "westminster", name: "Westminster", left: "22%", top: "39%", delay: "0.66s", path: "M500 310 Q370 305 220 240" },
-  { id: "soho", name: "Soho", left: "45%", top: "39%", delay: "0.84s", path: "M500 310 Q475 300 450 235" },
-  { id: "covent-garden", name: "Covent Garden", left: "64%", top: "40%", delay: "1.02s", path: "M500 310 Q565 300 640 240" },
-  { id: "holborn", name: "Holborn", left: "71%", top: "27%", delay: "1.20s", path: "M500 310 Q630 255 715 160" },
-  { id: "city-of-london", name: "City of London", left: "82%", top: "57%", delay: "1.38s", path: "M500 310 Q700 325 820 342" },
-  { id: "south-bank", name: "South Bank", left: "61%", top: "76%", delay: "1.56s", path: "M500 310 Q545 410 610 470" },
+  { id: "marylebone", name: "Marylebone", left: "28%", top: "16%", path: "M500 310 Q405 220 280 96" },
+  { id: "mayfair", name: "Mayfair", left: "47%", top: "24%", path: "M500 310 Q480 250 470 165" },
+  { id: "westminster", name: "Westminster", left: "22%", top: "39%", path: "M500 310 Q370 305 220 240" },
+  { id: "soho", name: "Soho", left: "45%", top: "39%", path: "M500 310 Q475 300 450 235" },
+  { id: "covent-garden", name: "Covent Garden", left: "64%", top: "40%", path: "M500 310 Q565 300 640 240" },
+  { id: "holborn", name: "Holborn", left: "71%", top: "27%", path: "M500 310 Q630 255 715 160" },
+  { id: "city-of-london", name: "City of London", left: "82%", top: "57%", path: "M500 310 Q700 325 820 342" },
+  { id: "south-bank", name: "South Bank", left: "61%", top: "76%", path: "M500 310 Q545 410 610 470" },
 ] as const;
 
 export function HeroCentralLondonMap() {
   return (
     <div
       className={styles.card}
+      data-wd-illustration
       role="img"
       aria-label="Illustration of Central London from Marylebone to South Bank. The pins show example areas, not search positions."
     >
@@ -46,9 +48,9 @@ export function HeroCentralLondonMap() {
             </feMerge>
           </filter>
           <radialGradient id="wd-local-seo-hub" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#8797ff" stopOpacity=".9" />
-            <stop offset="55%" stopColor="#6575f6" stopOpacity=".34" />
-            <stop offset="100%" stopColor="#6575f6" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffcf95" stopOpacity=".9" />
+            <stop offset="55%" stopColor="#ef4f98" stopOpacity=".34" />
+            <stop offset="100%" stopColor="#ef4f98" stopOpacity="0" />
           </radialGradient>
           <marker
             id="wd-local-seo-arrow"
@@ -58,26 +60,24 @@ export function HeroCentralLondonMap() {
             refY="5"
             orient="auto"
           >
-            <path d="M0 0 L10 5 L0 10 Z" fill="#8f9cff" />
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ffe3ae" />
           </marker>
         </defs>
 
         <circle className={styles.hubAura} cx="500" cy="310" r="92" fill="url(#wd-local-seo-hub)" />
 
-        {areas.map((area) => (
-          <g key={area.id} className={styles.routeGroup}>
+        {areas.map((area, index) => (
+          <g key={area.id} style={{ "--stop": index } as CSSProperties}>
             <path
               className={styles.routeBase}
               d={area.path}
               pathLength="1"
-              style={{ animationDelay: area.delay }}
               markerEnd="url(#wd-local-seo-arrow)"
             />
             <path
               className={styles.routeFlow}
               d={area.path}
               pathLength="1"
-              style={{ animationDelay: area.delay }}
             />
           </g>
         ))}
@@ -94,7 +94,7 @@ export function HeroCentralLondonMap() {
           <span className={styles.label}>Central London</span>
         </div>
 
-        {areas.map((area) => (
+        {areas.map((area, index) => (
           <div
             key={area.id}
             className={styles.pin}
@@ -102,8 +102,8 @@ export function HeroCentralLondonMap() {
             style={{
               left: area.left,
               top: area.top,
-              animationDelay: area.delay,
-            }}
+              "--stop": index,
+            } as CSSProperties}
           >
             <span className={styles.dot} aria-hidden="true" />
             <span className={styles.label}>{area.name}</span>
@@ -111,7 +111,6 @@ export function HeroCentralLondonMap() {
         ))}
       </div>
 
-      <div className={styles.scan} aria-hidden="true" />
     </div>
   );
 }

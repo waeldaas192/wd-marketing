@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -55,17 +56,19 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
       serviceType: copy.serviceType,
     })}/>
     <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: industry.name, href: pathname }]}/>
-    <PageHero eyebrow={copy.eyebrow} title={industry.title} accent={industry.accent} intro={industry.summary}/>
-    <div className={`container ${styles.heroActions}`} data-cta-position="hero">
+    <PageHero eyebrow={copy.eyebrow} title={industry.title} accent={industry.accent} intro={industry.summary}
+      artwork={featuredProjects[0] && <ProjectVisual project={featuredProjects[0]}/>}
+      actions={
+    <div className={styles.heroActions} data-cta-position="hero">
       <Link className="button button-primary" href={focus.href}>{focus.action} <ArrowIcon/></Link>
       <Link className={styles.inlineLink} href={`/work/${industry.projectSlugs[0]}`}>{focus.project} <ArrowIcon size={16}/></Link>
-    </div>
+    </div>}/>
 
     <section className="section" aria-labelledby={id("challenges")}>
       <div className="container">
         <SectionHeading id={id("challenges")} kicker="The commercial challenge" title={copy.challengeTitle} intro={copy.challengeIntro}/>
         <div className={styles.challengeGrid}>
-          {industry.challenges.map((challenge, index) => <article key={challenge.title} className={styles.challenge}>
+          {industry.challenges.map((challenge, index) => <article key={challenge.title} className={styles.challenge} data-wd-row>
             <span className={styles.number}>0{index + 1}</span>
             <h3>{challenge.title}</h3><p>{challenge.copy}</p>
           </article>)}
@@ -133,7 +136,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
       <div className="container">
         <SectionHeading id={id("services")} kicker="Services" title={focus.servicesTitle} intro={focus.servicesIntro}/>
         <div className={styles.services}>
-          {industry.services.map((service, index) => <article key={service.href} className={styles.service}>
+          {industry.services.map((service, index) => <article key={service.href} className={styles.service} data-wd-row>
             <span className={styles.number}>0{index + 1}</span>
             <h3><Link href={service.href}>{service.name}</Link></h3>
             <p>{service.copy}</p>
@@ -153,7 +156,7 @@ export function IndustryLanding({ industry, copy }: { industry: IndustryPageData
     </section>}
 
     <section className="section" aria-labelledby={id("cta")}>
-      <div className={`container ${styles.cta}`} data-cta-position="closing">
+      <div className={`container ${styles.cta}`} data-cta-position="closing" data-wd-band>
         <div>
           <p className="eyebrow">Discuss your project</p>
           <h2 id={id("cta")}>{copy.ctaTitle}</h2>

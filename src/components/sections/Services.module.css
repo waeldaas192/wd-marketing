@@ -28,3 +28,31 @@
   .specialistLinks { grid-template-columns: 1fr; }
   .specialistLinks > a:nth-child(odd), .specialistLinks > a:nth-child(even) { padding: 16px 0; border-left: 0; }
 }
+
+/* The service directory follows the dark, ruled service chapter on the home page. */
+.section[data-studio-section]{
+  --line:#ffffff3b;--accent:#ffbed9;--muted:#e2d8db;--subtle:#e4c5cf;--text:#fffaf7;
+  background:var(--studio-dark);color:var(--text);border:0;padding-block:var(--wd-space);
+}
+.section .grid{display:block;border:0}
+.section .card{
+  background:none;border:none;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:4.5rem minmax(0,1fr) minmax(0,.8fr);gap:14px var(--wd-gutter);
+  padding:clamp(26px,3.5vw,62px) 0;align-items:start;
+}
+.section .card:hover h3,.section .card:focus-visible h3{color:var(--accent)}
+.card [data-studio-service-top]{display:grid;gap:12px;justify-items:start;grid-row:1/4}
+.card [data-service-icon]{display:flex;align-items:center;color:var(--accent)}
+.card h3{margin:0;letter-spacing:-.045em;font-size:clamp(1.7rem,2.65vw,2.9rem)}
+.card p,.card .link{grid-column:2}
+.card .items{grid-column:3;grid-row:1/4;margin:0;line-height:1.45}
+.card .items li{padding:6px 0;border-bottom:1px solid #ffffff20}
+.card .link{color:var(--accent)}
+.card:focus-visible{outline-color:white}
+.specialists{border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .section .card{grid-template-columns:1fr;gap:14px}
+ .card [data-studio-service-top]{display:flex;align-items:center;justify-content:space-between}
+ .section .card>*{grid-column:1;grid-row:auto}
+ .card .items{gap:0}
+}

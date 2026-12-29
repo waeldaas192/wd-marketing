@@ -46,3 +46,9 @@
 }
 @media(max-width:400px){.primary{width:100%;justify-content:space-between}.belt span{display:none}.ctas{gap:4px}}
 @media(forced-colors:active){.copy h1 em{color:CanvasText}}
+
+.hero.hero{background:none}
+.hero .copy h1 em{color:var(--accent);background:none}
+.hero .primary{background:var(--studio-dark);color:white;box-shadow:none;border-radius:99px}
+.hero .primary:hover{background:var(--wd-berry)}
+.hero .kicker::before,.tag::before{background:var(--accent);height:1px}

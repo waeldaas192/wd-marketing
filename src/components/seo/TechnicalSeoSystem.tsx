@@ -13,7 +13,7 @@ const checks = ["robots.txt", "sitemap.xml", "redirects", "canonical", "structur
 
 export function TechnicalSeoSystem() {
   return (
-    <div className={styles.card} role="group" aria-label="Technical SEO checks from crawl to measurement">
+    <div className={styles.card} data-wd-illustration role="group" aria-label="Technical SEO checks from crawl to measurement">
       <div className={styles.topline}>
         <span>TECHNICAL SEO SYSTEM</span>
         <span>CRAWL → INDEX → MEASURE</span>
@@ -22,7 +22,7 @@ export function TechnicalSeoSystem() {
       <div className={styles.pipeline}>
         <span className={styles.signal} aria-hidden="true" />
         {stages.map((stage, index) => (
-          <div className={styles.stage} key={stage.id} style={{ "--delay": `${index * 180}ms` } as CSSProperties}>
+          <div className={styles.stage} key={stage.id} style={{ "--stage": index } as CSSProperties}>
             <span className={styles.node} aria-hidden="true"><i /></span>
             <div>
               <small>0{index + 1}</small>

@@ -38,7 +38,7 @@ function Arrow() {
 
 function HeroVisual({ tone }: { tone: ServiceTone }) {
   if (tone === "web") return (
-    <div className={`${styles.visual} ${styles.webVisual}`} role="img" aria-label="A responsive website journey moving from a clear message to a customer enquiry">
+    <div data-wd-illustration className={styles.visual} role="img" aria-label="A responsive website journey moving from a clear message to a customer enquiry">
       <div className={styles.visualBar} aria-hidden="true"><span>LIVE EXPERIENCE</span><i /><i /><i /></div>
       <div className={styles.browser} aria-hidden="true">
         <div className={styles.browserTop}><i /><i /><i /><span>wd / conversion page</span></div>
@@ -52,7 +52,7 @@ function HeroVisual({ tone }: { tone: ServiceTone }) {
   );
 
   if (tone === "paid") return (
-    <div className={`${styles.visual} ${styles.paidVisual}`} role="img" aria-label="A paid acquisition system connecting high-intent searches with ads, landing pages and qualified enquiries">
+    <div data-wd-illustration className={styles.visual} role="img" aria-label="A paid acquisition system connecting high-intent searches with ads, landing pages and qualified enquiries">
       <div className={styles.visualBar} aria-hidden="true"><span>CAMPAIGN CONTROL</span><i /><i /><i /></div>
       <div className={styles.funnel} aria-hidden="true">
         <div className={styles.funnelStep}><small>01 / QUERY</small><strong>High-intent search</strong><span className={styles.queryLine} /></div>
@@ -66,8 +66,8 @@ function HeroVisual({ tone }: { tone: ServiceTone }) {
   );
 
   return (
-    <div className={`${styles.visual} ${styles.infrastructureVisual}`} role="img" aria-label="A connected measurement system linking the website, analytics, CRM and commercial outcomes">
-      <div className={styles.visualBar} aria-hidden="true"><span>SIGNAL ARCHITECTURE</span><i /><i /><i /></div>
+    <div data-wd-illustration className={`${styles.visual} ${styles.infrastructureVisual}`} role="img" aria-label="A connected measurement system linking the website, analytics, CRM and commercial outcomes">
+      <div className={styles.visualBar} aria-hidden="true"><span>SIGNAL ARCHITECTURE</span></div>
       <div className={styles.systemMap} aria-hidden="true">
         <div className={`${styles.systemNode} ${styles.nodeWebsite}`}><small>01</small><strong>Website</strong><span>Useful action</span></div>
         <div className={`${styles.systemNode} ${styles.nodeData}`}><small>02</small><strong>GA4 + GTM</strong><span>Trusted signal</span></div>

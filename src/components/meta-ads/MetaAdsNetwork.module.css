@@ -1,339 +1,112 @@
-/* deployment-refresh: meta-orbit-mobile */
-.shell{
-  position:relative;
-  min-height:590px;
-  padding:18px;
-  overflow:hidden;
-  border:1px solid #ded7ef;
-  border-radius:30px;
-  background:
-    radial-gradient(circle at 50% 48%,#eee7ff 0,transparent 31%),
-    radial-gradient(circle at 78% 12%,#efeaff 0,transparent 24%),
-    linear-gradient(145deg,#fff 0%,#f8f5ff 100%);
-  box-shadow:0 34px 86px -62px #4e2f93;
+.shell {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--wd-rule);
+  background: var(--studio-paper);
+  color: var(--wd-ink);
+  padding: clamp(12px, 2vw, 24px);
+  container-type: inline-size;
 }
-.shell::after{
-  content:"";
-  position:absolute;
-  right:-120px;
-  top:-110px;
-  width:320px;
-  height:320px;
-  border-radius:50%;
-  background:#7651df;
-  filter:blur(90px);
-  opacity:.1;
-  pointer-events:none;
+.topline, .caption {
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.5;
 }
-.topline{
-  position:relative;
-  z-index:5;
-  display:flex;
-  align-items:center;
-  min-height:38px;
-  padding:0 4px 12px;
-  border-bottom:1px solid #ddd4ef;
+.topline {
+  color: var(--wd-berry);
+  font-weight: 700;
+  letter-spacing: .105em;
 }
-.topline span{
-  margin-right:auto;
-  color:#6b39d4;
-  font-size:.72rem;
-  font-weight:760;
-  letter-spacing:.105em;
+.shell .caption { margin: 0; color: var(--wd-muted); }
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 490px);
+  aspect-ratio: 1;
+  margin: 8px auto;
+  isolation: isolate;
 }
-.topline i{
-  width:7px;
-  height:7px;
-  margin-left:7px;
-  border-radius:50%;
-  background:#d3c8ef;
+.decorRing, .orbit, .axisHorizontal, .axisVertical {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
-.stage{
-  position:relative;
-  z-index:2;
-  display:grid;
-  place-items:center;
-  min-height:500px;
-  isolation:isolate;
-}
-.stage::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:70%;
-  aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  background:radial-gradient(circle,#6b39d40c 0 1px,transparent 1px 100%);
-  background-size:18px 18px;
-  mask-image:radial-gradient(circle,#000 0 52%,transparent 74%);
-  opacity:.55;
-}
-.decorRing,.orbit{
-  position:absolute;
-  left:50%;
-  top:50%;
-  aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  pointer-events:none;
-}
-.decorRing{
-  border:1px dashed #8571ba6b;
-  box-shadow:0 0 0 1px #ffffff8f inset;
-}
-.decorRingOne{width:350px}
-.decorRingTwo{width:490px;border-color:#a090c65c}
-.decorRingTwo::before,.decorRingTwo::after{
-  content:"";
-  position:absolute;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#8f78cc;
-  box-shadow:0 0 0 5px #f6f1ff,0 0 20px #7d62c866;
-}
-.decorRingTwo::before{left:50%;top:-4px}
-.decorRingTwo::after{left:50%;bottom:-4px}
-.axisHorizontal,.axisVertical{
-  position:absolute;
-  left:50%;
-  top:50%;
-  z-index:-1;
-  background:linear-gradient(90deg,transparent,#8e79c831,transparent);
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-}
-.axisHorizontal{width:84%;height:1px}
-.axisVertical{width:1px;height:84%;background:linear-gradient(180deg,transparent,#8e79c82b,transparent)}
-.orbit{
-  border:1px dashed transparent;
-  will-change:transform;
-}
-.innerOrbit{
-  --ring-size:350px;
-  --orbit-radius:-154px;
-  width:var(--ring-size);
-}
-.outerOrbit{
-  --ring-size:490px;
-  --orbit-radius:-214px;
-  width:var(--ring-size);
-}
-.orbitItem{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:78px;
-  height:78px;
-  transform:
-    translate(-50%,-50%)
-    rotate(var(--angle))
-    translateY(var(--orbit-radius));
-  transform-origin:center;
-}
-.angleReset{
-  display:block;
-  width:100%;
-  height:100%;
-  transform:rotate(var(--angle-reset));
-}
-.counterSpin{
-  display:block;
-  width:100%;
-  height:100%;
-  will-change:transform;
-}
-.logoCard{
-  display:grid;
-  place-items:center;
-  width:100%;
-  height:100%;
-  padding:18px;
-  border:1px solid #ddd5ed;
-  border-radius:24px;
-  background:#fffffff4;
-  box-shadow:
-    0 18px 44px -28px #2a1a516e,
-    inset 0 1px 0 #fff;
-  backdrop-filter:blur(12px);
-  transition:
-    transform var(--motion-medium) var(--ease-spring),
-    border-color var(--motion-medium) var(--ease-out),
-    box-shadow var(--motion-medium) var(--ease-out);
-}
-.logoCard:hover{
-  transform:scale(1.08);
-  border-color:#bdaae9;
-  box-shadow:0 24px 46px -26px #2a1a5191,inset 0 1px 0 #fff;
-}
-.brandSvg{display:block;width:33px;height:33px}
-.meta .brandSvg{fill:#0866ff;width:38px;height:38px}
-.facebook .brandSvg{fill:#1877f2;width:34px;height:34px}
-.instagram .brandSvg{width:34px;height:34px}
-.whatsapp .brandSvg{width:36px;height:36px}
-.messenger .brandSvg{width:37px;height:37px}
-.highLevel{padding:14px}
-.highLevelSvg{width:48px;height:32px}
-.center{
-  position:relative;
-  z-index:6;
-  display:flex;
-  width:174px;
-  height:174px;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #d8cbed;
-  border-radius:50%;
-  background:
-    radial-gradient(circle at 35% 25%,#fff 0,#fff 45%,#faf7ff 100%);
-  color:#2a1a49;
-  box-shadow:
-    0 38px 74px -38px #24134288,
-    0 0 0 9px #f7f2ff,
-    0 0 0 10px #d8cbed;
-}
-.centerGlow{
-  position:absolute;
-  inset:-28px;
-  z-index:-1;
-  border-radius:50%;
-  background:radial-gradient(circle,#7450df2c 0,transparent 68%);
-  filter:blur(4px);
-}
-.wdLogo{
-  display:block;
-  width:128px;
-  height:auto;
-  object-fit:contain;
-}
-.center small{
-  margin-top:7px;
-  color:#705a93;
-  font-size:.61rem;
-  font-weight:700;
-  letter-spacing:.075em;
-  text-transform:uppercase;
-}
-.caption{
-  position:relative;
-  z-index:4;
-  margin:-2px 10px 3px;
-  color:#6e6679;
-  font-size:.75rem;
-  line-height:1.5;
-  text-align:center;
-  letter-spacing:.01em;
-}
+.decorRing, .orbit { aspect-ratio: 1; border-radius: 50%; }
+.decorRing { border: 1px solid #4c223237; }
+.decorRingOne, .innerOrbit { width: 58%; }
+.decorRingTwo, .outerOrbit { width: 84%; }
+.decorRingTwo { border-style: dashed; }
+.axisHorizontal, .axisVertical { z-index: -1; background: #4c223216; }
+.axisHorizontal { width: 90%; height: 1px; }
+.axisVertical { height: 90%; width: 1px; }
 
-@media (prefers-reduced-motion:no-preference){
-  .innerOrbit{animation:orbitClockwise 18s linear infinite}
-  .innerOrbit .counterSpin{animation:counterClockwise 18s linear infinite}
-  .outerOrbit{animation:orbitCounter 26s linear infinite}
-  .outerOrbit .counterSpin{animation:counterForward 26s linear infinite}
-  .decorRingOne{animation:ringDrift 34s linear infinite}
-  .decorRingTwo{animation:ringDriftReverse 44s linear infinite}
-  .centerGlow{animation:centerPulse 4.8s ease-in-out infinite}
-  .logoCard{animation:logoFloat 3.8s ease-in-out infinite}
-  .outerOrbit .orbitItem:nth-child(2) .logoCard,
-  .innerOrbit .orbitItem:nth-child(2) .logoCard{animation-delay:-1.2s}
-  .outerOrbit .orbitItem:nth-child(3) .logoCard,
-  .innerOrbit .orbitItem:nth-child(3) .logoCard{animation-delay:-2.4s}
+/* The two rings have different angular speeds but never cross paths.
+   Undo both rotations on the cards to keep all six marks upright. */
+.innerOrbit { --turn: calc((var(--wd-reel, .5) - .5) * 236deg); }
+.outerOrbit { --turn: calc((var(--wd-reel, .5) - .5) * 196deg); }
+.orbit { transform: translate(-50%, -50%) rotate(var(--turn)); }
+.orbitItem { position: absolute; inset: 0; transform: rotate(var(--angle)); }
+.angleReset {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--angle-reset));
 }
-@keyframes orbitClockwise{
-  from{transform:translate(-50%,-50%) rotate(0deg)}
-  to{transform:translate(-50%,-50%) rotate(360deg)}
+.outerOrbit .angleReset { width: 16.57%; }
+.counterSpin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(calc(-1 * var(--turn)));
 }
-@keyframes counterClockwise{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(-360deg)}
+.logoCard {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--wd-rule);
+  border-radius: 27%;
+  background: #fff;
+  box-shadow: 0 10px 22px -12px #24172838;
 }
-@keyframes orbitCounter{
-  from{transform:translate(-50%,-50%) rotate(0deg)}
-  to{transform:translate(-50%,-50%) rotate(-360deg)}
+.brandSvg { display: block; width: 52%; height: 52%; }
+.meta .brandSvg { fill: #0866ff; width: 62%; height: 62%; }
+.facebook .brandSvg { fill: #1877f2; }
+.instagram .brandSvg { width: 50%; }
+.whatsapp .brandSvg, .messenger .brandSvg { width: 58%; height: 58%; }
+.highLevel .highLevelSvg { width: 72%; }
+.center {
+  display: flex;
+  position: relative;
+  width: 32%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--wd-rule);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 18px 42px -26px #24172838;
+  transform: scale(calc(.94 + .12 * var(--wd-reel, .5)));
 }
-@keyframes counterForward{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
+.wdLogo { display: block; width: 74%; height: auto; object-fit: contain; }
+.center small {
+  margin-top: 6px;
+  color: var(--wd-muted);
+  line-height: 1.2;
+  font-size: .75rem;
+  text-align: center;
 }
-@keyframes ringDrift{
-  from{transform:translate(-50%,-50%) rotate(0deg)}
-  to{transform:translate(-50%,-50%) rotate(360deg)}
+@container (max-width: 450px) {
+  .center small { display: none; }
 }
-@keyframes ringDriftReverse{
-  from{transform:translate(-50%,-50%) rotate(360deg)}
-  to{transform:translate(-50%,-50%) rotate(0deg)}
-}
-@keyframes logoFloat{
-  0%,100%{translate:0 0}
-  50%{translate:0 -3px}
-}
-@keyframes centerPulse{
-  0%,100%{opacity:.6;transform:scale(.96)}
-  50%{opacity:1;transform:scale(1.07)}
-}
-
-@media (max-width:1100px){
-  .shell{min-height:560px}
-  .stage{min-height:470px}
-  .decorRingOne,.innerOrbit{--ring-size:318px;width:318px}
-  .innerOrbit{--orbit-radius:-139px}
-  .decorRingTwo,.outerOrbit{--ring-size:446px;width:446px}
-  .outerOrbit{--orbit-radius:-194px}
-  .center{width:162px;height:162px}
-  .wdLogo{width:118px}
-  .orbitItem{width:70px;height:70px}
-}
-@media (max-width:760px){
-  .shell{min-height:0;padding:14px;border-radius:24px}
-  .topline{padding:0 2px 10px}
-  .topline span{font-size:.66rem}
-  .stage{min-height:420px}
-  .decorRingOne,.innerOrbit{--ring-size:248px;width:248px}
-  .innerOrbit{--orbit-radius:-108px}
-  .decorRingTwo,.outerOrbit{--ring-size:350px;width:350px}
-  .outerOrbit{--orbit-radius:-151px}
-  .orbitItem{width:58px;height:58px}
-  .logoCard{padding:13px;border-radius:19px}
-  .brandSvg{width:27px;height:27px}
-  .meta .brandSvg{width:30px;height:30px}
-  .facebook .brandSvg,.instagram .brandSvg{width:28px;height:28px}
-  .whatsapp .brandSvg,.messenger .brandSvg{width:29px;height:29px}
-  .highLevel{padding:10px}
-  .highLevelSvg{width:39px;height:27px}
-  .center{width:136px;height:136px;box-shadow:0 30px 60px -38px #24134288,0 0 0 7px #f6f1ff,0 0 0 8px #d8cbed}
-  .wdLogo{width:98px}
-  .center small{margin-top:5px;font-size:.5rem}
-  .caption{margin:3px 4px 2px;font-size:.7rem}
-}
-@media (max-width:430px){
-  .shell{padding:12px}
-  .stage{min-height:370px}
-  .decorRingOne,.innerOrbit{--ring-size:228px;width:228px}
-  .innerOrbit{--orbit-radius:-104px}
-  .decorRingTwo,.outerOrbit{--ring-size:318px;width:318px}
-  .outerOrbit{--orbit-radius:-146px}
-  .orbitItem{width:52px;height:52px}
-  .logoCard{padding:11px;border-radius:17px}
-  .brandSvg{width:24px;height:24px}
-  .meta .brandSvg{width:27px;height:27px}
-  .facebook .brandSvg,.instagram .brandSvg{width:25px;height:25px}
-  .whatsapp .brandSvg,.messenger .brandSvg{width:26px;height:26px}
-  .highLevelSvg{width:34px;height:23px}
-  .center{width:124px;height:124px}
-  .wdLogo{width:88px}
-  .center small{font-size:.46rem;letter-spacing:.055em}
-}
-@media (prefers-reduced-motion:reduce){
-  .orbit,.counterSpin,.centerGlow{animation:none!important}
-  .logoCard{transition:none}
-}
-:global(html[data-motion="paused"]) .orbit,
-:global(html[data-motion="paused"]) .counterSpin,
-:global(html[data-motion="paused"]) .decorRing,
-:global(html[data-motion="paused"]) .centerGlow,
-:global(html[data-motion="paused"]) .logoCard{
-  animation-play-state:paused!important;
+@media (prefers-reduced-motion: reduce) {
+  .orbit { --turn: 0deg; }
+  .center { transform: none; }
 }

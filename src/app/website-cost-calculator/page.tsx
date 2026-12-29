@@ -19,7 +19,7 @@ export default function WebsiteCostCalculator() {
   return <>
     <Breadcrumbs items={[{label:"Pricing",href:"/pricing"},{label:"Website cost calculator",href:path}]}/>
     <div className={`container ${styles.shell}`}>
-      <header className={styles.head}>
+      <header className={styles.head} data-wd-band>
         <p className="eyebrow">Budget planner / GBP</p>
         <h1>UK website cost calculator</h1>
         <p>Compare a one-off build with a monthly plan, or enter two quotes of your own. See what you would pay in the first year and what it costs to keep the site running.</p>
