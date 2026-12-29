@@ -127,6 +127,34 @@ async function checkMobileActions(browser) {
             check(await priority.inputValue()==='Kitchen installations in Ealing.','General SEO brief survives Back');
           }
         }
+        const enquiries = [
+          ['/services/web-conversion','website','Business website'],
+          ['/services/ecommerce-web-design','ecommerce','Online shop'],
+          ['/services/paid-acquisition','google-ads','Google Ads'],
+          ['/services/meta-ads','meta-ads','Facebook & Instagram Ads'],
+          ['/services/social-media-management','social','Social media management'],
+          ['/services/growth-infrastructure','crm','Tracking, CRM & automation'],
+          ['/insights/website-cost-uk','website','Business website'],
+          ['/insights/wordpress-vs-custom-coded-websites','website','Business website'],
+          ['/insights/google-ads-management-cost-uk','google-ads','Google Ads'],
+          ['/insights/ecommerce-website-cost-uk','ecommerce','Online shop'],
+          ['/insights/google-ads-vs-meta-ads-uk','help','Help me choose'],
+          ['/industries/flooring-stone-restoration','local-seo','Local SEO'],
+          ['/website-cost-calculator','website','Business website'],
+        ];
+        for (const [route, service, label] of enquiries) {
+          await ready(test,route);
+          const href = '/contact?service='+service;
+          const quote = bar.getByRole('link',{name:'Get a quote'});
+          check(await quote.getAttribute('href')===href,route+': mobile service');
+          check(await test.locator('main a[href="'+href+'"]').count()>0,route+': matching content link');
+          await quote.click();
+          await test.waitForURL('**'+href,{timeout:8000});
+          await test.locator('form fieldset').getByText(label,{exact:true}).filter({visible:true}).first().waitFor({timeout:8000});
+          await test.getByRole('button',{name:'Change',exact:true}).click();
+          await test.locator('form select[aria-label="Other services"]').waitFor({state:'visible',timeout:5000});
+        }
+        report.interactions.push('Mobile brief selection and change on '+enquiries.length+' service, buying guide, sector and calculator routes');
       }
       await ready(test,'/contact');
       check(await bar.count()===0,'Contact bar must be absent on the enquiry form at '+width);
@@ -656,7 +684,8 @@ async function axe(page,label) {
         check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),`${label}: horizontal overflow`);
         if (route.startsWith('/industries/')) {
           const actions = page.locator('main [data-cta-position="hero"]');
-          const path = ['stone-worktops','trades','kitchens-bathrooms'].includes(stem) ? '/contact' : '/contact?service=seo';
+          const path = stem === 'flooring-stone-restoration' ? '/contact?service=local-seo'
+            : ['stone-worktops','trades','kitchens-bathrooms'].includes(stem) ? '/contact' : '/contact?service=seo';
           check(await actions.locator('a').first().getAttribute('href') === path, label + ': check the brief');
           const project = await actions.locator('a').last().getAttribute('href');
           const example = page.locator('main section[aria-labelledby="' + stem + '-work"] h3 a').first();
@@ -751,6 +780,7 @@ async function axe(page,label) {
           const targets = await page.locator('main nav[aria-label="On this page"] a').evaluateAll(links =>
             links.map(link => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? -1));
           check(targets.length === 5 && targets.every((y, i) => y >= 0 && (!i || y > targets[i - 1])), label + ': section links must follow page order');
+          check(await page.locator('#web-pricing a[href="/website-cost-calculator"]').isVisible(),label+': comparison calculator');
           const note = page.locator('#web-pricing a[href="/insights/website-cost-uk"]');
           const clearance = await note.evaluate(link => {
             const plans = document.querySelector('#web-pricing [data-cta-position="pricing"]');
@@ -783,6 +813,8 @@ async function axe(page,label) {
         await imagesReady(page,label);
         await layout(page,label);
         if (route==='/work') {
+          const sectors = await page.locator('main nav[aria-label="Specialist sectors"] a').evaluateAll(nodes => nodes.map(a=>a.pathname));
+          check(new Set(sectors).size===6 && sectors.includes('/industries/roofing') && sectors.includes('/industries/flooring-stone-restoration'),label+': all six sector links');
           const names=await page.locator('[data-studio-card] h3').allTextContents();
           check(names.slice(0,4).join('|')==='FloorCare London|London Marble Stone|Stone Pro Worktops|EXP Auto Parts', `${label}: authority case-study order is incorrect: ${names.slice(0,4).join('|')}`);
         } else {

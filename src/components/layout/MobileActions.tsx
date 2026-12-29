@@ -3,9 +3,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import { guideEnquiries } from "@/data/buying-guides";
+import type { ServiceId } from "@/lib/enquiry-options";
 import styles from "./MobileActions.module.css";
 
-const reviewServices: Record<string, string> = {
+const enquiryByPath: Partial<Record<string, ServiceId>> = {
+  "/services/web-conversion": "website",
+  "/services/ecommerce-web-design": "ecommerce",
+  "/services/paid-acquisition": "google-ads",
+  "/services/meta-ads": "meta-ads",
+  "/services/social-media-management": "social",
+  "/services/growth-infrastructure": "crm",
+  "/industries/flooring-stone-restoration": "local-seo",
+  "/website-cost-calculator": "website",
   "/services/seo": "seo",
   "/services/local-seo-london": "local-seo",
   "/services/conversion-rate-optimisation": "cro",
@@ -16,11 +25,10 @@ const reviewServices: Record<string, string> = {
 export function MobileActions() {
   const pathname = usePathname();
   if (pathname === "/contact") return null;
-  const review = pathname.startsWith("/insights/")
+  const service = pathname.startsWith("/insights/")
     ? guideEnquiries[pathname.slice("/insights/".length)]
-    : reviewServices[pathname];
-  const quoteHref = review && ["seo", "local-seo", "cro", "technical-seo"].includes(review)
-    ? `/contact?service=${review}` : "/contact";
+    : enquiryByPath[pathname];
+  const quoteHref = service ? `/contact?service=${service}` : "/contact";
   return <nav className={styles.bar} aria-label="Quick contact" data-mobile-actions data-cta-position="mobile_bar">
     <a className={styles.call} href={"tel:" + site.phone.e164} aria-label={"Call " + site.phone.display}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

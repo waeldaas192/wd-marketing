@@ -18,6 +18,8 @@ export default function WorkPage(){
       <Link href="/industries/trades">Explore trade &amp; contractor projects</Link>
       <Link href="/industries/kitchens-bathrooms">Kitchen &amp; bathroom projects</Link>
       <Link href="/industries/construction">Construction projects</Link>
+      <Link href="/industries/roofing">Roofing projects</Link>
+      <Link href="/industries/flooring-stone-restoration">Floor &amp; stone restoration projects</Link>
     </nav>
   </>;
 }

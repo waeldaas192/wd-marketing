@@ -33,7 +33,7 @@ export type IndustryLandingCopy = {
   ctaTitle: string;
   ctaCopy: string;
   focus: {
-    href: "/contact" | "/contact?service=seo";
+    href: "/contact" | "/contact?service=seo" | "/contact?service=local-seo";
     action: string;
     project: string;
     workIntro: string;

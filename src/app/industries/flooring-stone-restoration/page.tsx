@@ -21,7 +21,7 @@ const copy: IndustryLandingCopy = {
   ctaTitle: "Which surveys would you like to book?",
   ctaCopy: "Tell us which jobs you want, where your crews travel and the page customers see today. We’ll check how easily a suitable customer can request a survey.",
   focus: {
-    href: "/contact?service=seo",
+    href: "/contact?service=local-seo",
     action: "Review my local SEO",
     project: "See FloorCare London",
     workIntro: "FloorCare London helps people identify their floor. London Marble Stone needed to retain existing URLs. Marble & Stone Polishing needed a reliable record of quote requests.",

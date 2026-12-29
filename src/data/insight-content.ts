@@ -622,6 +622,7 @@ export const insightContent:Record<string,InsightSection[]>={
         "Retest redirects after deployment on the production domain."
       ],
       links:[
+        {label:"See how we mapped redirects for MB Legacy Roofing",href:"/work/mb-legacy-roofing"},
         {label:"Web design London",href:"/services/web-conversion"}
       ]
     },
